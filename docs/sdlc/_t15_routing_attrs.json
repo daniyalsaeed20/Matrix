@@ -1,0 +1,15 @@
+{
+  "scale": "module",
+  "taskType": "kit-pack",
+  "stacks": ["swift-rust-interop", "swift", "rust"],
+  "layers": ["stacks", "bootstrap"],
+  "uncertainty": "low",
+  "securityRisk": true,
+  "uiInvolvement": "none",
+  "regressionRisk": true,
+  "recoveryActive": false,
+  "researchNeeded": false,
+  "unfamiliarTech": false,
+  "recurringDefect": false,
+  "reviewsRequired": ["verifier", "security"]
+}

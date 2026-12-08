@@ -1,0 +1,22 @@
+{
+    "scale":  "module",
+    "regressionRisk":  true,
+    "reviewsRequired":  [
+                            "verifier"
+                        ],
+    "unfamiliarTech":  false,
+    "uiInvolvement":  "none",
+    "taskType":  "kit-scripts",
+    "recoveryActive":  false,
+    "securityRisk":  false,
+    "stacks":  [
+                   "nodejs"
+               ],
+    "researchNeeded":  false,
+    "recurringDefect":  false,
+    "uncertainty":  "medium",
+    "layers":  [
+                   "scripts",
+                   "bootstrap"
+               ]
+}

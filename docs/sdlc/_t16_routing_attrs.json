@@ -1,0 +1,27 @@
+{
+  "scale": "module",
+  "taskType": "kit-agents",
+  "stacks": [
+    "typescript",
+    "svelte",
+    "rust",
+    "tauri",
+    "tokio",
+    "sqlite",
+    "sqlite-fts5",
+    "swift",
+    "macos-native",
+    "swift-rust-interop"
+  ],
+  "layers": ["agents", "routing", "skills"],
+  "uncertainty": "low",
+  "securityRisk": false,
+  "uiInvolvement": "none",
+  "regressionRisk": true,
+  "recoveryActive": false,
+  "researchNeeded": false,
+  "unfamiliarTech": false,
+  "recurringDefect": false,
+  "trivialPatch": false,
+  "reviewsRequired": ["verifier"]
+}

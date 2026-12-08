@@ -7,6 +7,12 @@
     "m4trix-ui-designer": "agents/m4trix-ui-designer.md",
     "m4trix-flutter": "agents/m4trix-flutter.md",
     "m4trix-node": "agents/m4trix-node.md",
+    "m4trix-typescript": "agents/m4trix-typescript.md",
+    "m4trix-svelte": "agents/m4trix-svelte.md",
+    "m4trix-rust": "agents/m4trix-rust.md",
+    "m4trix-tauri": "agents/m4trix-tauri.md",
+    "m4trix-sqlite": "agents/m4trix-sqlite.md",
+    "m4trix-swift": "agents/m4trix-swift.md",
     "m4trix-python": "agents/m4trix-python.md",
     "m4trix-firebase": "agents/m4trix-firebase.md",
     "m4trix-verifier": "agents/m4trix-verifier.md",
@@ -77,6 +83,61 @@
       "conditionalAgents": ["m4trix-node"]
     },
     {
+      "id": "stack-typescript",
+      "when": { "stacksContains": "typescript" },
+      "conditionalAgents": ["m4trix-typescript"]
+    },
+    {
+      "id": "stack-svelte",
+      "when": { "stacksContains": "svelte" },
+      "conditionalAgents": ["m4trix-svelte"]
+    },
+    {
+      "id": "stack-rust",
+      "when": { "stacksContains": "rust" },
+      "conditionalAgents": ["m4trix-rust"]
+    },
+    {
+      "id": "stack-tauri",
+      "when": { "stacksContains": "tauri" },
+      "mandatoryAgents": ["m4trix-tauri"]
+    },
+    {
+      "id": "stack-sqlite",
+      "when": { "stacksContains": "sqlite" },
+      "conditionalAgents": ["m4trix-sqlite"]
+    },
+    {
+      "id": "stack-sqlite-fts5",
+      "when": { "stacksContains": "sqlite-fts5" },
+      "conditionalAgents": ["m4trix-sqlite"]
+    },
+    {
+      "id": "stack-tokio",
+      "when": { "stacksContains": "tokio" },
+      "conditionalAgents": ["m4trix-rust"]
+    },
+    {
+      "id": "stack-swift",
+      "when": { "stacksContains": "swift" },
+      "conditionalAgents": ["m4trix-swift"]
+    },
+    {
+      "id": "stack-macos-native",
+      "when": { "stacksContains": "macos-native" },
+      "conditionalAgents": ["m4trix-swift"]
+    },
+    {
+      "id": "stack-swift-rust-interop",
+      "when": { "stacksContains": "swift-rust-interop" },
+      "conditionalAgents": ["m4trix-swift"]
+    },
+    {
+      "id": "stack-design-web-desktop",
+      "when": { "stacksContains": "design-web-desktop" },
+      "conditionalAgents": ["m4trix-design-system"]
+    },
+    {
       "id": "stack-python",
       "when": { "stacksContains": "python" },
       "conditionalAgents": ["m4trix-python"]
@@ -106,7 +167,13 @@
         "m4trix-ui-designer",
         "m4trix-architect",
         "m4trix-product",
-        "m4trix-debugger"
+        "m4trix-debugger",
+        "m4trix-typescript",
+        "m4trix-svelte",
+        "m4trix-rust",
+        "m4trix-tauri",
+        "m4trix-sqlite",
+        "m4trix-swift"
       ]
     }
   ]

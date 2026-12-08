@@ -1,0 +1,25 @@
+{
+    "scale":  "module",
+    "regressionRisk":  true,
+    "trivialPatch":  false,
+    "reviewsRequired":  [
+                            "verifier",
+                            "security"
+                        ],
+    "unfamiliarTech":  false,
+    "uiInvolvement":  "none",
+    "taskType":  "kit-guard",
+    "recoveryActive":  false,
+    "securityRisk":  true,
+    "stacks":  [
+
+               ],
+    "researchNeeded":  false,
+    "recurringDefect":  false,
+    "uncertainty":  "low",
+    "layers":  [
+                   "bootstrap",
+                   "guard",
+                   "docs"
+               ]
+}

@@ -1,0 +1,15 @@
+{
+  "scale": "module",
+  "taskType": "kit-pack",
+  "stacks": ["design-web-desktop", "svelte"],
+  "layers": ["stacks", "bootstrap", "design-system"],
+  "uncertainty": "low",
+  "securityRisk": false,
+  "uiInvolvement": "none",
+  "regressionRisk": true,
+  "recoveryActive": false,
+  "researchNeeded": false,
+  "unfamiliarTech": false,
+  "recurringDefect": false,
+  "reviewsRequired": ["verifier"]
+}

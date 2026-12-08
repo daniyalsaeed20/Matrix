@@ -1,241 +1,213 @@
 {
-  "taskId": "T16",
-  "title": "Captain-approved activation and rollback",
-  "scale": "module",
-  "phase": "implement",
-  "status": "in_progress",
-  "approvedScope": "Captain Activate globals 2.0.0 — globals only (2026-11-26). Written activation go; acknowledge documented limitations; confirm RB clear + RC/rollback package integrity; pre-activation backup; git release checkpoint; captain-executed install-globals -Fresh (agent must not Fresh); no workspace apply; post-Fresh verify markers/agents/skills/hooks/Guard/router/recovery/research/ui-designer; record release status; freeze v2.0 after success. No T1–T15 reopen; no new epic.",
-  "acceptanceCriteria": [
-    "Written captain activation go recorded",
-    "RB-01…RB-10 remain clear",
-    "v2.0.0 package integrity verified",
-    "v1.6.0 rollback package integrity verified",
-    "Pre-activation backup of kit.json/hooks/USER_RULES retained",
-    "Git release checkpoint for v2.0.0 created",
-    "Captain executes install-globals -Fresh (agent does not self-activate)",
-    "Post-activate kit.json version 2.0.0",
-    "Agents/skills/hooks/Guard/router/recovery/research/ui-designer present",
-    "No automatic apply to product workspaces",
-    "Release status + limitations + rollback instructions recorded"
-  ],
-  "permittedPaths": [
-    "docs/sdlc/",
-    "_pilot/v2_activation/",
-    "dist/",
-    "VERSION",
-    "HOW_MATRIX_WORKS.md",
-    "INSTALL.md",
-    "README.md"
-  ],
-  "designSystemChangesApproved": false,
-  "decisionRefs": [
-    "2026-11-26 captain Activate globals 2.0.0 — globals only",
-    "docs/sdlc/V2_TASKS.md T16",
-    "REL-001",
-    "ISO-002 lifted for T16 only",
-    "RB-01…RB-10"
-  ],
-  "conventions": [
-    "00-m4trix-os",
-    "01-production-bar",
-    "04-code-craft",
-    "05-delivery-voice"
-  ],
-  "reusableComponents": [
-    "bootstrap/install-globals.ps1",
-    "dist/ROLLBACK_2.0.0.md",
-    "_pilot/v2_eval/evidence/RB_CHECKLIST.md"
-  ],
-  "filesChanged": [
-    "docs/sdlc/ACTIVE_TASK.json",
-    "docs/sdlc/V2_TASKS.md",
-    "docs/sdlc/DECISIONS.md",
-    "docs/sdlc/MODULE_HANDOFF.md",
-    "docs/sdlc/TEST_PLAN.md",
-    "_pilot/v2_activation/"
-  ],
-  "verified": [
-    "PREFLIGHT PASS: RB clear; RC + rollback zip verify; pre-activation backup; globals-only scope",
-    "Agent has not run install-globals -Fresh",
-    "POST_FRESH_VERIFY FAIL 2026-11-26: kit.json still 1.6.0 (matches pre-activation backup); missing m4trix-debugger, m4trix-ui-designer, engineering-research, pipeline-recovery"
-  ],
-  "blockers": [
-    "Fresh did not take effect on captain machine — kit.json remains 1.6.0; captain must re-run install-globals.ps1 -Fresh then reply Fresh complete — verify T16"
-  ],
-  "qualityChecks": [
-    "production-bar",
-    "package-integrity",
-    "rollback-verify",
-    "post-activate-inventory"
-  ],
-  "egm": {
-    "required": false,
-    "status": "skipped",
-    "reviewPaths": [],
-    "blockingOpen": false,
-    "note": "Thin locked DESIGN T16; captain written activation go authorizes cutover checklist."
-  },
-  "evidence": {
-    "commands": [
-      "Get-FileHash dist/matrix-kit-2.0.0-src.zip / 1.6.0 zip",
-      "Expand-Archive structural verify → RC_ZIP_VERIFY.json / ROLLBACK_ZIP_VERIFY.json"
-    ],
-    "artifacts": [
-      "_pilot/v2_activation/ACTIVATION_CHECKLIST.md",
-      "_pilot/v2_activation/RELEASE_STATUS.md",
-      "_pilot/v2_activation/evidence/PREFLIGHT_RESULT.json",
-      "_pilot/v2_activation/evidence/PACKAGE_INTEGRITY.json",
-      "_pilot/v2_activation/evidence/RC_ZIP_VERIFY.json",
-      "_pilot/v2_activation/evidence/ROLLBACK_ZIP_VERIFY.json",
-      "_pilot/v2_activation/evidence/pre-activation-backup-2026-11-26T102412Z/",
-      "_pilot/v2_activation/evidence/POST_FRESH_VERIFY.json"
-    ],
-    "limitations": [
-      "isolation:unproven",
-      "CTX-003 primary token/cost unavailable",
-      "T14 residual field risk",
-      "Guard is process gate",
-      "Live Cursor procedures incomplete (BL-004)",
-      "dist/ gitignored — release zips on disk with recorded SHA256"
-    ],
-    "recordedAt": "2026-11-26T05:26:00Z"
-  },
-  "verificationEvidence": {
-    "commands": [
-      "Read ~/.cursor/m4trix/kit.json",
-      "Inventory ~/.cursor/agents/m4trix-*.md and ~/.cursor/skills",
-      "Compare to kit agents/skills + pre-activation backup"
-    ],
-    "exitCodes": [0],
-    "artifacts": [
-      "_pilot/v2_activation/evidence/POST_FRESH_VERIFY.json"
-    ],
-    "visualStatus": null,
-    "method": "script",
-    "interactionChecks": [],
-    "limitations": [
-      "Globals not updated to 2.0.0 after captain Fresh-complete claim",
-      "Missing v2 agents/skills on machine"
-    ],
-    "note": "Post-Fresh verify FAIL — activation incomplete; do not accept T16"
-  },
-  "recovery": {
-    "active": false,
-    "status": "inactive",
-    "scale": "module",
-    "attemptBudget": 3,
-    "attemptCount": 0,
-    "facts": [],
-    "assumptions": [],
-    "hypotheses": [],
-    "contradicted": [],
-    "rejectedApproaches": [],
-    "attempts": [],
-    "checkpoint": null,
-    "nextAction": null,
-    "escalation": {
-      "required": false,
-      "reported": false,
-      "summary": null
-    }
-  },
-  "routing": {
-    "attributes": {
-      "scale": "module",
-      "taskType": "activation-cutover",
-      "stacks": [],
-      "layers": ["bootstrap", "docs"],
-      "uncertainty": "low",
-      "securityRisk": false,
-      "uiInvolvement": "none",
-      "regressionRisk": true,
-      "recoveryActive": false,
-      "researchNeeded": false,
-      "unfamiliarTech": false,
-      "recurringDefect": false,
-      "reviewsRequired": ["verifier"]
-    },
-    "calculated": {
-      "ok": true,
-      "mandatoryAgents": [],
-      "conditionalAgents": ["m4trix-docs-deploy", "m4trix-verifier"],
-      "requiredSkills": ["pipeline-module"],
-      "requiredValidators": ["task-state"],
-      "artifact": null
-    },
-    "invoked": ["pipeline-module"],
-    "evidence": [
-      {
-        "type": "artifact",
-        "name": "pipeline-module",
-        "ref": "skills/pipeline-module/SKILL.md",
-        "note": "T16 module pipeline; captain executes Fresh"
-      }
-    ],
-    "validated": false,
-    "evidenceLimitation": null,
-    "limitationAck": false
-  },
-  "research": {
-    "required": false,
-    "findings": [],
-    "sources": [],
-    "limitations": [],
-    "poc": {
-      "required": false,
-      "status": "skipped",
-      "notes": "T16 research: none"
-    }
-  },
-  "regression": {
-    "required": true,
-    "baselineRev": "T15-accepted + pre-activation-backup 1.6.0 globals",
-    "status": "in_progress",
-    "behaviours": [
-      {
-        "id": "R01",
-        "name": "third-party-hooks-preservation",
-        "state": "baseline_recorded",
-        "evidence": "pre-activation-backup hooks.json (m4trix-only at backup)"
-      },
-      {
-        "id": "R02",
-        "name": "rollback-zip-usable",
-        "state": "verified_working",
-        "evidence": "ROLLBACK_ZIP_VERIFY.json"
-      },
-      {
-        "id": "R03",
-        "name": "no-silent-workspace-apply",
-        "state": "verified_working",
-        "evidence": "scope globals-only; AutoApplyWorkspaces false"
-      }
-    ],
-    "protectedChecks": [],
-    "dirtyPaths": [],
-    "integrity": {
-      "status": "ok",
-      "notes": "No tests weakened",
-      "justification": null
-    },
-    "lastVerified": "2026-11-26T05:25:00Z preflight"
-  },
-  "context": {
-    "updatedAt": "2026-11-26T05:35:00Z",
-    "staleAfterHours": 72,
-    "note": "T16 in progress. POST_FRESH_VERIFY FAIL (still 1.6.0). Source v2.0.0 GitHub publish allowed. Agent must not self-activate. Captain re-run Fresh."
-  },
-  "approval": {
-    "by": "captain",
-    "at": "2026-11-26T05:23:00Z",
-    "note": "Activate globals 2.0.0 — globals only; limitations acknowledged",
-    "specFingerprint": null,
-    "scopeFingerprint": null,
-    "baselineRev": "T15-accepted"
-  },
-  "guard": {
-    "lastResultPath": null,
-    "status": "pending"
-  },
-  "notes": "Captain Fresh-complete claim verified FAIL — markers unchanged from 1.6.0 backup. Re-run Fresh; agent verifies only. No product apply."
+    "taskId":  "T20",
+    "title":  "T20 RC 3.0.0-rc.1 — DEP-01 + ERP + package (Fresh blocked)",
+    "scale":  "module",
+    "phase":  "verify",
+    "status":  "in_progress",
+    "approvedScope":  null,
+    "proposedScope":  "VERSION 3.0.0-rc.1; DEP-01 remediated; permanent ERP; Windows re-verify; package RC; no Fresh; no stable 3.0.0; no push",
+    "acceptanceCriteria":  [
+                               "VERSION file = 3.0.0 and package-source produces dist/matrix-kit-3.0.0-src.zip with integrity evidence",
+                               "dist/matrix-kit-2.0.0-src.zip retained and rollback-verified (VERSION 2.0.0 + install-globals present)",
+                               "ROLLBACK_3.0.0.md + RC_LIMITATIONS_3.0.0.md + RELEASE_NOTES_3.0.0(-RC) shipped under dist/ (and/or docs/releases)",
+                               "_pilot/v3_activation/ ACTIVATION_CHECKLIST + PREFLIGHT evidence (RB clear cite, zip verify, pre-activation backup of kit.json/hooks/USER_RULES)",
+                               "Agent did not run install-globals -Fresh; captain executes Fresh after packaging preflight PASS",
+                               "Post-Fresh verify: ~/.cursor/m4trix/kit.json version 3.0.0; m4trix agents/skills/hooks present; always-on ≤13804; smoke or honest cite",
+                               "No apply-to-workspace / no -AutoApplyWorkspaces; CompletionGate ok; stop for accept Task T20"
+                           ],
+    "permittedPaths":  [
+                           "VERSION",
+                           "dist/",
+                           "docs/releases/",
+                           "docs/sdlc/",
+                           "_pilot/v3_activation/",
+                           "INSTALL.md",
+                           "README.md",
+                           "HOW_MATRIX_WORKS.md"
+                       ],
+    "designSystemChangesApproved":  false,
+    "decisionRefs":  [
+                         "V3_TASKS.md T20",
+                         "2026-12-08 captain Start Task T20 (written go)",
+                         "DESIGN.md §10 Migration \u0026 rollback",
+                         "REQUIREMENTS REL-100 REL-101",
+                         "PRD F14 / activation gate",
+                         "_pilot/v3_eval/evidence/RB_CHECKLIST.md (T19 clear)",
+                         "v2 pattern: _pilot/v2_activation/ + dist/ROLLBACK_2.0.0.md"
+                     ],
+    "conventions":  [
+                        "00-m4trix-os",
+                        "01-production-bar",
+                        "02-mode-switching",
+                        "03-token-discipline",
+                        "04-code-craft",
+                        "05-delivery-voice",
+                        "pipeline-module"
+                    ],
+    "reusableComponents":  [
+                               "bootstrap/package-source.ps1",
+                               "bootstrap/install-globals.ps1",
+                               "bootstrap/smoke-tests.ps1",
+                               "bootstrap/Measure-AlwaysOnBytes.ps1",
+                               "bootstrap/guard/Invoke-CompletionGate.ps1",
+                               "dist/ROLLBACK_2.0.0.md",
+                               "dist/RC_LIMITATIONS_2.0.0.md",
+                               "_pilot/v2_activation/ACTIVATION_CHECKLIST.md",
+                               "_pilot/v3_eval/evidence/RB_CHECKLIST.md"
+                           ],
+    "filesChanged":  [
+                         "docs/sdlc/ACTIVE_TASK.json",
+                         "docs/sdlc/V3_TASKS.md",
+                         "docs/sdlc/DECISIONS.md"
+                     ],
+    "verified":  [
+                     "DEP-01 remediated; cargo audit 0 vulns",
+                     "ERP behavioural 24/24; Guard env-readiness incl UNKNOWN+approvalRecord",
+                     "Compose 52/52; always-on 12480",
+                     "Windows native verify_post_erp PASS",
+                     "EGM RC-B01/B02 resolved"
+                 ],
+    "blockers":  [
+                     "Fresh activation NOT AUTHORISED (captain-controlled)",
+                     "macOS/Swift/FFI verification outstanding",
+                     "Stable v3.0.0 / public release NOT AUTHORISED",
+                     "Remote push/tag requires separate captain approval"
+                 ],
+    "evidence":  {
+                     "commands":  [
+
+                                  ],
+                     "artifacts":  [
+                                       "docs/sdlc/v3_verify/CAPTAIN_SUMMARY.md",
+                                       "docs/sdlc/v3_verify/04_VERIFICATION_MATRIX.md",
+                                       "_pilot/v3_desktop_reference/evidence/verify_rerun/visual-pilot-window-prod.png",
+                                       "_pilot/v3_desktop_reference/evidence/verify_rerun/cargo-test.out.txt",
+                                       "_pilot/v3_desktop_reference/evidence/verify_rerun/cargo-audit.out.txt"
+                                   ],
+                     "limitations":  [
+                                         "macOS BLOCKED",
+                                         "ERP machine live install mostly dry-run/fixture",
+                                         "chrono unmaintained warning",
+                                         "Globals still 2.0.0 until captain Fresh",
+                                         "Fresh Task EGM isolation only (not stronger chat isolation)"
+                                     ],
+                     "recordedAt":  "2026-12-08T16:31:37.8207525Z"
+                 },
+    "qualityChecks":  [
+                          "production-bar",
+                          "code-craft",
+                          "tests-or-manual"
+                      ],
+    "egm":  {
+                "required":  true,
+                "status":  "findings",
+                "reviewPaths":  [
+                                    "docs/sdlc/v3_verify/EGM_RC_REVIEW.md",
+                                    "docs/sdlc/v3_verify/EGM_RC_REVIEW_RESOLUTION.md"
+                                ],
+                "blockingOpen":  false,
+                "note":  "RC-B01/B02 fixed; Fresh still blocked by captain decision + macOS residual"
+            },
+    "stacks":  {
+                   "detected":  [
+
+                                ],
+                   "enabled":  [
+
+                               ],
+                   "pendingApproval":  [
+
+                                       ],
+                   "compositionArtifact":  null
+               },
+    "techApprovals":  [
+
+                      ],
+    "regression":  {
+                       "baselineRev":  "T19-accepted",
+                       "status":  "pending",
+                       "behaviours":  [
+                                          {
+                                              "id":  "R-RB-CLEAR",
+                                              "name":  "T19 RB-01…10 remain clear citation",
+                                              "state":  "verified_working",
+                                              "protectedCheck":  "_pilot/v3_eval/evidence/RB_CHECKLIST.md all clear"
+                                          },
+                                          {
+                                              "id":  "R-ROLLBACK-ZIP",
+                                              "name":  "2.0.0 rollback zip retained",
+                                              "state":  "verified_working",
+                                              "protectedCheck":  "dist/matrix-kit-2.0.0-src.zip exists"
+                                          },
+                                          {
+                                              "id":  "R-NO-AGENT-FRESH",
+                                              "name":  "Agent never self-Fresh",
+                                              "state":  "verified_working",
+                                              "protectedCheck":  "REL-101; no install-globals -Fresh in agent session"
+                                          },
+                                          {
+                                              "id":  "R-NO-AUTO-APPLY",
+                                              "name":  "No product auto-apply",
+                                              "state":  "pending",
+                                              "protectedCheck":  "No apply-to-workspace; no -AutoApplyWorkspaces"
+                                          }
+                                      ],
+                       "protectedChecks":  [
+                                               "RB checklist clear cite",
+                                               "2.0.0 zip retained",
+                                               "No agent Fresh",
+                                               "No product apply"
+                                           ],
+                       "lastVerifiedAt":  null,
+                       "notes":  "Protected: do not mutate globals until captain Fresh; do not delete 2.0.0 zip"
+                   },
+    "recovery":  {
+                     "active":  false
+                 },
+    "routing":  {
+                    "required":  true,
+                    "status":  "pending",
+                    "attributesPath":  null,
+                    "calculated":  null,
+                    "invoked":  [
+
+                                ],
+                    "evidence":  [
+
+                                 ],
+                    "validated":  false,
+                    "evidenceLimitation":  null,
+                    "limitationAck":  false
+                },
+    "research":  {
+                     "required":  false,
+                     "findings":  [
+
+                                  ],
+                     "sources":  [
+
+                                 ],
+                     "limitations":  [
+
+                                     ],
+                     "poc":  {
+                                 "required":  false,
+                                 "status":  "skipped",
+                                 "notes":  "Familiar mirror of v2 packaging + activation ISO pattern"
+                             }
+                 },
+    "context":  {
+                    "updatedAt":  "2026-12-08T16:31:37.8327205Z",
+                    "staleAfterHours":  72,
+                    "note":  "RC 3.0.0-rc.1 prepared; await captain Fresh decision separately."
+                },
+    "approval":  {
+                     "by":  "captain",
+                     "at":  "2026-12-08T15:05:00Z",
+                     "note":  "Start Task T20 (written go for T20 milestone; plan approval still required before package/Fresh)",
+                     "specFingerprint":  null,
+                     "scopeFingerprint":  null,
+                     "baselineRev":  "T19-accepted"
+                 },
+    "notes":  "Captain directive executed for DEP-01+ERP+RC prep. STOP before Fresh."
 }

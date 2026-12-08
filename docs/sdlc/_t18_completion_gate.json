@@ -1,0 +1,183 @@
+﻿{
+    "ok":  true,
+    "errors":  [
+
+               ],
+    "warnings":  [
+                     "tauri-capability: tauri-capability idle — capabilitySetChanged false",
+                     "csp-policy: csp-policy idle — cspFinding absent"
+                 ],
+    "checks":  [
+                   {
+                       "name":  "parse",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+
+                                    ]
+                   },
+                   {
+                       "name":  "task-state",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+
+                                    ]
+                   },
+                   {
+                       "name":  "completion",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+
+                                    ]
+                   },
+                   {
+                       "name":  "approval",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+
+                                    ]
+                   },
+                   {
+                       "name":  "routing",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+
+                                    ]
+                   },
+                   {
+                       "name":  "visual",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+
+                                    ]
+                   },
+                   {
+                       "name":  "research",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+
+                                    ]
+                   },
+                   {
+                       "name":  "regression",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+
+                                    ]
+                   },
+                   {
+                       "name":  "stack-registry",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+
+                                    ],
+                       "severity":  "BLOCK"
+                   },
+                   {
+                       "name":  "stack-composition",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+
+                                    ],
+                       "severity":  "BLOCK"
+                   },
+                   {
+                       "name":  "technology-approval",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+
+                                    ],
+                       "severity":  "BLOCK"
+                   },
+                   {
+                       "name":  "ipc-interop-contract",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+
+                                    ],
+                       "severity":  "BLOCK"
+                   },
+                   {
+                       "name":  "tauri-capability",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+                                        "tauri-capability idle — capabilitySetChanged false"
+                                    ],
+                       "severity":  "BLOCK"
+                   },
+                   {
+                       "name":  "csp-policy",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+                                        "csp-policy idle — cspFinding absent"
+                                    ],
+                       "severity":  "BLOCK"
+                   },
+                   {
+                       "name":  "db-migration",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+
+                                    ],
+                       "severity":  "BLOCK"
+                   },
+                   {
+                       "name":  "platform-verify",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+
+                                    ],
+                       "severity":  "BLOCK"
+                   }
+               ],
+    "taskPath":  "e:\\development\\Matrix\\docs\\sdlc\\ACTIVE_TASK.json",
+    "runner":  "Invoke-M4trixGuard.ps1",
+    "schemaVersion":  "1.0.0"
+}

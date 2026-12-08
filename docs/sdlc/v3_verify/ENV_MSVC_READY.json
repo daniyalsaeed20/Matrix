@@ -1,0 +1,8 @@
+{
+    "vsInstallPath":  "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools",
+    "link":  "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe",
+    "cl":  "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.exe",
+    "rustc":  "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "cargo":  "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "recordedAt":  "2026-12-08T15:46:02.6400184Z"
+}

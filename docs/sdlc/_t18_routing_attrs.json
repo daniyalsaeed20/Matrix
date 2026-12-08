@@ -1,0 +1,28 @@
+{
+  "scale": "module",
+  "regressionRisk": true,
+  "trivialPatch": false,
+  "reviewsRequired": ["verifier", "security"],
+  "unfamiliarTech": true,
+  "uiInvolvement": "significant",
+  "taskType": "kit-pilot",
+  "recoveryActive": false,
+  "securityRisk": true,
+  "stacks": [
+    "typescript",
+    "svelte",
+    "tauri",
+    "rust",
+    "tokio",
+    "sqlite",
+    "sqlite-fts5",
+    "design-web-desktop",
+    "swift",
+    "macos-native",
+    "swift-rust-interop"
+  ],
+  "researchNeeded": true,
+  "recurringDefect": false,
+  "uncertainty": "medium",
+  "layers": ["pilot", "docs", "guard"]
+}

@@ -1,0 +1,56 @@
+{
+    "kit":  {
+                "workspaceStacks":  [
+                                        "nodejs",
+                                        "typescript",
+                                        "svelte",
+                                        "flutter",
+                                        "firebase",
+                                        "python"
+                                    ],
+                "validators":  23,
+                "workspaceMarkerVersion":  "2.0.0",
+                "sourceAgents":  20,
+                "globalAgents":  14,
+                "gitDescribe":  "v2.0.0",
+                "sourceVersion":  "2.0.0",
+                "globalsVersion":  "2.0.0",
+                "packs":  16
+            },
+    "host":  {
+                 "logicalCpus":  24,
+                 "version":  "10.0.26300.0",
+                 "freeDiskEGb":  217.35,
+                 "arch":  "AMD64",
+                 "totalRamGb":  31.43,
+                 "freeDiskCGb":  161.29,
+                 "os":  "Microsoft Windows 11 Home"
+             },
+    "before":  {
+                   "cmake":  null,
+                   "firebase":  "15.33.0",
+                   "webview2":  "158.0.4370.61",
+                   "node":  "v24.20.0",
+                   "msvcBuildTools":  null,
+                   "swift":  null,
+                   "git":  "2.55.0.windows.5",
+                   "python":  "3.12.10",
+                   "dart":  "3.13.5",
+                   "winget":  "v1.29.380",
+                   "npm":  "11.19.0",
+                   "tscGlobal":  null,
+                   "sqlite3":  "3.50.6 (32-bit; FTS5 MISSING)",
+                   "flutter":  "3.47.6",
+                   "windowsSdk":  null,
+                   "rustc":  null,
+                   "cargo":  null,
+                   "rustup":  null
+               },
+    "recordedAt":  "2026-12-08T15:24:45.3948379Z",
+    "notes":  [
+                  "FTS5 absent from system sqlite3 CLI; rusqlite bundled expected to provide FTS5",
+                  "No Visual Studio / Build Tools / Windows SDK Include tree detected",
+                  "WebView2 Runtime present",
+                  "Swift/Apple verification NOT APPLICABLE on Windows host"
+              ]
+}

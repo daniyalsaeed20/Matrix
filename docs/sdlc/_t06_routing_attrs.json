@@ -1,0 +1,15 @@
+{
+  "scale": "module",
+  "taskType": "kit-pack",
+  "stacks": ["svelte"],
+  "layers": ["stacks", "bootstrap", "routing"],
+  "uncertainty": "low",
+  "securityRisk": false,
+  "uiInvolvement": "none",
+  "regressionRisk": true,
+  "recoveryActive": false,
+  "researchNeeded": false,
+  "unfamiliarTech": false,
+  "recurringDefect": false,
+  "reviewsRequired": ["verifier"]
+}

@@ -1,0 +1,37 @@
+﻿{
+    "schemaVersion":  "1.0.0",
+    "trivialPatch":  true,
+    "mandatoryAgents":  [
+
+                        ],
+    "conditionalAgents":  [
+
+                          ],
+    "unnecessaryAgents":  [
+                              "m4trix-ui-designer",
+                              "m4trix-architect",
+                              "m4trix-product",
+                              "m4trix-debugger",
+                              "m4trix-typescript",
+                              "m4trix-svelte",
+                              "m4trix-rust",
+                              "m4trix-tauri",
+                              "m4trix-sqlite",
+                              "m4trix-swift"
+                          ],
+    "requiredSkills":  [
+                           "pipeline-patch"
+                       ],
+    "requiredValidators":  [
+                               "routing"
+                           ],
+    "deferred":  [
+
+                 ],
+    "errors":  [
+
+               ],
+    "ok":  true,
+    "policyVersion":  "1.0.0",
+    "policyPath":  "e:\\development\\Matrix\\docs\\sdlc\\routing-policy.json"
+}

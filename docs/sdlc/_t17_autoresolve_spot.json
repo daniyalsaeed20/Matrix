@@ -1,0 +1,68 @@
+﻿{
+    "ok":  true,
+    "errors":  [
+
+               ],
+    "warnings":  [
+
+                 ],
+    "checks":  [
+                   {
+                       "name":  "parse",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+
+                                    ]
+                   },
+                   {
+                       "name":  "stack-registry",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+
+                                    ],
+                       "severity":  "BLOCK"
+                   },
+                   {
+                       "name":  "stack-composition",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+
+                                    ],
+                       "severity":  "BLOCK"
+                   },
+                   {
+                       "name":  "tauri-capability",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+
+                                    ],
+                       "severity":  "BLOCK"
+                   },
+                   {
+                       "name":  "csp-policy",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+
+                                    ],
+                       "severity":  "BLOCK"
+                   }
+               ],
+    "taskPath":  "C:\\Users\\Datab\\AppData\\Local\\Temp\\t17-auto-gate-task.json",
+    "runner":  "Invoke-M4trixGuard.ps1",
+    "schemaVersion":  "1.0.0"
+}

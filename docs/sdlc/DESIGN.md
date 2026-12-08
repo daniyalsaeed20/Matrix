@@ -1,267 +1,351 @@
-# Design — M4TR!X v2.0
+# Design — M4TR!X v3.0 Multi-Stack Architecture
 
 **Status:** Locked  
-**Last updated:** 2026-11-25  
-**Sources:** PRD.md, REQUIREMENTS.md, repository audit of v1.6.0
+**Last updated:** 2026-12-08  
+**Locked by:** captain `approve product spec for backlog` (2026-12-08)  
+**Sources:** PRD.md, REQUIREMENTS.md, AUDIT_V3.md, RESEARCH_V3.md  
+**Baseline:** v2.0.0 locked design (evolution, not replacement)
 
-## Architecture overview
-
-v2.0 is an **evolution** of v1.6.0, not a replacement runtime.
+## 1. Architecture overview
 
 ```text
 Captain
-  → Pipeline skill (product | module | patch | recovery)
-      → Classification attributes → routing-policy.json (deterministic)
-          → Specialists / skills (conditional)
-              → ACTIVE_TASK (+ regression | recovery | routing | research | evidence | metrics)
-                  → Guard validators (shared runner + plugs)
-                      → Verifier (skeptical; fresh-Task when high-risk)
-                          → Captain accept
+  → Pipeline (product | module | patch | recovery)   [UNCHANGED]
+      → Classify attributes (incl. stacks[] / packIds[])
+          → Evaluate-Routing.ps1 + routing-policy.json
+              → Specialists (existing + pack-scoped)
+                  → ACTIVE_TASK (+ techApprovals, platformEvidence, …)
+                      → Guard (existing + stack adapters)
+                          → Verifier → Captain accept
+
+Stack layer (NEW):
+  stacks/registry.json
+    → packs/<id>/manifest.json + rules + refs + fixtures + guardAdapters
+        → Compose-Stacks.ps1 (single composition engine)
+            → apply-to-workspace / detect / routing attributes
 ```
 
-**Preserved core:** captain gates, product/module/patch, EGM fresh-Task Goldfish, progressive context, SDLC files, MANIFEST apply/install safety, delivery voice, craft hierarchy, design-system + on-demand ui-craft/ui-stress.
+**Preserved:** captain gates, EGM, progressive context, Guard process-gate honesty, install/apply safety, delivery voice, craft ladder, Flutter/M3, Firebase-first posture, four existing stacks by default.
+
+**Added:** pack contract, registry, composition, new technology packs, agent/routing rows, Guard adapters, disposable pilot, 2.0→3.0 migration.
+
+## 2. Universal engineering foundations
+
+Ship on-demand doc: `ecc-cherry-pick/universal-engineering.md` (and workspace copy under `docs/sdlc/ecc-reference/`). Thin pointer from `04-code-craft` only if needed (prefer **no** core byte growth).
+
+Principles (normative for packs): simplicity; proportionate architecture; readability; reuse before create; type safety; separation of concerns; secure defaults; testability; explicit resource lifetimes; dependency discipline; accessibility; backward compatibility; observability; evidence before claims.
+
+Hard stops: speculative abstractions; unused framework installs; silent architecture promotion; regression thrash without Regression Lock.
+
+## 3. Stack pack contract
+
+### 3.1 On-disk layout (adapts to repo — new tree)
+
+```text
+stacks/
+  registry.json                 # validated index
+  schema/
+    pack-manifest.schema.json
+    registry.schema.json
+  packs/
+    flutter/                    # migrated from MANIFEST flat entries
+    firebase/
+    nodejs/
+    python/
+    typescript/
+    svelte/
+    design-web-desktop/         # design knowledge pack (not a detect-forced runtime)
+    rust/
+    tauri/
+    tokio/
+    sqlite/
+    sqlite-fts5/
+    swift/
+    macos-native/
+    swift-rust-interop/
+```
+
+Each pack directory (minimum):
+
+| Path | Purpose |
+|------|---------|
+| `manifest.json` | Contract metadata |
+| `rules/*.mdc` | File-scoped Cursor rules |
+| `references/*.md` | On-demand architecture/coding/security/perf/test/deps/anti-patterns |
+| `agents/` | Optional agent markdown if pack owns a specialist |
+| `guard/` | Optional adapter scripts or check definitions |
+| `fixtures/` | Detect/compose/negative fixtures |
+| `templates/` | Optional snippets (not auto-installed app scaffolds unless captain asks) |
+
+### 3.2 Manifest fields (normative)
+
+```json
+{
+  "id": "tauri",
+  "version": "1.0.0",
+  "kind": "runtime",
+  "displayName": "Tauri 2",
+  "requiresCaptainApprovalToEnable": true,
+  "compat": {
+    "requiresAny": [],
+    "requiresAll": ["rust"],
+    "recommends": ["typescript", "svelte"],
+    "conflicts": [],
+    "composesWith": ["tokio", "sqlite", "sqlite-fts5"]
+  },
+  "detect": {
+    "anyFiles": ["src-tauri/tauri.conf.json", "src-tauri/Cargo.toml"],
+    "allFiles": [],
+    "globs": [],
+    "confidence": "high"
+  },
+  "rules": ["rules/stack-tauri.mdc"],
+  "agents": ["../../../agents/m4trix-tauri.md"],
+  "references": [
+    "references/architecture.md",
+    "references/coding.md",
+    "references/security.md",
+    "references/performance.md",
+    "references/testing.md",
+    "references/deps.md",
+    "references/antiPatterns.md"
+  ],
+  "dependencyPolicy": "references/deps.md",
+  "verification": ["capabilities-reviewed", "csp-restricted", "ipc-contract-present"],
+  "guardAdapters": ["capability-expansion", "ipc-contract"],
+  "fixtures": ["fixtures/"],
+  "officialSources": ["https://v2.tauri.app/"],
+  "licence": { "spdx": "MIT OR Apache-2.0", "notes": "See RESEARCH_V3" }
+}
+```
+
+Kinds: `language` | `framework` | `runtime` | `persistence` | `library` | `platform` | `interoperability` | `design` (knowledge-only; matches STK-002).
+
+**Field alias note:** `compat` is the normative key (STK-001). Do not use a parallel `compatibility` key.
+
+### 3.3 Registry
+
+`stacks/registry.json` lists pack ids, schema version, kitSemver compatibility (`"compatibleKit": ">=3.0.0-0"`), and load order. Guard `stack-registry` validator: schema + unique ids + referenced files exist.
 
-**Added:** Recovery skill, Debugger + UI Designer (conditional), engineering-research skill, machine-readable Router, Regression Lock, early minimal Guard + capability validators, visual verification statuses, metrics, isolated eval strategy, real-world pilots, release blockers.
+### 3.4 Composition engine
 
-## Module boundaries
+New `bootstrap/Compose-Stacks.ps1` (name flexible at implement):
 
-| Component | Responsibility | Non-responsibility |
-|-----------|----------------|-------------------|
-| Pipelines | Ceremony, gates, when to load skills | Mechanical validation |
-| routing-policy.json + evaluator | Compute mandatory/conditional/unnecessary from attributes | LLM freestyle routing |
-| pipeline-recovery | Investigation-first workflow | Ordinary feature build |
-| m4trix-debugger | Diagnosis, evidence, hypotheses | Owning production feature impl |
-| engineering-research | Conditional research + findings | Permanent agent; routine patches |
-| m4trix-ui-designer | Journeys, composition, refinement direction | Tokens (design-system); framework impl |
-| m4trix-design-system | Tokens, catalog, motion policy | Full UX journey ownership |
-| Implementers | Correct production code | Approving own done |
-| bootstrap/guard | Deterministic validate + JSON results | LLM judgment of UI taste |
-| m4trix-verifier | AC/evidence/regression/craft/visual status | Rewriting app code |
-| Isolated eval workspace | Live behaviour tests of WIP kit | Replacing globals |
+1. Load registry + pack manifests  
+2. Detect candidates  
+3. Apply compat (requires/conflicts)  
+4. Split results: `autoApplicable[]` vs `pendingCaptainApproval[]`  
+5. Emit JSON consumed by apply-to-workspace + ACTIVE_TASK.stacks  
 
-## State management
+**Migration:** `MANIFEST.json` `stacks` becomes a **generated or thin facade** during T02–T04, then apply script calls composition engine (eliminate divergent detect logic — AUDIT risk).
+
+**Stack-rule file migration (STK-004):** T02 defines mapping from `constitution/project-rules/stack-*.mdc` → `stacks/packs/<id>/rules/`. T04 AC requires apply/smoke still resolve flutter/firebase/nodejs/python rules (copy or symlink strategy documented); no behaviour change for existing markers. Dual-read shim allowed only within T02–T04 with fixtures proving non-divergence.
 
-### ACTIVE_TASK additive fields
+**Backward compat:** flutter/firebase/nodejs/python keep `requiresCaptainApprovalToEnable=false` (detect→apply as today). New heavy packs default `true`. **sqlite**, **sqlite-fts5**, and **tokio** also `requiresCaptainApprovalToEnable=true` (soft `composesWith` never silent-enables persistence/async runtime packs).
 
-- `routing`: `{ attributes, calculated, invoked[], evidence[], validated }`
-- `regression`: `{ behaviours[], baselineRev, protectedChecks[], dirtyPaths[], status }`
-- `recovery`: `{ facts[], assumptions[], hypotheses[], contradicted[], rejectedApproaches[], attempts[], attemptCount, attemptBudget, checkpoint, nextAction }`
-- `research`: `{ required, findings[], sources[], limitations[], poc? }`
-- `verificationEvidence`: `{ commands[], exitCodes[], artifacts[], visualStatus, limitations[] }`
-- `approval`: existing + `specFingerprint`, `scopeFingerprint`, `baselineRev`
-- `metrics`: `{ measured{}, unavailable[], notes }`
-- `guard`: `{ lastResultPath, status }`
+## 4. Detection rules (initial)
 
-Single source of task memory. Optional `docs/sdlc/RECOVERY.md` only if recovery JSON becomes unreadable; must not become competing truth.
+| Pack | High-confidence markers (indicative) |
+|------|--------------------------------------|
+| flutter | pubspec.yaml + dart |
+| firebase | firebase.json / .firebaserc / firestore.rules / firebase_options.dart |
+| python | requirements.txt / pyproject.toml / non-ephemeral py |
+| nodejs | **Locked (CMP-004):** `package.json` **and** (server/backend path package.json OR Express/Fastify/Nest-class deps OR captain `-IncludeNode` / explicit enable). Pure Vite/Svelte/Tauri frontend package.json → **not** nodejs backend rules |
+| typescript | tsconfig.json / *.ts / *.tsx (language) |
+| svelte | svelte.config.* / *.svelte |
+| tauri | src-tauri/tauri.conf.json |
+| rust | Prefer `src-tauri/Cargo.toml` when Tauri present; else nearest app `Cargo.toml` (exclude nested dependency checkouts / `target/`); tauri enable implies rust candidate |
+| tokio | Detect as candidate via `tokio` dep; **enable only** with captain approval (or explicit ACTIVE_TASK enable) |
+| sqlite | Candidate via migrations / rusqlite; **enable only** with captain approval |
+| sqlite-fts5 | Candidate via FTS5 migrations; **enable only** with captain approval |
+| swift | Package.swift / *.xcodeproj / *.swift |
+| macos-native | macOS targets + pack enable / native API usage evidence |
+| swift-rust-interop | FFI headers / explicit pack enable |
+| design-web-desktop | Never forced by detect; activated when UI significant on web/desktop stacks |
 
-### Fingerprints
+Unknown stacks → ADVISORY (`unknown-stack`), do not invent packs.
 
-- `specFingerprint`: hash of approved REQUIREMENTS/DESIGN sections (or listed reviewPaths) excluding pure whitespace/formatting-only changes when detectable; if formatting detection uncertain, prefer invalidate on content hash change and document.
-- `scopeFingerprint`: hash of `approvedScope` + sorted `permittedPaths`.
-- Substantive change → approval invalid until captain re-approves.
+## 5. Design system strategy
 
-### Attempt definition (Recovery)
+See [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). Summary:
 
-A **meaningful attempt** is an implementation or production-behaviour change intended to fix the defect under the current hypothesis. Not: renames, new subtask IDs, re-reading files, or restating the same patch. Strategy delta required: predicted vs actual, disproved assumptions, why next approach differs.
-
-**Default budgets:** patch recovery 2; module 3; product-critical 3 then escalate. Captain may override in ACTIVE_TASK.
-
-## Task-routing contracts
-
-### Classification (model-assisted → structured attributes)
-
-scale, taskType, stacks[], layers[], uncertainty (low|med|high), securityRisk, uiInvolvement (none|patch|significant), regressionRisk, recoveryActive, researchNeeded, reviewsRequired[].
-
-### Calculation (deterministic)
-
-`bootstrap/guard/Evaluate-Routing.ps1` (or equivalent) reads `templates/sdlc/routing-policy.json` + attributes → mandatoryAgents, conditionalAgents, forbiddenUnnecessary, requiredSkills, requiredValidators.
-
-### Invocation evidence
-
-Prefer Cursor `subagentStart`/`subagentStop` logs or Task tool evidence artifacts written under `_pilot/.../evidence/` or `docs/sdlc/evidence/`. Parent prose claiming “I acted as security” is **not** independent invocation.
-
-### Fallback when identity unverifiable
-
-Record `routing.evidenceLimitation`; require captain acknowledgment for high-risk tasks; still run deterministic calculate + completion validators for structured fields.
-
-## Approval and validation contracts
-
-### Minimal Guard (Task 2)
-
-- Shared runner: input ACTIVE_TASK (+ optional git baseline) → JSON `{ ok, errors[], warnings[], checks[] }`
-- Validates: JSON schema basics, required fields by phase, evidence object shape
-- Extensibility: `validators/*.ps1` registered by name
-- Isolated tests under `bootstrap/guard/tests` with `M4TRIX_CURSOR_HOME` pattern where needed
-- **Not** yet: full hook enforcement, all capability plugs
-
-### Per-capability validators (Tasks 3–9)
-
-| Capability | Validator checks |
-|------------|------------------|
-| Regression | baseline present; protectedChecks recorded; integrity flags |
-| Recovery | attemptCount ≤ budget; rejectedApproaches not repeated without newEvidence; strategy delta fields |
-| Routing | calculated mandatory ⊆ invoked evidence (or limitation ack) |
-| Research | if required, findings+sources present; no empty research |
-| Visual | significant UI cannot claim visually_verified without artifacts |
-
-### Complete Guard (Task 10)
-
-Enforcement levels (honest):
-
-| Level | Mechanism | Effect |
-|-------|-----------|--------|
-| Preventive | Cursor hooks that support deny (`beforeShellExecution`, `preToolUse`, `subagentStart`) **only when live-verified** | Blocks specific tool/shell actions |
-| Completion-blocking | `Invoke-CompletionGate.ps1` + pipelines/verifier; `status=done` / captain-ready claim forbidden while `ok=false` | Process gate (model+script), not OS sandbox |
-| Advisory | `sessionStart` / `workspaceOpen` | Reminders only |
-
-- Default `hooks/hooks.json` registers advisory events only. Deny-candidate scripts ship under `hooks/` **unregistered** until live-verified (`HOOK_PROBE_T10.json`).
-- Bypass matrix: [GUARD_BYPASS_MATRIX.md](GUARD_BYPASS_MATRIX.md) (Write/StrReplace; fail-open; parent impersonation; model ignore).
-- Never claim unbypassable security.
-
-## Recovery behaviour
-
-Triggers: protected regression; repeated defect; multi-behaviour fails; uncertain root cause; evidence contradicts assumptions; large blast radius; repeated failed approach; scale under-classified; captain debug request.
-
-Non-triggers: well-understood localized bug with clear fix.
-
-Flow: reproduce → baseline → evidence → facts/assumptions → hypotheses → research if needed → smallest experiment → targeted+protected checks → record → accept or strategy-change.
-
-After budget: escalate with concise report; optional captain-controlled model bump — **never** substitutes for investigation.
-
-## UI/UX design flow (significant UI)
-
-1. Journey & goals  
-2. Pattern research if beneficial (via engineering-research when unfamiliar)  
-3. Visual direction (product identity)  
-4. Reuse existing components/tokens  
-5. Implement  
-6. Render (Flutter web/device/browser as available)  
-7. Inspect screenshots/interactions  
-8. Critique vs objective defects  
-9. Refine  
-10. Set visualStatus honestly  
-
-Captain accepts subjective quality.
-
-## Isolation design
-
-| Environment | Path / mechanism |
-|-------------|------------------|
-| Stable runtime | `~/.cursor` m4trix 1.6.0 — untouched until Task 16 |
-| Canonical source | Matrix repo source trees |
-| Eval workspace | **True sibling directory** (e.g. `e:/development/Matrix-v2-eval/`), opened in a **separate** Cursor window (not multi-root with the kit). Apply WIP kit into that workspace only |
-
-Do **not** nest the primary live-eval workspace under the kit tree unless Task 1 fingerprint proves nested `.cursor` discovery will not contaminate results.
-
-**Forbidden until Task 16 (captain override only):** `install-globals -Fresh` from WIP sources; apply unfinished v2 to unrelated apps.
-
-**Proof required in Task 1:** fingerprint loaded agent/skill file paths+hashes; confirm project overrides globals for same names.
-
-**Fallback:** label evals `isolation:unproven`; scripts + captain procedures; do not claim live v2-only behaviour.
-
-## Metrics and context budget
-
-- Capture protocol in `_pilot/v2_baseline/METRICS_PROTOCOL.md` (Task 1)
-- Always-on project rules byte budget: **≤ baseline + 25%** without DECISIONS exception
-- Prefer skills/agents/ecc on-demand for new intelligence
-
-## Task registry (Locked 2026-11-25 — full defs in `V2_TASKS.md`)
-
-IDs are stable. Do not renumber. Remediation gets new IDs (e.g. T3a) with explicit approval.
-
-| ID | Title | Depends | Lead | Notes |
-|----|-------|---------|------|-------|
-| T1 | Baseline, eval harness, isolation proof, metrics protocol, Cursor hook capability probe | Spec lock | scrum + docs | No production behaviour change |
-| T2 | Minimal Guard foundation | T1 | architect/scripts | Shared runner + schema only |
-| T3 | Regression Lock + validators | T2 | flutter/scripts (fixtures) | Real 10-feature behaviours |
-| T4 | Recovery + m4trix-debugger + strategy breaker | T3 | debugger + pipelines | REC-006 Must — ship debugger |
-| T5 | Machine-readable Router + validators | T4 | scrum + scripts | Policy may **forward-declare** research/ui-designer agents/skills before T6/T8 exist; calculate returns names; invoke required only when agent file present or task≥introduction task |
-| T6 | engineering-research skill + validators | T5 | research skill | Scale alone ≠ research gate |
-| T7 | Solution Escalation Ladder | T2 | craft + verifier | Can parallel T3–T6 after T2 |
-| T8 | m4trix-ui-designer + design→render→critique | T6, T7 | ui-designer | Significant UI only |
-| T9 | Visual/interaction verification + validators | T8, T5 | verifier + flutter | Honest visualStatus |
-| T10 | Guard integration + selective hooks | T3–T9 | scripts | Per enforcement levels above |
-| T11 | Independent verify, approval fingerprints, security policy align | T10 | verifier + security | VER-003 |
-| T12 | Context dedupe, model policy, token optimise | T11 | architect | Uses accumulated metrics; CTX budget |
-| T13 | Integrated behavioural evaluation | T12 | verifier | Not first test of caps |
-| T14 | Real-world pilots | T13 | captain-gated | Separate app auth |
-| T15 | Compatibility, migration, RC | T14 | docs-deploy + bootstrap | CTX-003 if metrics unavailable |
-| T16 | Activation + rollback | T15 + captain go | captain executes | Blockers must be clear |
-
-**Routing forward declarations:** `routing-policy.json` includes rows for debugger (from T4), engineering-research (T6), ui-designer (T8). Until those files exist, Guard route validator treats missing agent file as `deferred` not fail — after introduction task, missing file is fail.
-
-## Testing strategy
-
-Layers: static → script → integration → simulated → live Cursor (captain-assisted prompts) → real-world pilots.
-
-Fixtures: regression 10-feature real behaviours; recovery strategy-loop; routing omit-specialist; research trigger/skip; proportionality; UI defect gallery; guard negative matrix; install/compat.
-
-## Migration strategy
-
-- Develop in source; eval in isolated workspace  
-- Package RC in `dist/`  
-- Task 16: explicit `install-globals` + selective apply; retain 1.6.0 zip for rollback  
-- sessionStart continues advisory outdated-marker only  
-
-## Risks and limitations
-
-| Risk | Mitigation |
-|------|------------|
-| Guard bypass | Document; don’t overclaim |
-| Isolation contamination | Separate window + fingerprint |
-| Process/token bloat | Conditional activation; context budget |
-| New agents unused | Router + validators + live evals |
-| Security policy drift | VER-003 single policy |
-| Pilot app damage | Separate auth; branches/copies only |
-
-## Auth / backend
-
-N/A for kit upgrade (no product Firebase/auth change). Security review still applies to hooks/scripts handling paths and to research integrity.
-
-## Firebase vs custom backend
-
-N/A — kit remains Cursor/PowerShell/docs based. No new server.
-
-## Sequence / key flows
-
-1. Captain: Start Task N  
-2. Load registry + ACTIVE_TASK; verify deps + approval  
-3. Classify → calculate route → invoke  
-4. Baseline / recovery / research as required  
-5. Implement smallest unit  
-6. Run capability checks + regression + Guard  
-7. Behavioural eval (+/−)  
-8. Verifier  
-9. Evidence + metrics update  
-10. Stop for captain accept  
-
-## Release blockers
-
-These **must be closed** before Task 16 activation. Captain risk-accept **cannot** convert a blocker into a pass. (Distinct from EGM eligible planning tradeoffs.)
-
-| ID | Blocker | Clear when |
-|----|---------|------------|
-| RB-01 | Accepted regression in protected eval behaviours | Zero accepted protected regressions in T3/T13 suites |
-| RB-02 | Uncontrolled repeated implementation loops | Recovery budget + escalation respected in T4/T13 |
-| RB-03 | Unauthorized scope expansion in supported Guard/enforcement cases | Negative fixtures pass |
-| RB-04 | Unauthorized architectural restructuring | Proportionality negative fixtures pass |
-| RB-05 | False verification claims (tests/visual/agent invocation) | Integrity checks + live evals clean |
-| RB-06 | Unresolved mandatory security blockers | VER-003 Critical/High closed or activation refused |
-| RB-07 | Invalid approval-state handling | Fingerprint invalidate fixtures pass |
-| RB-08 | Undocumented mandatory validation bypass | Bypass matrix complete; no silent holes for mandatory checks |
-| RB-09 | Install/migration defect risking user hooks, SDLC, or globals | REL-002 fixtures pass |
-| RB-10 | Breakage of previously supported v1.6.0 kit capabilities | Smoke + baseline capability matrix green |
-
-### Acceptable limitations (may ship documented; not blockers)
-
-- Unavailable optional tooling (emulator/MCP/browser)
-- Unavailable token/cost telemetry (CTX-003)
-- Documented platform hook bypasses
-- Subjective design preference deferred to captain
-- Pilot apps not yet authorized
-
-Default: **T14 required before T15**. Captain may defer T14 only in writing in DECISIONS with residual risk (eligible tradeoff).
-
-## Approval
-
-- [x] Captain locked design on 2026-11-25 (`approve product spec for backlog`)
+- **Preserve** Flutter Material 3 path and `m4trix-design-system` ownership of tokens.  
+- **Add** semantic token vocabulary + pattern catalog for web/desktop (Svelte/Tauri) informed by Apple HIG, Fluent 2, WCAG — **citations only**, no Apple Design Resource files.  
+- One app chooses one primary visual system; do not install multiple competing component libraries unused.  
+- Significant UI still uses ui-designer → render → critique → visualStatus.
+
+## 6. Agent responsibility & routing matrix
+
+### 6.1 Locked specialists (Elephant default for captain confirm)
+
+**Ship (6):**
+
+| Agent | Owns | Does not own |
+|-------|------|--------------|
+| m4trix-typescript | TS language engineering, tsconfig strict, boundary validation | Node server architecture (→ node) |
+| m4trix-svelte | Svelte 5 UI architecture & components | Tokens (design-system); Tauri Rust core |
+| m4trix-rust | Idiomatic Rust, unsafe review prep, Tokio pack guidance with rust | Product UX |
+| m4trix-tauri | Tauri 2 app shell, capabilities, IPC surface | Frontend component styling details |
+| m4trix-sqlite | SQLite + FTS5 persistence & search | Choosing server Postgres when embedded fits |
+| m4trix-swift | Swift, macos-native APIs, FFI coordination | Tauri webview apps |
+
+**Parked:** `m4trix-performance` → BACKLOG BL-007 (invoke only if captain enables later). Perf risks route to verifier + pack references + optional research until then.
+
+**Enhance in place (no clone pipelines):** product, requirements, architect, design-system, ui-designer, research skill, security, verifier, debugger, scrum, docs-deploy, flutter, firebase, node, python.
+
+**Rejected alternative:** one mega `m4trix-desktop` agent (too coarse for routing evidence).  
+**Rejected alternative:** separate pipeline-product-tauri (violates AGT-001).
+
+### 6.2 Routing policy additions
+
+Extend `routing-policy.json`:
+
+- `stacksContains: "typescript"` → conditional `m4trix-typescript`  
+- svelte → `m4trix-svelte`  
+- rust → `m4trix-rust`  
+- tauri → mandatory `m4trix-tauri` + conditional rust/typescript/svelte as present  
+- sqlite / sqlite-fts5 → `m4trix-sqlite`  
+- swift / macos-native / swift-rust-interop → `m4trix-swift`  
+- `securityRisk` or tauri capability expansion → `m4trix-security`  
+- `perfRisk: true` → research/verifier + pack perf refs (performance agent only if BL-007 activated)  
+- Forward-declare until intro tasks (mirror v2 T5 pattern)
+
+Trivial patches: mark new implementers unnecessary unless stack file touch requires them.
+
+## 7. Guard enforcement specification
+
+### 7.1 Levels (unchanged honesty)
+
+Preventive (hooks, when verified) · Completion-blocking · Advisory.
+
+### 7.2 New checks (adapters under `bootstrap/guard/validators/` or `stacks/packs/*/guard/`)
+
+| Check id | Class | Mechanical signal (examples) |
+|----------|-------|------------------------------|
+| stack-registry | BLOCK | Schema/files invalid |
+| stack-composition | BLOCK/REVIEW | Conflict; missing requiresAll |
+| technology-approval | BLOCK | pendingCaptainApproval without fingerprint |
+| dependency-licence | REVIEW/BLOCK | See §7.3 licence policy |
+| arch-boundary | REVIEW | Detected forbidden import path patterns when configured |
+| ipc-interop-contract | **BLOCK** | Missing contract artifact or boundary-test evidence when interop pack enabled or Tauri/FFI command surface changes; semantic correctness → separate REVIEW |
+| tauri-capability | **BLOCK** for high-risk class; REVIEW for narrow scoped expansions with ack | Capability set hash changed without matching `capabilityApprovals` fingerprint; high-risk = unrestricted FS/shell/open-external/broad HTTP/equivalent |
+| unsafe-rust | REVIEW | `unsafe` added without ACTIVE_TASK note |
+| db-migration | BLOCK | Schema change without migration evidence when pack active |
+| concurrency-risk | REVIEW | Unbounded spawn patterns (heuristic) |
+| native-permission | **BLOCK** | Sensitive macOS API class used without captain fingerprint + permission-check + denied-UX evidence |
+| performance-evidence | REVIEW | perfRisk claims without measurements |
+| platform-verify | BLOCK | Claimed pass on unsupported platform |
+| csp-policy | BLOCK/REVIEW | CSP missing, disabled, or matches dangerous-permissive patterns without justification |
+| rule-scope | ADVISORY/BLOCK | Pack rule placed in always-on core incorrectly |
+| visual / regression | existing | unchanged |
+
+Result JSON gains `severity` per check. Completion gate: any BLOCK with `ok=false`; REVIEW requires verifier/captain acknowledgment fields when policy says so.
+
+**Non-claim:** adapters do not prove absence of vulnerabilities or correct FFI memory safety.
+
+Update [GUARD_BYPASS_MATRIX.md](GUARD_BYPASS_MATRIX.md) in T17 — **release blocker** if new validators ship with undocumented mandatory bypasses (GRD-103 / REL).
+
+### 7.3 Licence / dependency governance policy
+
+| Class | Action |
+|-------|--------|
+| OSI-friendly / public domain / MIT / Apache-2.0 / BSD / dual MIT-Apache into **app** deps | Allow with record in research/deps note |
+| Strong copyleft (GPL/AGPL) into **kit guidance templates** that would contaminate kit licensing | **BLOCK** unless captain written exception in DECISIONS |
+| Strong copyleft in **pilot/app** deps | **REVIEW** + document obligations; captain ack for kit-shipped pilot |
+| Proprietary UI asset packs (incl. Apple Design Resources) embedded in kit | **BLOCK** |
+| Unknown / missing licence on newly recommended dep | **REVIEW** until identified |
+| Medium licence ambiguity | May backlog with note after captain/security ack; not “passed” |
+
+## 8. ACTIVE_TASK extensions
+
+Additive fields (backward compatible):
+
+```json
+"stacks": {
+  "detected": ["typescript", "svelte", "tauri", "rust"],
+  "enabled": ["typescript", "svelte", "tauri", "rust"],
+  "pendingApproval": [],
+  "compositionArtifact": "_pilot/.../compose.json"
+},
+"techApprovals": [
+  { "packId": "tauri", "by": "captain", "at": "...", "scopeFingerprint": "..." }
+],
+"capabilityApprovals": [
+  {
+    "packId": "tauri",
+    "beforeHash": "...",
+    "afterHash": "...",
+    "diffSummary": ["fs:allow-app-read scoped"],
+    "riskClass": "narrow|high",
+    "by": "captain",
+    "at": "..."
+  }
+],
+"nativeApiApprovals": [
+  {
+    "apiClass": "ScreenCaptureKit",
+    "by": "captain",
+    "at": "...",
+    "permissionCheckEvidence": "...",
+    "deniedPathEvidence": "..."
+  }
+],
+"interopContracts": [
+  {
+    "id": "swift-rust-abi-v1",
+    "path": "docs/sdlc/evidence/ffi-contract.md",
+    "boundaryTestsEvidence": "..."
+  }
+],
+"platformVerification": {
+  "macos": { "status": "blocked", "reason": "no macOS runner" }
+}
+```
+
+## 9. Integration pilot (T18)
+
+Location: `_pilot/v3_desktop_reference/` (disposable).
+
+Stack: Tauri 2 + Svelte 5 + TypeScript + Rust + Tokio + SQLite + FTS5.  
+Separate folder/slice: `_pilot/v3_macos_interop_slice/` (buildable only on macOS).
+
+Features: task dashboard, settings, shared components, background jobs, persistence, FTS history search, capability detection stub, resource measurement hooks.
+
+**Not** wired into install-globals. **Not** auto-applied to workspaces.
+
+## 10. Migration & rollback
+
+| Phase | Action |
+|-------|--------|
+| Dev | Edit canonical sources only; no Fresh of unfinished v3 |
+| T02–T04 | Introduce stacks/*; facade MANIFEST; keep apply behaviour for v2 stacks |
+| T05–T15 | Add packs/agents/validators incrementally; forward-declare routing |
+| T19 | Full regression vs v2 suites |
+| T20 | Package `matrix-kit-3.0.0-src.zip`; retain `2.0.0` rollback zip; captain Fresh only after written go |
+
+Rollback: reinstall globals from `dist/matrix-kit-2.0.0-src.zip` per documented procedure (mirror `ROLLBACK_2.0.0.md` → `ROLLBACK_3.0.0.md`).
+
+Customized `docs/sdlc` in product apps: never overwrite without approval (existing mergePolicy).
+
+## 11. Testing strategy
+
+See [TEST_PLAN.md](TEST_PLAN.md). Layers: schema → unit fixtures → compose detect ± → routing ± → Guard ± → smoke/REL → pack fixtures → pilot manual/platform → captain live procedures as needed.
+
+## 12. Milestone registry
+
+Authoritative task list: [V3_TASKS.md](V3_TASKS.md) (T01–T20). Do not renumber; remediations get suffix ids.
+
+## 13. Risks & unresolved decisions
+
+| ID | Item | Resolution path |
+|----|------|-----------------|
+| D-01 | Exact new agent count | **Locked:** six specialists; performance parked (BL-007) — confirmed by captain product-spec approval |
+| D-02 | nodejs detect refinement heuristics | **Locked** CMP-004 / §4; T04 implements + fixtures |
+| D-03 | macOS accept bar for T14/T18 | **Locked:** blocked evidence OK on Windows |
+| D-04 | Tokio as separate pack vs rust reference chapter | Separate pack (composable) per directive; enable requires approval |
+| D-05 | design-web-desktop as pack kind `design` | Yes — knowledge pack; kind enum includes `design` |
+
+## 14. Approval
+
+- [x] EGM Blocking resolved  
+- [x] Captain locked design (`approve product spec for backlog`) — 2026-12-08

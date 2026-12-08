@@ -1,0 +1,122 @@
+﻿{
+    "ok":  true,
+    "schemaVersion":  "1.0.0",
+    "runner":  "Compose-Stacks.ps1",
+    "workspace":  "E:\\development\\Matrix\\stacks\\fixtures\\compose\\workspaces\\rust-crate",
+    "kitRoot":  "E:\\development\\Matrix",
+    "candidates":  [
+                       "rust"
+                   ],
+    "autoApplicable":  [
+                           "rust"
+                       ],
+    "pendingCaptainApproval":  [
+
+                               ],
+    "blocked":  [
+
+                ],
+    "advisory":  [
+
+                 ],
+    "detectNotes":  [
+                        "rust-cargo-markers"
+                    ],
+    "packs":  {
+                  "rust":  {
+                               "id":  "rust",
+                               "kind":  "language",
+                               "requiresCaptainApprovalToEnable":  true,
+                               "rules":  [
+                                             "stacks/packs/rust/rules/stack-rust.mdc"
+                                         ],
+                               "agents":  [
+
+                                          ],
+                               "ruleBasenames":  [
+                                                     "stack-rust.mdc"
+                                                 ]
+                           }
+              },
+    "facade":  {
+                   "flutter":  {
+                                   "detect":  [
+                                                  "pubspec.yaml",
+                                                  "**/*.dart"
+                                              ],
+                                   "rules":  [
+                                                 "constitution/project-rules/stack-flutter.mdc",
+                                                 "constitution/project-rules/stack-flutter-reusability.mdc"
+                                             ],
+                                   "agents":  [
+                                                  "agents/m4trix-flutter.md"
+                                              ],
+                                   "ruleBasenames":  [
+                                                         "stack-flutter.mdc",
+                                                         "stack-flutter-reusability.mdc"
+                                                     ]
+                               },
+                   "firebase":  {
+                                    "detect":  [
+                                                   "firebase.json",
+                                                   ".firebaserc",
+                                                   "firestore.rules",
+                                                   "**/firebase_options.dart"
+                                               ],
+                                    "rules":  [
+                                                  "constitution/project-rules/stack-firebase.mdc"
+                                              ],
+                                    "agents":  [
+                                                   "agents/m4trix-firebase.md"
+                                               ],
+                                    "ruleBasenames":  [
+                                                          "stack-firebase.mdc"
+                                                      ]
+                                },
+                   "nodejs":  {
+                                  "detect":  [
+                                                 "package.json",
+                                                 "functions/package.json",
+                                                 "backend/package.json",
+                                                 "api/package.json",
+                                                 "server/package.json"
+                                             ],
+                                  "rules":  [
+                                                "constitution/project-rules/stack-nodejs.mdc"
+                                            ],
+                                  "agents":  [
+                                                 "agents/m4trix-node.md"
+                                             ],
+                                  "ruleBasenames":  [
+                                                        "stack-nodejs.mdc"
+                                                    ]
+                              },
+                   "python":  {
+                                  "detect":  [
+                                                 "requirements.txt",
+                                                 "pyproject.toml",
+                                                 "**/*.py"
+                                             ],
+                                  "rules":  [
+                                                "constitution/project-rules/stack-python.mdc"
+                                            ],
+                                  "agents":  [
+                                                 "agents/m4trix-python.md"
+                                             ],
+                                  "ruleBasenames":  [
+                                                        "stack-python.mdc"
+                                                    ]
+                              }
+               },
+    "cmp004":  {
+                   "typescriptMarkers":  false,
+                   "nodejs":  false,
+                   "includeNode":  false
+               },
+    "errors":  [
+
+               ],
+    "warnings":  [
+
+                 ]
+}

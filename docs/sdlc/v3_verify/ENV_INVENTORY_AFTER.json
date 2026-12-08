@@ -1,0 +1,21 @@
+{
+    "recordedAt":  "2026-12-08T15:57:43.7799692Z",
+    "rustc":  "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "cargo":  "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustup":  "rustup 1.29.3 (edbc831ce 2026-11-02)",
+    "cargoAudit":  "cargo-audit-audit 0.23.0",
+    "msvcLink":  "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\link.exe",
+    "vsBuildTools":  "Microsoft.VisualStudio.2022.BuildTools 17.14.45 + VCTools",
+    "webview2":  "158.0.4370.61",
+    "node":  "v24.20.0",
+    "npm":  "11.19.0",
+    "sqlite3CliFts5":  "MISSING",
+    "fts5ViaRusqliteTests":  "PASSED",
+    "swiftAppleApis":  "BLOCKED / NOT APPLICABLE on Windows",
+    "installs":  [
+                     "winget Rustlang.Rustup 1.29.3",
+                     "winget Microsoft.VisualStudio.2022.BuildTools VCTools includeRecommended",
+                     "cargo install cargo-audit --locked 0.23.0",
+                     "npm i -D @types/node@22 (pilot local)"
+                 ]
+}

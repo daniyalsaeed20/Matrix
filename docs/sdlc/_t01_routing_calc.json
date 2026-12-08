@@ -1,0 +1,29 @@
+﻿{
+    "schemaVersion":  "1.0.0",
+    "trivialPatch":  false,
+    "mandatoryAgents":  [
+
+                        ],
+    "conditionalAgents":  [
+
+                          ],
+    "unnecessaryAgents":  [
+
+                          ],
+    "requiredSkills":  [
+
+                       ],
+    "requiredValidators":  [
+                               "routing",
+                               "regression"
+                           ],
+    "deferred":  [
+
+                 ],
+    "errors":  [
+
+               ],
+    "ok":  true,
+    "policyVersion":  "1.0.0",
+    "policyPath":  "docs\\sdlc\\routing-policy.json"
+}

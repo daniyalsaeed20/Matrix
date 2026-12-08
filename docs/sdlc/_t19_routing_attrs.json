@@ -1,0 +1,16 @@
+{
+  "scale": "module",
+  "regressionRisk": true,
+  "trivialPatch": false,
+  "reviewsRequired": ["verifier"],
+  "unfamiliarTech": false,
+  "uiInvolvement": "none",
+  "taskType": "kit-regression",
+  "recoveryActive": false,
+  "securityRisk": false,
+  "stacks": [],
+  "researchNeeded": false,
+  "recurringDefect": false,
+  "uncertainty": "low",
+  "layers": ["bootstrap", "guard", "pilot", "docs"]
+}

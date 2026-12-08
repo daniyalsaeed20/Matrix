@@ -1,0 +1,22 @@
+[
+    "bootstrap/Compose-Stacks.ps1",
+    "bootstrap/apply-to-workspace.ps1",
+    "bootstrap/smoke-tests.ps1",
+    "stacks/registry.json",
+    "stacks/MIGRATION.md",
+    "stacks/packs/flutter/",
+    "stacks/packs/firebase/",
+    "stacks/packs/nodejs/",
+    "stacks/packs/python/",
+    "stacks/fixtures/compose/",
+    "stacks/fixtures/Invoke-FacadeNondivergenceTests.ps1",
+    "stacks/fixtures/README.md",
+    "docs/sdlc/ACTIVE_TASK.json",
+    "docs/sdlc/DECISIONS.md",
+    "docs/sdlc/V3_TASKS.md",
+    "docs/sdlc/MODULE_HANDOFF.md",
+    "docs/sdlc/AUDIT_V3.md",
+    "docs/sdlc/_t04_routing_attrs.json",
+    "docs/sdlc/_t04_routing_calc.json",
+    "docs/sdlc/_t04_compose_sample.json"
+]

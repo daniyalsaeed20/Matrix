@@ -26,6 +26,7 @@ Upstream project: [affaan-m/ECC](https://github.com/affaan-m/ECC) (MIT License).
 | `egm.md` | [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) (Apache-2.0) — Elephant/Goldfish planning review mapped to pipelines + `egm-review` skill; do not install the upstream plugin |
 | `ui-craft.md` | [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT) — selective craft + motion principles from `emil-design-eng`, `remove-animations`, `review-animations`; condensed into existing design-system / implementer / verifier roles; **do not** install upstream skills |
 | `ui-stress.md` | [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT) — proportional UI worst-case checks adapted from `break-ui` into verifier; no new agent |
+| `universal-engineering.md` | m4tr!x native — UNI-001/002 cross-stack foundations (DESIGN §2); on-demand only; packs/verifiers cite; not always-on |
 
 ## Attribution
 
