@@ -1,15 +1,16 @@
 {
     "version":  "3.0.0-rc.1",
-    "gitHead":  "ed65edec77f6ebeb6918ad110346c8ba07bc2127",
+    "gitHead":  "afe14c88a4f84c9a13648dd9475e9eaccb4f1752",
     "archive":  "dist/matrix-kit-3.0.0-rc.1-src.zip",
-    "sha256":  "e79a6e3a1e6976a355f62c8c00059ad5f59a3a982a76741338e47883a7a48b92",
-    "bytes":  2060364,
-    "fileCount":  1494,
+    "sha256":  "ed19917f4b23294d1f9bc3c315aa17e28209f3971dcde5f11f42ae7926f5f55e",
+    "bytes":  2061058,
+    "fileCount":  1496,
     "rollbackZipRetained":  true,
-    "packagedAtUtc":  "2026-12-08T16:33:45.5180238Z",
+    "v2RollbackZip":  "dist/matrix-kit-2.0.0-src.zip",
+    "packagedAtUtc":  "2026-12-08T16:34:30.0026559Z",
     "notes":  [
-                  "Does not activate machine globals",
+                  "Packaged from reviewed local checkpoint; does not activate globals",
                   "Does not install product toolchains",
-                  "target/ and node_modules excluded from package"
+                  "target/ and node_modules excluded"
               ]
 }
