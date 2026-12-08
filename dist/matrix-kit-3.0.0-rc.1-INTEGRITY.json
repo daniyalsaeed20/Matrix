@@ -1,0 +1,15 @@
+{
+    "version":  "3.0.0-rc.1",
+    "gitHead":  "ed65edec77f6ebeb6918ad110346c8ba07bc2127",
+    "archive":  "dist/matrix-kit-3.0.0-rc.1-src.zip",
+    "sha256":  "e79a6e3a1e6976a355f62c8c00059ad5f59a3a982a76741338e47883a7a48b92",
+    "bytes":  2060364,
+    "fileCount":  1494,
+    "rollbackZipRetained":  true,
+    "packagedAtUtc":  "2026-12-08T16:33:45.5180238Z",
+    "notes":  [
+                  "Does not activate machine globals",
+                  "Does not install product toolchains",
+                  "target/ and node_modules excluded from package"
+              ]
+}

@@ -1,27 +1,22 @@
-# MODULE_HANDOFF — V3 verification exercise → T20 gate
+# Module handoff — v3.0.0-rc.1
 
-## Delivered (2026-12-08 verification directive)
+## Done this directive
 
-- Consolidated pack under `docs/sdlc/v3_verify/` (baseline, packs, agents/Guard, ERP plan, verification matrix, release readiness, revised T20, EGM notes, ENV inventories, install logs)
-- Authorised installs: rustup/rustc 1.100.1, VS 2022 Build Tools VCTools, cargo-audit
-- T18 pilot native path unblocked on Windows: `cargo test` (8), clippy, `tauri build --no-bundle`, WebView screenshot
-- Scoped pilot fixes: `@types/node`, icons, tauri.conf icon list, rustfmt
-- Guard / compose / registry / always-on re-verified green
-- ERP audited: **MISSING** as permanent capability; plan only (`03_ERP_AUDIT_AND_PLAN.md`)
+- DEP-01 remediated (`rusqlite` 0.41.1 / `libsqlite3-sys` 0.39.1 / SQLite 3.54.1); audit 0 vulns
+- Permanent ERP implemented (`bootstrap/erp/`, pack `environment`, Guard `env-readiness`, pipeline notes)
+- EGM blockers RC-B01/RC-B02 resolved (ApprovalRecordPath + UNKNOWN rejection)
+- Windows native re-verify + process-tree performance samples
+- Local git checkpoint + `dist/matrix-kit-3.0.0-rc.1-src.zip`
 
-## Explicit non-goals / still blocked
+## Explicitly not done
 
-- No commit / tag / packaging / Fresh / ERP implementation
-- macOS / Swift / Apple interop live verification
-- DEP-01 (`libsqlite3-sys` advisory) unresolved
-- Machine globals still v2.0.0 / 14 agents
+- Fresh / machine globals activation
+- Stable v3.0.0 designation
+- Remote push / release tags
+- macOS / Swift live verification
 
-## Next (captain decisions)
+## Captain next
 
-1. DEP-01: fix rusqlite vs risk-accept for RC  
-2. ERP plan: approve implement / amend / defer  
-3. Approve revised T20 plan (`docs/sdlc/v3_verify/T20_REVISED_PLAN.md`)  
-4. Git checkpoint when ready  
-5. Packaging then captain Fresh  
-
-Start here: `docs/sdlc/v3_verify/CAPTAIN_SUMMARY.md`
+1. Review `docs/sdlc/v3_verify/CAPTAIN_SUMMARY.md`
+2. Optional Fresh via `_pilot/v3_activation/ACTIVATION_CHECKLIST.md`
+3. macOS handoff: `docs/sdlc/v3_verify/07_MACOS_VERIFICATION_HANDOFF.md`
