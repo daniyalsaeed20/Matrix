@@ -1,0 +1,3 @@
+﻿b9fea7fe958220a55e41cafa897a9e90b42ed98c Refresh 3.0.0-rc.1 integrity metadata to the final local checkpoint.
+afe14c88a4f84c9a13648dd9475e9eaccb4f1752 Record 3.0.0-rc.1 package integrity checksum for the local release candidate.
+ed65edec77f6ebeb6918ad110346c8ba07bc2127 Add the v3 disposable desktop pilot with DEP-01 lockfile and verification evidence.

@@ -1,0 +1,153 @@
+﻿{
+    "suite":  "ERP behavioural scenarios 1-24",
+    "liveScenarios":  1,
+    "fixtureScenarios":  23,
+    "passed":  24,
+    "failed":  0,
+    "results":  [
+                    {
+                        "scenario":  1,
+                        "name":  "host OS is normalized",
+                        "mode":  "live",
+                        "status":  "PASS"
+                    },
+                    {
+                        "scenario":  2,
+                        "name":  "simple semver accepts compatible",
+                        "mode":  "fixture",
+                        "status":  "PASS"
+                    },
+                    {
+                        "scenario":  3,
+                        "name":  "simple semver rejects incompatible",
+                        "mode":  "fixture",
+                        "status":  "PASS"
+                    },
+                    {
+                        "scenario":  4,
+                        "name":  "trusted source accepted",
+                        "mode":  "fixture",
+                        "status":  "PASS"
+                    },
+                    {
+                        "scenario":  5,
+                        "name":  "untrusted source rejected",
+                        "mode":  "fixture",
+                        "status":  "PASS"
+                    },
+                    {
+                        "scenario":  6,
+                        "name":  "approval metadata does not alter fingerprint",
+                        "mode":  "fixture",
+                        "status":  "PASS"
+                    },
+                    {
+                        "scenario":  7,
+                        "name":  "fixture discovery is identified",
+                        "mode":  "fixture",
+                        "status":  "PASS"
+                    },
+                    {
+                        "scenario":  8,
+                        "name":  "discovery excludes secrets",
+                        "mode":  "fixture",
+                        "status":  "PASS"
+                    },
+                    {
+                        "scenario":  9,
+                        "name":  "compatible requirement is READY",
+                        "mode":  "fixture",
+                        "status":  "PASS"
+                    },
+                    {
+                        "scenario":  10,
+                        "name":  "missing requirement is MISSING",
+                        "mode":  "fixture",
+                        "status":  "PASS"
+                    },
+                    {
+                        "scenario":  11,
+                        "name":  "old requirement is INCOMPATIBLE",
+                        "mode":  "fixture",
+                        "status":  "PASS"
+                    },
+                    {
+                        "scenario":  12,
+                        "name":  "patch assessment stays pack-scoped",
+                        "mode":  "fixture",
+                        "status":  "PASS"
+                    },
+                    {
+                        "scenario":  13,
+                        "name":  "project dependency remains project-scoped",
+                        "mode":  "fixture",
+                        "status":  "PASS"
+                    },
+                    {
+                        "scenario":  14,
+                        "name":  "unsupported host is explicit",
+                        "mode":  "fixture",
+                        "status":  "PASS"
+                    },
+                    {
+                        "scenario":  15,
+                        "name":  "machine plan contains exact trusted command",
+                        "mode":  "fixture",
+                        "status":  "PASS"
+                    },
+                    {
+                        "scenario":  16,
+                        "name":  "untrusted plan method is refused",
+                        "mode":  "fixture",
+                        "status":  "PASS"
+                    },
+                    {
+                        "scenario":  17,
+                        "name":  "modified plan fingerprint is rejected",
+                        "mode":  "fixture",
+                        "status":  "PASS"
+                    },
+                    {
+                        "scenario":  18,
+                        "name":  "machine plan needs approval switch",
+                        "mode":  "fixture",
+                        "status":  "PASS"
+                    },
+                    {
+                        "scenario":  19,
+                        "name":  "machine plan needs separate approval record",
+                        "mode":  "fixture",
+                        "status":  "PASS"
+                    },
+                    {
+                        "scenario":  20,
+                        "name":  "scope changes are rejected",
+                        "mode":  "fixture",
+                        "status":  "PASS"
+                    },
+                    {
+                        "scenario":  21,
+                        "name":  "approved machine dry-run is non-mutating",
+                        "mode":  "fixture",
+                        "status":  "PASS"
+                    },
+                    {
+                        "scenario":  22,
+                        "name":  "project-only rejects machine scope",
+                        "mode":  "fixture",
+                        "status":  "PASS"
+                    },
+                    {
+                        "scenario":  23,
+                        "name":  "project-local discover-plan-provision e2e",
+                        "mode":  "fixture",
+                        "status":  "PASS"
+                    },
+                    {
+                        "scenario":  24,
+                        "name":  "project-local operational verify e2e",
+                        "mode":  "fixture",
+                        "status":  "PASS"
+                    }
+                ]
+}

@@ -1,0 +1,16 @@
+{
+    "recordedAtUtc":  "2026-12-08T16:39:55.6650166Z",
+    "archive":  "dist/matrix-kit-3.0.0-rc.1-src.zip",
+    "bytesObserved":  2061058,
+    "bytesExpected":  2061058,
+    "sha256Observed":  "ed19917f4b23294d1f9bc3c315aa17e28209f3971dcde5f11f42ae7926f5f55e",
+    "sha256Expected":  "ed19917f4b23294d1f9bc3c315aa17e28209f3971dcde5f11f42ae7926f5f55e",
+    "sha256Match":  true,
+    "bytesMatch":  true,
+    "integrityGitHead":  "afe14c88a4f84c9a13648dd9475e9eaccb4f1752",
+    "workingTreeHead":  "b9fea7fe958220a55e41cafa897a9e90b42ed98c",
+    "packagingCommit":  "afe14c88a4f84c9a13648dd9475e9eaccb4f1752",
+    "integrityRefreshCommit":  "b9fea7fe958220a55e41cafa897a9e90b42ed98c",
+    "note":  "Archive content checkpoint is packagingCommit; HEAD is integrity-metadata refresh only (2 JSON files). VERSION in archive and tree is 3.0.0-rc.1.",
+    "result":  "PASS"
+}

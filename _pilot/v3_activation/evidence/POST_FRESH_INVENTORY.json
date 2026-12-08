@@ -1,0 +1,145 @@
+{
+    "recordedAtUtc":  "2026-12-08T16:52:10.5932278Z",
+    "kitJson":  {
+                    "kit":  "m4trix",
+                    "kitRoot":  "E:\\development\\Matrix",
+                    "version":  "3.0.0-rc.1",
+                    "installedAt":  "2026-12-08T21:51:53.4722409+05:00",
+                    "autoApplyWorkspaces":  false,
+                    "installed":  true
+                },
+    "kitJsonLastWriteTimeLocal":  "2026-12-08T21:51:53.4752413+05:00",
+    "sourceVersion":  "3.0.0-rc.1",
+    "agentCount":  20,
+    "agents":  [
+                   "m4trix-architect",
+                   "m4trix-debugger",
+                   "m4trix-design-system",
+                   "m4trix-docs-deploy",
+                   "m4trix-firebase",
+                   "m4trix-flutter",
+                   "m4trix-node",
+                   "m4trix-product",
+                   "m4trix-python",
+                   "m4trix-requirements",
+                   "m4trix-rust",
+                   "m4trix-scrum",
+                   "m4trix-security",
+                   "m4trix-sqlite",
+                   "m4trix-svelte",
+                   "m4trix-swift",
+                   "m4trix-tauri",
+                   "m4trix-typescript",
+                   "m4trix-ui-designer",
+                   "m4trix-verifier"
+               ],
+    "missingAgents":  [
+
+                      ],
+    "skills":  [
+                   "bootstrap-org",
+                   "egm-review",
+                   "engineering-research",
+                   "pipeline-module",
+                   "pipeline-patch",
+                   "pipeline-product",
+                   "pipeline-recovery"
+               ],
+    "missingSkills":  [
+
+                      ],
+    "packs":  [
+                  "design-web-desktop",
+                  "example",
+                  "firebase",
+                  "flutter",
+                  "macos-native",
+                  "nodejs",
+                  "python",
+                  "rust",
+                  "sqlite",
+                  "sqlite-fts5",
+                  "svelte",
+                  "swift",
+                  "swift-rust-interop",
+                  "tauri",
+                  "tokio",
+                  "typescript"
+              ],
+    "v2PacksPresent":  [
+                           {
+                               "name":  "flutter",
+                               "present":  true
+                           },
+                           {
+                               "name":  "firebase",
+                               "present":  true
+                           },
+                           {
+                               "name":  "nodejs",
+                               "present":  true
+                           },
+                           {
+                               "name":  "python",
+                               "present":  true
+                           }
+                       ],
+    "newPacksPresent":  [
+                            {
+                                "name":  "rust",
+                                "present":  true
+                            },
+                            {
+                                "name":  "tauri",
+                                "present":  true
+                            },
+                            {
+                                "name":  "svelte",
+                                "present":  true
+                            },
+                            {
+                                "name":  "swift",
+                                "present":  true
+                            },
+                            {
+                                "name":  "sqlite",
+                                "present":  true
+                            },
+                            {
+                                "name":  "sqlite-fts5",
+                                "present":  true
+                            },
+                            {
+                                "name":  "typescript",
+                                "present":  true
+                            },
+                            {
+                                "name":  "tokio",
+                                "present":  true
+                            },
+                            {
+                                "name":  "macos-native",
+                                "present":  true
+                            },
+                            {
+                                "name":  "swift-rust-interop",
+                                "present":  true
+                            },
+                            {
+                                "name":  "design-web-desktop",
+                                "present":  true
+                            }
+                        ],
+    "erpScripts":  [
+                       "ErpCommon.ps1",
+                       "Invoke-EnvAssess.ps1",
+                       "Invoke-EnvDiscover.ps1",
+                       "Invoke-EnvProvision.ps1",
+                       "Invoke-EnvVerify.ps1",
+                       "Invoke-ErpBehaviouralTests.ps1",
+                       "New-EnvInstallPlan.ps1"
+                   ],
+    "rollbackZipPresent":  true,
+    "rollbackZipBytes":  1035477,
+    "autoApplyWorkspaces":  false
+}

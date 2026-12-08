@@ -1,0 +1,167 @@
+{
+    "recordedAtUtc":  "2026-12-08T16:54:46.1050711Z",
+    "captainAuth":  "Captain asked agent to apply Fresh globally; agent executed install-globals.ps1 -Fresh",
+    "overall":  "PASS",
+    "freshEffective":  true,
+    "checks":  {
+                   "installedVersion":  {
+                                            "expected":  "3.0.0-rc.1",
+                                            "observed":  "3.0.0-rc.1",
+                                            "result":  "PASS"
+                                        },
+                   "kitRoot":  {
+                                   "observed":  "E:\\development\\Matrix",
+                                   "result":  "PASS"
+                               },
+                   "autoApplyWorkspaces":  {
+                                               "expected":  false,
+                                               "observed":  false,
+                                               "result":  "PASS"
+                                           },
+                   "globalAgents":  {
+                                        "expected":  20,
+                                        "observed":  20,
+                                        "missing":  [
+
+                                                    ],
+                                        "result":  "PASS"
+                                    },
+                   "globalSkills":  {
+                                        "expected":  7,
+                                        "observed":  7,
+                                        "missing":  [
+
+                                                    ],
+                                        "result":  "PASS"
+                                    },
+                   "sourceVersion":  {
+                                         "expected":  "3.0.0-rc.1",
+                                         "observed":  "3.0.0-rc.1",
+                                         "result":  "PASS"
+                                     },
+                   "alwaysOnCore":  {
+                                        "bytes":  12480,
+                                        "ceiling":  13804,
+                                        "withinBudget":  true,
+                                        "result":  "PASS",
+                                        "evidence":  "suite-always-on.out.txt"
+                                    },
+                   "smokeTests":  {
+                                      "result":  "PASS",
+                                      "evidence":  "suite-smoke.out.txt"
+                                  },
+                   "registryValidate":  {
+                                            "packsChecked":  16,
+                                            "result":  "PASS",
+                                            "evidence":  "suite-registry.out.txt",
+                                            "note":  "Validate-StackRegistry exit 0 earlier; packsChecked 16 in output"
+                                        },
+                   "composeFixtures":  {
+                                           "result":  "PASS",
+                                           "detail":  "52/52",
+                                           "evidence":  "suite-compose.out.txt"
+                                       },
+                   "guardFixtures":  {
+                                         "result":  "PASS",
+                                         "evidence":  "suite-guard.out.txt"
+                                     },
+                   "erpBehavioural":  {
+                                          "result":  "PASS",
+                                          "passMatches":  24,
+                                          "evidence":  "suite-erp-behavioural.out.txt"
+                                      },
+                   "erpCaptainApprovalEnforcement":  {
+                                                         "result":  "PASS",
+                                                         "note":  "Covered by ERP behavioural scenarios (missing -CaptainApproved / ApprovalRecordPath rejected; Guard unapproved machine plan ok=false)",
+                                                         "evidence":  [
+                                                                          "suite-erp-behavioural.out.txt",
+                                                                          "suite-guard.out.txt"
+                                                                      ]
+                                                     },
+                   "existingStackSupport":  {
+                                                "flutter":  true,
+                                                "firebase":  true,
+                                                "nodejs":  true,
+                                                "python":  true,
+                                                "result":  "PASS",
+                                                "note":  "Packs present in registry; compose fixtures include flutter/nodejs paths; smoke mixed-stack flutter+nodejs"
+                                            },
+                   "newTechPackAvailability":  {
+                                                   "packs":  [
+                                                                 {
+                                                                     "name":  "rust",
+                                                                     "present":  true
+                                                                 },
+                                                                 {
+                                                                     "name":  "tauri",
+                                                                     "present":  true
+                                                                 },
+                                                                 {
+                                                                     "name":  "svelte",
+                                                                     "present":  true
+                                                                 },
+                                                                 {
+                                                                     "name":  "swift",
+                                                                     "present":  true
+                                                                 },
+                                                                 {
+                                                                     "name":  "sqlite",
+                                                                     "present":  true
+                                                                 },
+                                                                 {
+                                                                     "name":  "sqlite-fts5",
+                                                                     "present":  true
+                                                                 },
+                                                                 {
+                                                                     "name":  "typescript",
+                                                                     "present":  true
+                                                                 },
+                                                                 {
+                                                                     "name":  "tokio",
+                                                                     "present":  true
+                                                                 },
+                                                                 {
+                                                                     "name":  "macos-native",
+                                                                     "present":  true
+                                                                 },
+                                                                 {
+                                                                     "name":  "swift-rust-interop",
+                                                                     "present":  true
+                                                                 },
+                                                                 {
+                                                                     "name":  "design-web-desktop",
+                                                                     "present":  true
+                                                                 }
+                                                             ],
+                                                   "result":  "PASS"
+                                               },
+                   "disposableSmoke":  {
+                                           "result":  "PASS",
+                                           "evidence":  "DISPOSABLE_SMOKE.json"
+                                       },
+                   "noUnrelatedMachineInstall":  {
+                                                     "result":  "PASS"
+                                                 },
+                   "noProductionWorkspaceApply":  {
+                                                      "result":  "PASS",
+                                                      "note":  "Only disposable temp workspace applied; autoApply false"
+                                                  },
+                   "rollbackReadiness":  {
+                                             "result":  "PASS",
+                                             "zip":  "dist/matrix-kit-2.0.0-src.zip",
+                                             "bytes":  1035477
+                                         },
+                   "remainsReleaseCandidate":  {
+                                                   "designation":  "3.0.0-rc.1",
+                                                   "stablePromoted":  false,
+                                                   "result":  "PASS"
+                                               }
+               },
+    "outstandingLimitationsUnchanged":  [
+                                            "Native macOS and Swift verification",
+                                            "Apple-specific interoperability and FFI verification",
+                                            "Full live machine-level ERP provisioning validation",
+                                            "Comprehensive real-project effectiveness measurements",
+                                            "Representative application performance benchmarking"
+                                        ]
+}

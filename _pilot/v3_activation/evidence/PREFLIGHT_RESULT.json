@@ -1,0 +1,84 @@
+{
+  "release": "3.0.0-rc.1",
+  "recordedAtUtc": "2026-12-08T16:39:55Z",
+  "host": "Windows 11 Home 10.0.26300 AMD64",
+  "captainAuth": "Approve M4TR!X 3.0.0-rc.1 Fresh Activation (controlled Fresh; remain RC; no stable promotion; no production workspace apply)",
+  "scope": "globals-only",
+  "agentFreshForbidden": true,
+  "freshExecuted": false,
+  "checks": [
+    {
+      "id": "RC_ZIP_SHA256",
+      "ok": true,
+      "result": "PASS",
+      "sha256": "ed19917f4b23294d1f9bc3c315aa17e28209f3971dcde5f11f42ae7926f5f55e",
+      "bytes": 2061058,
+      "ref": "RC_ZIP_VERIFY.json"
+    },
+    {
+      "id": "GIT_CHECKPOINT",
+      "ok": true,
+      "result": "PASS",
+      "packageContentCommit": "afe14c88a4f84c9a13648dd9475e9eaccb4f1752",
+      "workingTreeHead": "b9fea7fe958220a55e41cafa897a9e90b42ed98c",
+      "ref": "GIT_CHECKPOINT.json"
+    },
+    {
+      "id": "V2_ROLLBACK_ZIP",
+      "ok": true,
+      "result": "PASS",
+      "archive": "dist/matrix-kit-2.0.0-src.zip",
+      "versionInZip": "2.0.0",
+      "ref": "ROLLBACK_ZIP_VERIFY.json"
+    },
+    {
+      "id": "PRE_ACTIVATION_BACKUP",
+      "ok": true,
+      "result": "PASS",
+      "ref": "pre-activation-backup-2026-12-08T163955Z"
+    },
+    {
+      "id": "AUTO_APPLY",
+      "ok": true,
+      "result": "PASS",
+      "value": false,
+      "note": "Fresh command must omit -AutoApplyWorkspaces"
+    },
+    {
+      "id": "CURRENT_GLOBALS",
+      "ok": true,
+      "preFreshVersion": "2.0.0",
+      "preFreshAgentCount": 14,
+      "expectedPostFreshAgentCount": 20
+    },
+    {
+      "id": "SOURCE_VERSION",
+      "ok": true,
+      "value": "3.0.0-rc.1"
+    },
+    {
+      "id": "WORKSPACE_APPLY",
+      "ok": true,
+      "note": "none scheduled; no production workspace apply"
+    }
+  ],
+  "limitationsAcceptedByCaptain": [
+    "Native macOS and Swift verification outstanding",
+    "Apple-specific interoperability and FFI verification outstanding",
+    "Full live machine-level ERP provisioning validation outstanding",
+    "Comprehensive real-project effectiveness measurements outstanding",
+    "Representative application performance benchmarking outstanding"
+  ],
+  "acceptedRemediations": [
+    "DEP-01 remediation",
+    "Permanent ERP implementation",
+    "EGM blocker remediation",
+    "Windows native verification",
+    "Existing stack regression results",
+    "Context discipline",
+    "Local Git checkpoint",
+    "Release candidate packaging",
+    "Documented rollback capability"
+  ],
+  "next": "Captain runs install-globals.ps1 -Fresh from E:\\development\\Matrix; replies: Fresh complete — verify 3.0.0-rc.1"
+}

@@ -1,0 +1,40 @@
+{
+    "recordedAtUtc":  "2026-12-08T16:39:55.4390142Z",
+    "backupDir":  "e:\\development\\Matrix\\_pilot\\v3_activation\\evidence\\pre-activation-backup-2026-12-08T163955Z",
+    "preFreshGlobals":  {
+                            "version":  "2.0.0",
+                            "kitRoot":  "E:\\development\\Matrix",
+                            "autoApplyWorkspaces":  false,
+                            "agentCount":  14,
+                            "agents":  [
+                                           "m4trix-architect.md",
+                                           "m4trix-debugger.md",
+                                           "m4trix-design-system.md",
+                                           "m4trix-docs-deploy.md",
+                                           "m4trix-firebase.md",
+                                           "m4trix-flutter.md",
+                                           "m4trix-node.md",
+                                           "m4trix-product.md",
+                                           "m4trix-python.md",
+                                           "m4trix-requirements.md",
+                                           "m4trix-scrum.md",
+                                           "m4trix-security.md",
+                                           "m4trix-ui-designer.md",
+                                           "m4trix-verifier.md"
+                                       ],
+                            "skills":  [
+                                           "bootstrap-org",
+                                           "egm-review",
+                                           "engineering-research",
+                                           "pipeline-module",
+                                           "pipeline-patch",
+                                           "pipeline-product",
+                                           "pipeline-recovery"
+                                       ],
+                            "hooksJsonKeys":  [
+                                                  "version",
+                                                  "hooks"
+                                              ]
+                        },
+    "preservedNote":  "Fresh removes m4trix-managed globals only; unrelated hooks.json entries are merged/preserved by install-globals. Captain-owned Cursor Settings rules outside ~/.cursor/m4trix are not overwritten automatically (USER_RULES.md is a paste copy)."
+}

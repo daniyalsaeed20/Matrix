@@ -1,0 +1,38 @@
+{
+    "recordedAtUtc":  "2026-12-08T16:54:27.3080136Z",
+    "status":  "PASS",
+    "smokeRoot":  "C:\\Users\\Datab\\AppData\\Local\\Temp\\m4trix-rc1-smoke-010ccd6f",
+    "dryRun":  {
+                   "exitCode":  0,
+                   "createdMarker":  false,
+                   "createdCursor":  false,
+                   "outFile":  "E:\\development\\Matrix\\_pilot\\v3_activation\\evidence\\disposable-smoke-dryrun.out.txt"
+               },
+    "apply":  {
+                  "exitCode":  0,
+                  "markerVersion":  "3.0.0-rc.1",
+                  "outFile":  "E:\\development\\Matrix\\_pilot\\v3_activation\\evidence\\disposable-smoke-apply.out.txt"
+              },
+    "toolchainBefore":  {
+                            "rustc":  true,
+                            "cargo":  true,
+                            "swift":  false,
+                            "node":  true,
+                            "flutter":  true,
+                            "python":  true
+                        },
+    "toolchainAfter":  {
+                           "rustc":  true,
+                           "cargo":  true,
+                           "swift":  false,
+                           "node":  true,
+                           "flutter":  true,
+                           "python":  true
+                       },
+    "toolchainDelta":  [
+
+                       ],
+    "noUnrelatedMachineInstallObserved":  true,
+    "productionWorkspaceApply":  false,
+    "cleanedUp":  true
+}

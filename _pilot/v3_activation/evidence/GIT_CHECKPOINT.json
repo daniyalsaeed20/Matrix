@@ -1,0 +1,15 @@
+{
+    "recordedAtUtc":  "2026-12-08T16:39:56.0042056Z",
+    "workingTreeHead":  "b9fea7fe958220a55e41cafa897a9e90b42ed98c",
+    "workingTreeSubject":  "Refresh 3.0.0-rc.1 integrity metadata to the final local checkpoint.",
+    "packageContentCommit":  "afe14c88a4f84c9a13648dd9475e9eaccb4f1752",
+    "packageContentSubject":  "Record 3.0.0-rc.1 package integrity checksum for the local release candidate.",
+    "branch":  "main",
+    "describe":  "v2.0.0-6-gb9fea7f",
+    "dirtyFileCount":  1,
+    "aheadOfOrigin":  "6",
+    "remotePush":  "NOT AUTHORISED — local checkpoint only",
+    "stablePromotion":  "NOT AUTHORISED — remain 3.0.0-rc.1",
+    "correspondence":  "RC zip SHA matches integrity; zip packaged at packageContentCommit; current HEAD is integrity JSON refresh only; activate from live clone E:\\development\\Matrix (VERSION 3.0.0-rc.1).",
+    "result":  "PASS"
+}

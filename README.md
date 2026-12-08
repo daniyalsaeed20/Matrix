@@ -8,30 +8,32 @@
 
 | | |
 |--|--|
-| **Version** | `2.0.0` (`VERSION`) |
+| **Version** | `3.0.0-rc.1` (`VERSION`) — release candidate, **not** stable 3.0.0 |
 | **Kit root** | This clone (self-locating). Override: `M4TRIX_KIT_ROOT` |
-| **Platforms** | Windows + macOS (`pwsh` on Mac) |
-| **Defaults** | Flutter (BLoC + GoRouter + M3), Firebase-first; Node/Python only when approved |
+| **Platforms** | Windows verified for this RC; macOS install path exists (`pwsh`) — native macOS evidence still outstanding |
+| **Defaults** | Flutter (BLoC + GoRouter + M3), Firebase-first; composed stack packs (incl. Tauri / Svelte / Rust / SQLite / Swift / TypeScript) |
 | **Planning review** | Elephant→Goldfish (`egm-review`) for product / design-heavy modules; **patches skip** |
 | **UI craft** | On-demand `ui-craft` / `ui-stress` (no new agents); patches stay light |
+| **Rollback** | Retain `dist/matrix-kit-2.0.0-src.zip` — see [`dist/ROLLBACK_3.0.0-rc.1.md`](dist/ROLLBACK_3.0.0-rc.1.md) |
 
 This repo **is** the kit. Nothing wires itself until you install and apply.
 
 ---
 
-## What's new in 2.0.0
+## What's new in 3.0.0-rc.1
 
 | Area | Change |
 |------|--------|
-| **Guard** | Deterministic validators + completion gate (`bootstrap/guard/`) — refuse done while `ok=false` |
-| **Regression / recovery** | Regression Lock; skill `pipeline-recovery` + agent `m4trix-debugger` |
-| **Routing** | Attribute → `Evaluate-Routing.ps1` mandatory agents/skills/validators |
-| **Research** | Skill `engineering-research` with persisted findings/sources |
-| **UI intelligence** | Agent `m4trix-ui-designer`; significant-UI path + honest `visualStatus` |
-| **Migration** | REL-002 fixtures (`_pilot/v2_migration/`); keep `dist/matrix-kit-1.6.0-src.zip` for rollback |
-| **Release blockers** | RB-01…RB-10 checklist; machine globals cutover is Task 16 (captain Fresh only) |
+| **Stack composition** | `Compose-Stacks.ps1` + registry validation — selective pack merge instead of one flat kit dump |
+| **Specialists** | +6 agents: `m4trix-rust`, `sqlite`, `svelte`, `swift`, `tauri`, `typescript` (**20** total) |
+| **ERP** | Environment readiness pack + Guard `env-readiness`; captain-approved install gate with approval record |
+| **Guard** | Stack/arch adapters (CSP, concurrency, DB migration, licence, env-readiness, …) |
+| **Desktop pilot** | Disposable Tauri/SQLite reference + Windows native verify evidence |
+| **DEP-01** | rusqlite / libsqlite3-sys bump in pilot; `cargo audit` 0 vulns (chrono unmaintained warning remains) |
+| **Activation** | Captain Fresh → machine globals `3.0.0-rc.1`; production workspace apply **not** part of this RC |
 
-Prior (1.6.0): UI craft/stress refs, brand logo, delivery-voice hardening. Full notes: [`docs/releases/RELEASE_NOTES_2.0.0.md`](docs/releases/RELEASE_NOTES_2.0.0.md).
+RC limits (macOS outstanding, ERP field soak incomplete): [`dist/RC_LIMITATIONS_3.0.0-rc.1.md`](dist/RC_LIMITATIONS_3.0.0-rc.1.md).  
+Prior (2.0.0): Guard core, recovery, routing, research, UI designer. Notes: [`docs/releases/RELEASE_NOTES_2.0.0.md`](docs/releases/RELEASE_NOTES_2.0.0.md).
 
 ---
 
@@ -45,7 +47,7 @@ Prior (1.6.0): UI craft/stress refs, brand logo, delivery-voice hardening. Full 
 6. Named slice is implemented and verified.
 7. `docs/sdlc` and `BACKLOG.md` are updated; derived ideas stay in backlog only.
 
-Always-on under the hood: **rules**, **14 agents**, **pipeline skills**, and **`docs/sdlc`** as source of truth.
+Always-on under the hood: **rules**, **20 agents**, **pipeline skills**, and **`docs/sdlc`** as source of truth.
 
 ---
 
@@ -86,12 +88,12 @@ Residual: progressive load / handoffs rely on agent compliance (hooks do not har
 | Layer | Contents |
 |-------|----------|
 | **Constitution** | User Rules + project rules `00`–`05` + stack rules |
-| **Agents** | 14× `m4trix-*` specialists (incl. debugger, ui-designer) |
+| **Agents** | 20× `m4trix-*` specialists (incl. debugger, ui-designer, desktop/stack specialists) |
 | **Skills** | `bootstrap-org`, `pipeline-*` (product/module/patch/recovery), `egm-review`, `engineering-research` |
 | **SDLC templates** | PRD, REQUIREMENTS, DESIGN, DESIGN_SYSTEM, BACKLOG, ACTIVE_TASK, HANDOFF, EGM_REVIEW, … |
 | **UI refs** | `ecc-cherry-pick/ui-craft.md` + `ui-stress.md` (on-demand for UI work) |
 | **Hooks** | `sessionStart` advisory; `workspaceOpen` only with `-AutoApplyWorkspaces` |
-| **Validation** | Guard completion gate + `bootstrap/smoke-tests.ps1` + `_pilot/` evals (incl. REL-002 migration) |
+| **Validation** | Guard + ERP readiness + stack compose/registry + `bootstrap/smoke-tests.ps1` + `_pilot/` evidence |
 
 ### Specialist agents
 
@@ -105,6 +107,7 @@ Captain directs the org. Typical order: plan → design → implement → securi
 | Design | `m4trix-architect` | `DESIGN.md`; Elephant or **Goldfish** |
 | Design | `m4trix-design-system` | Themes, catalog, motion |
 | Build | `m4trix-flutter` / `firebase` / `node` / `python` | Stack implementers (Node/Python only when approved) |
+| Build | `m4trix-typescript` / `svelte` / `tauri` / `rust` / `sqlite` / `swift` | Desktop / typed-web / native specialists (v3 packs) |
 | Design | `m4trix-ui-designer` | Journeys, composition, post-render critique (significant UI) |
 | Build / recover | `m4trix-debugger` | Complex recovery diagnosis (with `pipeline-recovery`) |
 | Gate | `m4trix-security` | Auth, PII, payments, rules — OWASP-minded |
@@ -181,7 +184,7 @@ Goldfish complete ≠ captain approval. Risk acceptance ≠ approval.
 | `HANDOFF.md` | Multi-agent essentials only — no new scope |
 | Soft budgets | patch = task + files; module = relevant slices; product = phase docs as needed |
 
-**Stack defaults (new work):** Flutter BLoC + GoRouter + M3 + theme catalog before screens; keep existing stacks; Firebase-first; Node/Python only with approval.
+**Stack defaults (new work):** Flutter BLoC + GoRouter + M3 + theme catalog before screens; keep existing stacks; Firebase-first; compose additional packs (Tauri/Svelte/Rust/SQLite/Swift/TypeScript) when the product needs them; Node/Python only with approval.
 
 ---
 
@@ -311,14 +314,15 @@ Matrix/                         ← kit root = clone path
 ├── INSTALL.md                  ← shorter install cheat sheet
 ├── assets/                     brand (m4trix-logo.png)
 ├── constitution/               USER_RULES + project-rules (+ stack rules)
-├── agents/                     m4trix-*.md (14 specialists)
+├── agents/                     m4trix-*.md (20 specialists)
 ├── skills/                     bootstrap-org, pipelines, egm-review, engineering-research
 ├── templates/sdlc/             PRD, requirements, ACTIVE_TASK, …
 ├── ecc-cherry-pick/            adapted reference excerpts (incl. ui-craft / ui-stress)
-├── bootstrap/                  MANIFEST, install-globals, apply, Guard, smoke-tests
+├── bootstrap/                  MANIFEST, compose, registry, install-globals, apply, Guard, ERP, smoke-tests
 ├── hooks/                      platform + user hooks + hooks.json template
 ├── docs/sdlc/                  kit’s own SDLC / marker (when used as a workspace)
 ├── docs/releases/              version release notes (tracked)
+├── dist/                       RC limitations / rollback notes + integrity (zips usually gitignored)
 └── _pilot/                     smoke / migration / activation / eval evidence
 ```
 
@@ -360,6 +364,9 @@ If you used a fixed path (e.g. `D:\cursor-org-kit`):
 | Doc | Contents |
 |-----|----------|
 | [`INSTALL.md`](INSTALL.md) | Condensed install / uninstall |
+| [`dist/RC_LIMITATIONS_3.0.0-rc.1.md`](dist/RC_LIMITATIONS_3.0.0-rc.1.md) | 3.0.0-rc.1 known limits |
+| [`dist/ROLLBACK_3.0.0-rc.1.md`](dist/ROLLBACK_3.0.0-rc.1.md) | Rollback to 2.0.0 package |
+| [`_pilot/v3_activation/RELEASE_STATUS.md`](_pilot/v3_activation/RELEASE_STATUS.md) | Activation status (this machine) |
 | [`docs/releases/RELEASE_NOTES_2.0.0.md`](docs/releases/RELEASE_NOTES_2.0.0.md) | v2.0.0 release notes |
 | [`assets/m4trix-logo.png`](assets/m4trix-logo.png) | Brand mark + wordmark |
 | [`constitution/USER_RULES.md`](constitution/USER_RULES.md) | Captain constitution (pre path-resolve) |

@@ -3,12 +3,12 @@
 **Date:** 2026-12-08  
 **Scope:** m4tr!x Cursor org kit (not MATRIX desktop product)  
 **Authority:** Captain remediation/ERP/T20-conditional directive  
-**Stop:** **No Fresh** in this session. No stable v3.0.0. No remote push/tag without separate approval.
+**Stop:** Stable v3.0.0 / public push-tag remain **not** authorised. Fresh **executed and verified** on this Windows machine; remain **3.0.0-rc.1**.
 
 ## Verdict
 
-**Release candidate 3.0.0-rc.1 is prepared for captain acceptance of packaging evidence.**  
-DEP-01 remediated; permanent ERP implemented with approval-record binding; Windows native re-verified; Guard/compose/always-on green; macOS still outstanding; Fresh remains captain-only.
+**Release candidate 3.0.0-rc.1 is active on machine globals (Windows).**  
+Fresh installed `3.0.0-rc.1` (20 agents; autoApply false). Post-activation verify **PASS** (`_pilot/v3_activation/evidence/POST_FRESH_VERIFY.json`). DEP-01/ERP/Windows native evidence unchanged. macOS still outstanding. **Not** promoted to stable 3.0.0. No production workspace apply.
 
 ## Decisions applied
 
@@ -17,9 +17,10 @@ DEP-01 remediated; permanent ERP implemented with approval-record binding; Windo
 | DEP-01 | **REMEDIATED** (rusqlite 0.41.1 / libsqlite3-sys 0.39.1 / SQLite 3.54.1); audit 0 vulns + chrono unmaintained warning |
 | ERP | **IMPLEMENTED** (pack `environment`, scripts, Guard, pipelines) |
 | T20 / RC | **3.0.0-rc.1** VERSION + package authorised after gates |
-| Fresh | **NOT AUTHORISED** |
+| Fresh | **EXECUTED + VERIFIED** — globals `3.0.0-rc.1`, 20 agents; `POST_FRESH_VERIFY.json` **PASS** |
 | Stable v3.0.0 / public release | **NOT AUTHORISED** |
-| Git checkpoint | Authorised after integrity review |
+| Production workspace apply | **NOT AUTHORISED** this activation |
+| Git checkpoint | Authorised after integrity review (package `afe14c88…`; HEAD integrity refresh `b9fea7f…`) |
 | macOS | Documented handoff; not claimed PASSED |
 
 ## Evidence index
@@ -54,13 +55,15 @@ DEP-01 remediated; permanent ERP implemented with approval-record binding; Windo
 1. macOS/Swift/FFI unverified  
 2. ERP machine installs: process-gated; live machine cycle mostly dry-run/fixture-proven  
 3. Trusted source = allowlisted **labels** + live manifest bind (not full supply-chain attestation)  
-4. Globals still v2 until captain Fresh  
+4. Production workspace apply still captain-gated (not part of this activation)  
 5. Performance samples ≠ budgets; tree memory ≫ main WS  
 6. chrono unmaintained warning remains  
 
 ## Captain next actions
 
-1. Review this summary + RC zip/checksum  
-2. Optionally Fresh per `_pilot/v3_activation/ACTIVATION_CHECKLIST.md`  
-3. Schedule macOS verification handoff  
-4. Separate decision for stable 3.0.0 / push / tags  
+1. ~~Review + Fresh~~ — done; post-verify **PASS**  
+2. Reload Cursor; paste `~/.cursor/m4trix/USER_RULES.md` if needed; keep Attribution off  
+3. Schedule macOS verification handoff (outstanding limitation)  
+4. Use RC on real work; gather field evidence before any stable decision  
+5. Separate later decision for stable 3.0.0 / push / tags  
+6. Do **not** auto-apply to production workspaces — DryRun + explicit apply only when intended  

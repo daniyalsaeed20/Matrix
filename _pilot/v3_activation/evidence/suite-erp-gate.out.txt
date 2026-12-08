@@ -1,0 +1,17 @@
+﻿gate1_exit=1 threw=False
+E:\development\Matrix\bootstrap\erp\Invoke-EnvProvision.ps1 : Cannot process argument transformation on parameter 
+'CaptainApproved'. Cannot convert value "System.String" to type "System.Management.Automation.SwitchParameter". 
+Boolean parameters accept only Boolean values and numbers, such as $True, $False, 1 or 0.
+    + CategoryInfo          : InvalidData: (:) [Invoke-EnvProvision.ps1], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : ParameterArgumentTransformationError,Invoke-EnvProvision.ps1
+ 
+---
+gate2_fail=True
+E:\development\Matrix\bootstrap\erp\Invoke-EnvProvision.ps1 : Cannot process command because of one or more missing 
+mandatory parameters: ApprovedPlanPath.
+At line:1 char:1
++ & 'E:\development\Matrix\bootstrap\erp\Invoke-EnvProvision.ps1' -KitR ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Invoke-EnvProvision.ps1], ParameterBindingException
+    + FullyQualifiedErrorId : MissingMandatoryParameter,Invoke-EnvProvision.ps1
+ 
