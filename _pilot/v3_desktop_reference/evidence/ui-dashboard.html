@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>T18 UI evidence — dashboard composition (static)</title>
+  <style>
+    :root {
+      --color-bg-canvas: #0f1419;
+      --color-bg-surface: #1a222c;
+      --color-fg-primary: #e8eef4;
+      --color-fg-muted: #9aa7b5;
+      --color-accent: #3d9a7a;
+      --color-border: #2c3846;
+    }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "IBM Plex Sans", system-ui, sans-serif;
+      color: var(--color-fg-primary);
+      background: radial-gradient(1200px 600px at 10% -10%, #1c2a33 0%, var(--color-bg-canvas) 55%);
+      padding: 2rem;
+    }
+    .brand { color: var(--color-accent); letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.875rem; }
+    .card {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: var(--color-bg-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      max-width: 32rem;
+    }
+    .muted { color: var(--color-fg-muted); }
+  </style>
+</head>
+<body>
+  <p class="brand">m4tr!x v3</p>
+  <h1>Desktop reference</h1>
+  <p class="muted">Static composition evidence for T18 (Vite/App.svelte mirrors this hierarchy). Not a fabricated screenshot of a live WebView.</p>
+  <div class="card">
+    <h2>Task dashboard</h2>
+    <p class="muted">Empty / loading / error states implemented in TaskList.svelte</p>
+  </div>
+  <div class="card">
+    <h2>Settings / FTS / Jobs / Caps</h2>
+    <p class="muted">Present in App.svelte sections — see source for interaction paths.</p>
+  </div>
+</body>
+</html>

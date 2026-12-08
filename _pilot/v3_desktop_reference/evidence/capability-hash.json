@@ -1,0 +1,7 @@
+﻿{
+    "capabilityFile":  "src-tauri/capabilities/default.json",
+    "sha256":  "b61b52424c98f1f09da939769deed046f2a081796bb0eec408b73e57faa2b5d0",
+    "riskClass":  "minimal",
+    "highRiskForbidden":  true,
+    "recordedAt":  "2026-12-08T16:12:27.7498953Z"
+}

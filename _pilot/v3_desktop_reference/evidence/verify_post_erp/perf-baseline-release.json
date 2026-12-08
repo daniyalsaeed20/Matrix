@@ -1,0 +1,78 @@
+{
+    "schemaVersion":  1,
+    "recordedAt":  "2026-12-08T16:14:36.3797095Z",
+    "platform":  "Windows native",
+    "buildProfile":  "release",
+    "measurementType":  "local samples, not universal budgets",
+    "startupDefinition":  "process start to non-zero native main window handle",
+    "startupSamples":  [
+                           {
+                               "sample":  1,
+                               "startupToMainWindowMs":  127.13730000000001,
+                               "usableMainWindow":  true,
+                               "mainWindowHandle":  2034264,
+                               "mainWindowTitle":  "m4tr!x v3 desktop reference",
+                               "webView2ChildCount":  6
+                           },
+                           {
+                               "sample":  2,
+                               "startupToMainWindowMs":  77.7343,
+                               "usableMainWindow":  true,
+                               "mainWindowHandle":  461030,
+                               "mainWindowTitle":  "m4tr!x v3 desktop reference",
+                               "webView2ChildCount":  6
+                           },
+                           {
+                               "sample":  3,
+                               "startupToMainWindowMs":  62.443200000000004,
+                               "usableMainWindow":  true,
+                               "mainWindowHandle":  2295810,
+                               "mainWindowTitle":  "m4tr!x v3 desktop reference",
+                               "webView2ChildCount":  6
+                           },
+                           {
+                               "sample":  4,
+                               "startupToMainWindowMs":  63.1537,
+                               "usableMainWindow":  true,
+                               "mainWindowHandle":  2361346,
+                               "mainWindowTitle":  "m4tr!x v3 desktop reference",
+                               "webView2ChildCount":  6
+                           },
+                           {
+                               "sample":  5,
+                               "startupToMainWindowMs":  63.454,
+                               "usableMainWindow":  true,
+                               "mainWindowHandle":  5506820,
+                               "mainWindowTitle":  "m4tr!x v3 desktop reference",
+                               "webView2ChildCount":  6
+                           }
+                       ],
+    "startupSummary":  {
+                           "count":  5,
+                           "medianMs":  63.45,
+                           "minMs":  62.44,
+                           "maxMs":  127.14
+                       },
+    "memoryAndCpu":  {
+                         "sample":  5,
+                         "mainProcessWorkingSetBytes":  30138368,
+                         "mainProcessPrivateBytes":  6598656,
+                         "processTreeWorkingSetBytes":  412643328,
+                         "processTreePrivateBytes":  179515392,
+                         "processTreeProcessCount":  7,
+                         "webView2ChildCount":  6,
+                         "idleCpuPercentNormalized":  0.1628,
+                         "idleCpuSampleSeconds":  2,
+                         "logicalProcessorCount":  24
+                     },
+    "binary":  {
+                   "path":  "E:\\development\\Matrix\\_pilot\\v3_desktop_reference\\src-tauri\\target\\release\\v3_desktop_reference.exe",
+                   "sizeBytes":  6124544,
+                   "sizeMiB":  5.841
+               },
+    "notes":  [
+                  "WorkingSet and PrivateBytes are distinct main-process samples.",
+                  "Process-tree aggregates include recursively discovered WebView2 children.",
+                  "Cold means a fresh process launch per sample; filesystem cache was not flushed."
+              ]
+}

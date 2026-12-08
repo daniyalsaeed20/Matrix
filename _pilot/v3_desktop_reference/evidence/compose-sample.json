@@ -1,0 +1,25 @@
+{
+  "workspace": "_pilot/v3_desktop_reference",
+  "detected": [
+    "typescript",
+    "svelte",
+    "tauri",
+    "rust",
+    "tokio",
+    "sqlite",
+    "sqlite-fts5",
+    "design-web-desktop"
+  ],
+  "enabled": [
+    "typescript",
+    "svelte",
+    "tauri",
+    "rust",
+    "tokio",
+    "sqlite",
+    "sqlite-fts5",
+    "design-web-desktop"
+  ],
+  "pendingCaptainApproval": [],
+  "note": "Composition sample for T18 ACTIVE_TASK.stacks.compositionArtifact; pilot not apply-wired"
+}

@@ -1,0 +1,19 @@
+{
+    "binaryPath":  "E:\\development\\Matrix\\_pilot\\v3_desktop_reference\\src-tauri\\target\\release\\v3_desktop_reference.exe",
+    "binaryBytes":  6039552,
+    "binaryMb":  5.76,
+    "host":  {
+                 "ramGb":  31.43,
+                 "cpus":  24,
+                 "arch":  "AMD64",
+                 "os":  "Windows 11"
+             },
+    "buildMode":  "release",
+    "recordedAt":  "2026-12-08T15:50:08.3850790Z",
+    "coldStartToMainWindowMs":  172,
+    "processId":  25796,
+    "hasExitedEarly":  false,
+    "idleWorkingSetBytes":  32686080,
+    "idleWorkingSetMb":  31.17,
+    "idleCpuSeconds":  0.078125
+}

@@ -1,0 +1,11 @@
+{
+  "command": "npm run build --prefix _pilot/v3_desktop_reference",
+  "exitCode": 0,
+  "tool": "vite@6.4.6",
+  "outputs": [
+    "dist/index.html",
+    "dist/assets/index-DjnZkmxE.css",
+    "dist/assets/index-MhF5FnS7.js"
+  ],
+  "recordedAt": "2026-12-08T14:44:00Z"
+}

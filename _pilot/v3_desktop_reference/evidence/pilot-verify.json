@@ -1,0 +1,25 @@
+﻿{
+    "ok":  true,
+    "passed":  [
+                   "OK: tauri.conf.json",
+                   "OK: capability-minimal default",
+                   "OK: SQLite+FTS migration",
+                   "OK: db module",
+                   "OK: jobs module",
+                   "OK: Svelte app",
+                   "OK: shared Button",
+                   "OK: shared TextField",
+                   "OK: shared TaskList",
+                   "OK: IPC contract",
+                   "OK: FTS privacy AC",
+                   "OK: negative capability fixture",
+                   "OK: negative unrestricted fixture present",
+                   "OK: capability-set hash sha256=b61b52424c98f1f09da939769deed046f2a081796bb0eec408b73e57faa2b5d0",
+                   "OK: FTS5 migration present",
+                   "OK: history cascade retention"
+               ],
+    "failures":  [
+
+                 ],
+    "rustTests":  "available — run cargo test manually"
+}

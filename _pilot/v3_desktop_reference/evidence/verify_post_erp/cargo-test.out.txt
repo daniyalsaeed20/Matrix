@@ -1,0 +1,35 @@
+   Compiling vswhom-sys v0.1.3
+   Compiling libsqlite3-sys v0.39.1
+   Compiling vswhom v0.1.0
+   Compiling embed-resource v3.0.12
+   Compiling tauri-winres v0.3.7
+   Compiling tauri-build v2.8.0
+   Compiling v3_desktop_reference v0.1.0 (E:\development\Matrix\_pilot\v3_desktop_reference\src-tauri)
+   Compiling rusqlite v0.41.1
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.88s
+     Running unittests src\lib.rs (target\debug\build\v3_desktop_reference/834f7cb43713117b\out\v3_desktop_reference_lib-834f7cb43713117b.exe)
+
+running 8 tests
+test jobs::tests::shutdown_is_idempotent ... ok
+test ipc_boundary_tests::invalid_empty_title_rejected ... ok
+test db::tests::settings_round_trip ... ok
+test ipc_boundary_tests::happy_add_list ... ok
+test db::tests::delete_task_removes_history_via_cascade ... ok
+test db::tests::task_persist_and_fts_lexical ... ok
+test db::tests::refuse_secret_like_title ... ok
+test jobs::tests::cancel_stops_job ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running unittests src\main.rs (target\debug\build\v3_desktop_reference/dac18b01e3f89b64\out\v3_desktop_reference-dac18b01e3f89b64.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests v3_desktop_reference_lib
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

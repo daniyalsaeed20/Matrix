@@ -1,0 +1,8 @@
+﻿{
+    "node":  "C:\\Program Files\\nodejs\\node.exe",
+    "npm":  "C:\\Program Files\\nodejs\\npm.ps1",
+    "rustc":  "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "cargo":  "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustAvailable":  true,
+    "recordedAt":  "2026-12-08T16:12:27.8258933Z"
+}

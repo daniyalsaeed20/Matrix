@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-08T16:14:36.3797095Z",
+  "overall": "PASS",
+  "platform": "Windows native",
+  "scope": "post-DEP-01 / post-ERP disposable pilot verification",
+  "checks": [
+    {
+      "name": "npm install",
+      "status": "PASS",
+      "command": "npm install",
+      "exitCode": 0,
+      "output": "npm-install.out.txt"
+    },
+    {
+      "name": "Svelte check",
+      "status": "PASS",
+      "command": "npx svelte-check --tsconfig ./tsconfig.json",
+      "exitCode": 0,
+      "output": "svelte-check.out.txt"
+    },
+    {
+      "name": "TypeScript no-emit",
+      "status": "PASS",
+      "command": "npx tsc --noEmit",
+      "exitCode": 0,
+      "output": "tsc-noemit.out.txt"
+    },
+    {
+      "name": "Vite production build",
+      "status": "PASS",
+      "command": "npm run build",
+      "exitCode": 0,
+      "output": "vite-build.out.txt"
+    },
+    {
+      "name": "Rust tests",
+      "status": "PASS",
+      "command": "cargo test",
+      "exitCode": 0,
+      "details": "8 passed, 0 failed; covers SQLite/FTS, Tokio cancellation/shutdown, and IPC boundary behavior",
+      "output": "cargo-test.out.txt"
+    },
+    {
+      "name": "Rust clippy",
+      "status": "PASS",
+      "command": "cargo clippy -- -D warnings",
+      "exitCode": 0,
+      "output": "cargo-clippy.out.txt"
+    },
+    {
+      "name": "Rust audit",
+      "status": "PASS",
+      "command": "cargo audit",
+      "exitCode": 0,
+      "details": "0 known vulnerabilities; one allowed unmaintained warning for chrono 0.4.45 / RUSTSEC-2026-0543",
+      "output": "cargo-audit.out.txt"
+    },
+    {
+      "name": "DEP-01 locked crate versions",
+      "status": "PASS",
+      "command": "inspect src-tauri/Cargo.lock",
+      "details": "libsqlite3-sys 0.39.1; rusqlite 0.41.1",
+      "output": "cargo-lock-versions.out.txt"
+    },
+    {
+      "name": "Pilot structural helper",
+      "status": "PASS",
+      "command": "powershell -File scripts/Invoke-PilotVerify.ps1",
+      "exitCode": 0,
+      "output": "pilot-helper.out.txt"
+    },
+    {
+      "name": "Native Tauri release build",
+      "status": "PASS",
+      "command": "npm run tauri -- build --no-bundle",
+      "exitCode": 0,
+      "output": "tauri-build.out.txt"
+    },
+    {
+      "name": "Native WebView launch",
+      "status": "PASS",
+      "details": "All 5 launches produced the titled main window and 6 WebView2 child processes; visual capture recorded",
+      "output": "native-launch.out.txt",
+      "visualEvidence": "native-webview-release.png"
+    },
+    {
+      "name": "Release performance sampling",
+      "status": "PASS",
+      "details": "5 fresh-process startup samples plus main-process and process-tree memory, idle CPU, and binary size",
+      "output": "perf-baseline-release.json"
+    }
+  ],
+  "performance": {
+    "startupSampleCount": 5,
+    "startupMedianMs": 63.45,
+    "startupMinMs": 62.44,
+    "startupMaxMs": 127.14,
+    "mainProcessWorkingSetBytes": 30138368,
+    "mainProcessPrivateBytes": 6598656,
+    "processTreeWorkingSetBytes": 412643328,
+    "processTreePrivateBytes": 179515392,
+    "processTreeProcessCount": 7,
+    "webView2ChildCount": 6,
+    "idleCpuPercentNormalized": 0.1628,
+    "idleCpuSampleSeconds": 2,
+    "binarySizeBytes": 6124544,
+    "binarySizeMiB": 5.841,
+    "qualification": "Local release samples, not universal budgets. Cold means a fresh process; filesystem cache was not flushed."
+  },
+  "limitations": [
+    "Windows native verification only.",
+    "No macOS verification is claimed."
+  ]
+}

@@ -1,0 +1,32 @@
+[
+    {
+        "name":  "npm-check",
+        "command":  "npx --no-install svelte-check --tsconfig ./tsconfig.json",
+        "exitCode":  1,
+        "status":  "FAILED",
+        "durationSec":  3.04,
+        "out":  "evidence\\verify_rerun\\npm-check.out.txt",
+        "err":  "evidence\\verify_rerun\\npm-check.err.txt",
+        "at":  "2026-12-08T15:27:52.6142107Z"
+    },
+    {
+        "name":  "npm-build",
+        "command":  "npm run build",
+        "exitCode":  0,
+        "status":  "PASSED",
+        "durationSec":  2.04,
+        "out":  "evidence\\verify_rerun\\npm-build.out.txt",
+        "err":  "evidence\\verify_rerun\\npm-build.err.txt",
+        "at":  "2026-12-08T15:27:54.6537767Z"
+    },
+    {
+        "name":  "tsc",
+        "command":  "npx --no-install tsc --noEmit -p tsconfig.json",
+        "exitCode":  2,
+        "status":  "FAILED",
+        "durationSec":  1.01,
+        "out":  "evidence\\verify_rerun\\tsc.out.txt",
+        "err":  "evidence\\verify_rerun\\tsc.err.txt",
+        "at":  "2026-12-08T15:27:55.6662739Z"
+    }
+]

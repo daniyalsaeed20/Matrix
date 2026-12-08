@@ -1,0 +1,9 @@
+{
+  "identifier": "default",
+  "description": "Capability-minimal defaults for the disposable pilot (PIL-002). No fs, shell, http, or open-external grants.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "allow-pilot-commands"
+  ]
+}

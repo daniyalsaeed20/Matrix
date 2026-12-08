@@ -1,0 +1,6 @@
+﻿sample=1 pid=34444 usable=True startupMs=127.14 title='m4tr!x v3 desktop reference' webView2Children=6
+sample=2 pid=29476 usable=True startupMs=77.73 title='m4tr!x v3 desktop reference' webView2Children=6
+sample=3 pid=26400 usable=True startupMs=62.44 title='m4tr!x v3 desktop reference' webView2Children=6
+sample=4 pid=5496 usable=True startupMs=63.15 title='m4tr!x v3 desktop reference' webView2Children=6
+sample=5 pid=26872 usable=True startupMs=63.45 title='m4tr!x v3 desktop reference' webView2Children=6
+visualCapture=E:\development\Matrix\_pilot\v3_desktop_reference\evidence\verify_post_erp\native-webview-release.png dimensions=975x757 mainWindowTitle='m4tr!x v3 desktop reference'

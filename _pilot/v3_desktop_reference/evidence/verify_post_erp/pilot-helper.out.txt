@@ -1,0 +1,2 @@
+RESULT all pilot structural checks passed
+EVIDENCE E:\development\Matrix\_pilot\v3_desktop_reference\evidence\pilot-verify.json

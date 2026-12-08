@@ -1,0 +1,17 @@
+Loading svelte-check in workspace: e:\development\Matrix\_pilot\v3_desktop_reference
+Getting Svelte diagnostics...
+
+e:\development\Matrix\_pilot\v3_desktop_reference\vite.config.ts:14:14
+Error: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`. 
+    target: "esnext",
+    minify: !process.env.TAURI_DEBUG ? "esbuild" : false,
+    sourcemap: !!process.env.TAURI_DEBUG,
+
+e:\development\Matrix\_pilot\v3_desktop_reference\vite.config.ts:15:18
+Error: Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node`. 
+    minify: !process.env.TAURI_DEBUG ? "esbuild" : false,
+    sourcemap: !!process.env.TAURI_DEBUG,
+  },
+
+====================================
+svelte-check found 2 errors and 0 warnings in 1 file

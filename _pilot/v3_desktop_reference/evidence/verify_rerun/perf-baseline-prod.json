@@ -1,0 +1,10 @@
+{
+    "screenshot":  "E:\\development\\Matrix\\_pilot\\v3_desktop_reference\\evidence\\verify_rerun\\visual-pilot-window-prod.png",
+    "coldStartToMainWindowMs":  185,
+    "idleWorkingSetMb":  28.55,
+    "title":  "m4tr!x v3 desktop reference",
+    "build":  "tauri build --no-bundle",
+    "binaryBytes":  6056448,
+    "at":  "2026-12-08T15:52:55.3793537Z",
+    "binaryMb":  5.776
+}

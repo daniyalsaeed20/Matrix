@@ -1,0 +1,6 @@
+{
+    "npmInstall":  0,
+    "svelteCheck":  0,
+    "tscNoEmit":  0,
+    "viteBuild":  0
+}

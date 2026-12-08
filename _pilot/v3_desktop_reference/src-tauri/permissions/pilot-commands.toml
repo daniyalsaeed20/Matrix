@@ -1,0 +1,15 @@
+[[permission]]
+identifier = "allow-pilot-commands"
+description = "Narrow allowlist of disposable pilot IPC commands only (PIL-002)"
+commands.allow = [
+  "list_tasks",
+  "add_task",
+  "get_settings",
+  "save_settings",
+  "search_history",
+  "detect_capabilities",
+  "measure_resources",
+  "start_job",
+  "cancel_job",
+  "job_status"
+]

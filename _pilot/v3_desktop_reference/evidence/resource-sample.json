@@ -1,0 +1,6 @@
+{
+  "command": "measure_resources",
+  "note": "Recorded from API contract; live sample requires Tauri shell. Browser mock returns elapsed_ms≈1.",
+  "method": "structural + browser-mock path in src/lib/api.ts",
+  "recordedAt": "2026-12-08T14:45:00Z"
+}

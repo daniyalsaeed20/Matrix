@@ -1,0 +1,40 @@
+/* design-web-desktop semantic tokens (kit DESIGN_SYSTEM / pack semanticTokens.md) */
+:root {
+  --color-bg-canvas: #0f1419;
+  --color-bg-canvas-glow: #1c2a33;
+  --color-bg-surface: #1a222c;
+  --color-fg-primary: #e8eef4;
+  --color-fg-muted: #9aa7b5;
+  --color-fg-on-accent: #04140f;
+  --color-accent: #3d9a7a;
+  --color-danger: #d45d5d;
+  --color-success: #4caf7a;
+  --color-warning: #c9a227;
+  --color-border: #2c3846;
+
+  --type-display: 1.75rem;
+  --type-title: 1.25rem;
+  --type-body: 1rem;
+  --type-label: 0.875rem;
+  --type-mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", monospace;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  --motion-fast: 120ms;
+  --motion-normal: 220ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-normal: 0ms;
+  }
+}
