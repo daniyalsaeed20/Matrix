@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "1.0.0",
+  "compatibleKit": ">=3.0.0-0",
+  "packs": [
+    { "id": "approvalprobe", "path": "packs/approvalprobe", "enabled": true }
+  ],
+  "loadOrder": ["approvalprobe"]
+}

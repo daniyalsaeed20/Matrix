@@ -1,0 +1,39 @@
+{
+  "taskId": "ERP-fixture-valid",
+  "title": "ERP env-readiness valid",
+  "phase": "implement",
+  "status": "in_progress",
+  "scale": "module",
+  "approvedScope": "fixture only",
+  "acceptanceCriteria": ["passes guard"],
+  "egm": { "required": false, "status": "skipped" },
+  "stacks": {
+    "enabled": ["rust", "nodejs"],
+    "detected": ["rust", "nodejs"],
+    "pendingApproval": []
+  },
+  "claimsEnvironmentVerified": true,
+  "envReadiness": {
+    "overall": "READY",
+    "items": [
+      {
+        "id": "rustc",
+        "packId": "rust",
+        "classification": "READY",
+        "optional": false
+      },
+      {
+        "id": "node",
+        "packId": "nodejs",
+        "classification": "READY",
+        "optional": false
+      },
+      {
+        "id": "swiftc",
+        "packId": "swift",
+        "classification": "MISSING",
+        "optional": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+    "egm":  {
+                "status":  "skipped",
+                "required":  false
+            },
+    "ruleScopeViolations":  [
+                                ".cursor/rules/00-pack-tauri.mdc in always-on core"
+                            ],
+    "approvedScope":  "fixture only",
+    "acceptanceCriteria":  [
+                               "passes guard"
+                           ],
+    "taskId":  "T17-fixture",
+    "title":  "T17 Guard adapter fixture",
+    "phase":  "implement",
+    "scale":  "module",
+    "ruleScopeBlockClaim":  true,
+    "status":  "in_progress"
+}

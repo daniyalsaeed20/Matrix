@@ -1,0 +1,37 @@
+{
+  "id": "ghost",
+  "version": "0.0.1",
+  "kind": "design",
+  "compat": {
+    "requiresAny": [],
+    "requiresAll": [],
+    "recommends": [],
+    "conflicts": [],
+    "composesWith": []
+  },
+  "detect": {
+    "anyFiles": [],
+    "allFiles": [],
+    "globs": [],
+    "confidence": "none"
+  },
+  "rules": [
+    "rules/does-not-exist.mdc"
+  ],
+  "agents": [],
+  "references": [
+    "references/architecture.md",
+    "references/coding.md",
+    "references/security.md",
+    "references/performance.md",
+    "references/testing.md",
+    "references/deps.md",
+    "references/antiPatterns.md"
+  ],
+  "verification": [],
+  "guardAdapters": [],
+  "fixtures": [],
+  "licence": {
+    "spdx": "MIT"
+  }
+}

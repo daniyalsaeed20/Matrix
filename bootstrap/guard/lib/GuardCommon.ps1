@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 # Shared helpers for m4tr!x Guard runner and validators. Dot-source only.
 
 $script:M4trixGuardSchemaVersion = "1.0.0"
@@ -8,14 +8,91 @@ function New-M4trixGuardCheck {
     [Parameter(Mandatory = $true)][string]$Name,
     [bool]$Ok = $true,
     [string[]]$Errors = @(),
-    [string[]]$Warnings = @()
+    [string[]]$Warnings = @(),
+    [ValidateSet("BLOCK", "REVIEW", "ADVISORY", "")]
+    [string]$Severity = ""
   )
-  return [ordered]@{
+  $check = [ordered]@{
     name     = $Name
     ok       = [bool]$Ok
     errors   = @($Errors)
     warnings = @($Warnings)
   }
+  if (-not [string]::IsNullOrWhiteSpace($Severity)) {
+    $check["severity"] = $Severity.ToUpperInvariant()
+  }
+  return $check
+}
+
+function Test-M4trixGuardReviewAck {
+  <#
+  .SYNOPSIS
+    True when ACTIVE_TASK.guardReviewAcks has a matching check with by=captain|verifier.
+  #>
+  param(
+    $Task,
+    [Parameter(Mandatory = $true)][string]$CheckName,
+    [string[]]$AllowedBy = @("captain", "verifier")
+  )
+  if ($null -eq $Task) { return $false }
+  $acks = Get-M4trixGuardProp $Task "guardReviewAcks"
+  if ($null -eq $acks) { return $false }
+  $want = $CheckName.Trim().ToLowerInvariant()
+  $allowed = @($AllowedBy | ForEach-Object { $_.ToLowerInvariant() })
+  foreach ($ack in @($acks)) {
+    if ($null -eq $ack) { continue }
+    $c = [string](Get-M4trixGuardProp $ack "check")
+    $by = [string](Get-M4trixGuardProp $ack "by")
+    $at = Get-M4trixGuardProp $ack "at"
+    if ([string]::IsNullOrWhiteSpace($c)) { continue }
+    if ($c.Trim().ToLowerInvariant() -ne $want) { continue }
+    if ([string]::IsNullOrWhiteSpace($by)) { continue }
+    if ($allowed -notcontains $by.Trim().ToLowerInvariant()) { continue }
+    if ($null -eq $at -or [string]::IsNullOrWhiteSpace([string]$at)) { continue }
+    return $true
+  }
+  return $false
+}
+
+function Resolve-M4trixGuardReviewFinding {
+  <#
+  .SYNOPSIS
+    Apply REVIEW severity: fail unless guardReviewAcks match; with ack → ok + warning.
+  #>
+  param(
+    [Parameter(Mandatory = $true)][string]$Name,
+    [Parameter(Mandatory = $true)][string]$Message,
+    $Task,
+    [string[]]$AllowedBy = @("captain", "verifier")
+  )
+  if (Test-M4trixGuardReviewAck -Task $Task -CheckName $Name -AllowedBy $AllowedBy) {
+    return (New-M4trixGuardCheck -Name $Name -Ok $true -Severity "REVIEW" -Warnings @("REVIEW acknowledged: $Message"))
+  }
+  return (New-M4trixGuardCheck -Name $Name -Ok $false -Severity "REVIEW" -Errors @($Message))
+}
+
+function Get-M4trixGuardEnabledStacks {
+  param($Task)
+  $stacks = Get-M4trixGuardProp $Task "stacks"
+  if ($null -eq $stacks) { return @() }
+  $enabled = Get-M4trixGuardProp $stacks "enabled"
+  return @(Get-M4trixGuardAsStringList $enabled)
+}
+
+function Test-M4trixGuardStackEnabled {
+  param($Task, [string]$PackId)
+  $list = Get-M4trixGuardEnabledStacks -Task $Task
+  $want = $PackId.ToLowerInvariant()
+  foreach ($s in $list) {
+    if ([string]$s.ToLowerInvariant() -eq $want) { return $true }
+  }
+  return $false
+}
+
+function Test-M4trixGuardCaptainApprovalBy {
+  param($ByValue)
+  if ($null -eq $ByValue) { return $false }
+  return ([string]$ByValue).Trim().ToLowerInvariant() -eq "captain"
 }
 
 function New-M4trixGuardResult {

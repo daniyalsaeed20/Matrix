@@ -1,0 +1,36 @@
+{
+  "id": "approvalprobe",
+  "version": "0.1.0",
+  "kind": "library",
+  "displayName": "Approval probe",
+  "requiresCaptainApprovalToEnable": true,
+  "compat": {
+    "requiresAny": [],
+    "requiresAll": [],
+    "recommends": [],
+    "conflicts": [],
+    "composesWith": []
+  },
+  "detect": {
+    "anyFiles": ["approval.marker"],
+    "allFiles": [],
+    "globs": [],
+    "confidence": "high"
+  },
+  "rules": ["rules/stack-approvalprobe.mdc"],
+  "agents": [],
+  "references": [
+    "references/architecture.md",
+    "references/coding.md",
+    "references/security.md",
+    "references/performance.md",
+    "references/testing.md",
+    "references/deps.md",
+    "references/antiPatterns.md"
+  ],
+  "dependencyPolicy": "references/deps.md",
+  "verification": [],
+  "guardAdapters": [],
+  "fixtures": ["fixtures/"],
+  "licence": { "spdx": "MIT", "notes": "T04 compose approval fixture" }
+}

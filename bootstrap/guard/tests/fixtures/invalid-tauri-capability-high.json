@@ -1,0 +1,22 @@
+{
+    "egm":  {
+                "status":  "skipped",
+                "required":  false
+            },
+    "stacks":  {
+                   "enabled":  [
+                                   "tauri"
+                               ]
+               },
+    "approvedScope":  "fixture only",
+    "acceptanceCriteria":  [
+                               "passes guard"
+                           ],
+    "taskId":  "T17-fixture",
+    "title":  "T17 Guard adapter fixture",
+    "phase":  "implement",
+    "scale":  "module",
+    "capabilityRiskClass":  "high",
+    "capabilitySetChanged":  true,
+    "status":  "in_progress"
+}

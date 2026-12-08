@@ -1,0 +1,52 @@
+{
+  "id": "example",
+  "version": "0.1.0",
+  "kind": "design",
+  "displayName": "Pack contract example (stub)",
+  "requiresCaptainApprovalToEnable": true,
+  "compat": {
+    "requiresAny": [],
+    "requiresAll": [],
+    "recommends": [],
+    "conflicts": [],
+    "composesWith": []
+  },
+  "detect": {
+    "anyFiles": [],
+    "allFiles": [],
+    "globs": [],
+    "confidence": "none"
+  },
+  "rules": [
+    "rules/stack-example.mdc"
+  ],
+  "agents": [],
+  "references": [
+    "references/architecture.md",
+    "references/coding.md",
+    "references/security.md",
+    "references/performance.md",
+    "references/testing.md",
+    "references/deps.md",
+    "references/antiPatterns.md"
+  ],
+  "dependencyPolicy": "references/deps.md",
+  "verification": [
+    "pack-manifest-schema"
+  ],
+  "guardAdapters": [],
+  "fixtures": [
+    "fixtures/"
+  ],
+  "templates": [],
+  "officialSources": [],
+  "environment": {
+    "required": [],
+    "optional": [],
+    "unsupportedOn": []
+  },
+  "licence": {
+    "spdx": "MIT",
+    "notes": "Kit example stub only — not a product stack. Proves STK-001/STK-002 incl. kind=design."
+  }
+}

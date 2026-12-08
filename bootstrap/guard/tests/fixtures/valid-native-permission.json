@@ -1,0 +1,33 @@
+{
+    "egm":  {
+                "status":  "skipped",
+                "required":  false
+            },
+    "nativeApiApprovals":  [
+                               {
+                                   "apiClass":  "ScreenCaptureKit",
+                                   "by":  "captain",
+                                   "deniedPathEvidence":  "DeniedUX screenshot",
+                                   "permissionCheckEvidence":  "Permission.check screen",
+                                   "at":  "2026-12-08T00:00:00Z"
+                               }
+                           ],
+    "approvedScope":  "fixture only",
+    "acceptanceCriteria":  [
+                               "passes guard"
+                           ],
+    "taskId":  "T17-fixture",
+    "title":  "T17 Guard adapter fixture",
+    "phase":  "implement",
+    "scale":  "module",
+    "sensitiveNativeApis":  [
+                                "ScreenCaptureKit"
+                            ],
+    "stacks":  {
+                   "enabled":  [
+                                   "macos-native",
+                                   "swift"
+                               ]
+               },
+    "status":  "in_progress"
+}

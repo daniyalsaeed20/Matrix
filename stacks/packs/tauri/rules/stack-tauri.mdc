@@ -1,0 +1,38 @@
+---
+description: Tauri 2 desktop runtime standards (capabilities, CSP, typed IPC) — heavy pack needs captain enable
+globs: "**/src-tauri/**,**/tauri.conf.json,**/*.{rs,ts,js}"
+alwaysApply: false
+---
+
+# Tauri (m4tr!x)
+
+Runtime pack (**PKG-TA**). Applies when `src-tauri/tauri.conf.json` is present **and** the pack is captain-enabled (`ApprovedPacks` / `ExplicitEnable`).  
+Heavy pack: **detect ≠ enable** (CMP-002). Requires `rust` in composition (`requiresAll`). Frontend styling/components belong to `svelte` / `typescript` / design packs when those are enabled.
+
+## Must
+
+- **Tauri 2 architecture:** clear split — webview presentation vs Rust core authority; do not treat the UI as the source of truth for security-sensitive decisions
+- **Typed IPC:** command surface is explicit and typed; validate inbound payloads at the Rust boundary before side effects
+- **Capabilities / least privilege:** ship **capability-minimal** defaults; grant only what the feature needs per window/webview
+- **Restricted CSP:** keep CSP **non-disabled**; use a documented allowlist. Empty/permissive CSP or `dangerousDisableAssetCspModification` without written justification → BLOCK/REVIEW (see `references/cspPolicy.md`)
+- **Scoped native ops:** FS, shell, HTTP, open-external, and similar scopes stay narrow; no unrestricted grants for convenience
+- **State:** prefer explicit app state ownership in Rust (or approved store) with clear lifecycle; avoid hidden global mutable webview state as authority
+- **Plugin governance:** add Tauri plugins only with justified need, licence note, and capability impact review
+- **Window lifecycle:** create/close/focus behaviour is intentional; no orphan windows or silent privilege via extra windows
+- **Packaging:** release config matches claimed targets; do not claim signed/notarized without evidence on a supported host
+- **High-risk capability class:** unrestricted FS, shell, open-external, broad HTTP, or equivalent = **BLOCK** until captain `capabilityApprovals` fingerprint (before/after hash). Narrow scoped expansions may be **REVIEW** with ack — see `references/capabilityExpansion.md`
+- **IPC contract:** when the command surface changes (or interop pack is enabled), missing contract artifact + boundary-test evidence = **BLOCK**; semantic correctness remains human REVIEW — see `references/ipcContract.md`
+
+## Edge
+
+- Compose with `rust` (required), and optionally `typescript` / `svelte` / `tokio` / `sqlite` when those packs are enabled — do not invent their standards here
+- Vendor non-protections still apply: malicious/insecure Rust, overly lax scopes, intentional Rust bypasses, WebView 0-days (RESEARCH_V3)
+- Mechanical Guard adapters for capability/CSP/IPC shipped in **T17**; keep rules + ACTIVE_TASK evidence signals
+
+## Fail (do not claim done)
+
+- Unrestricted fs/shell/open-external/broad HTTP without captain capability-expansion fingerprint
+- Disabled or undocumented-permissive CSP / dangerous CSP bypass flags without justification
+- Command surface change without IPC contract + boundary-test evidence
+- Presentation layer as authoritative business/security logic
+- Silent-enable of this pack from markers without captain approval fingerprint

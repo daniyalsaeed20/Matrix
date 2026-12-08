@@ -1,0 +1,35 @@
+{
+    "egm":  {
+                "status":  "skipped",
+                "required":  false
+            },
+    "stacks":  {
+                   "enabled":  [
+                                   "tauri"
+                               ]
+               },
+    "capabilityApprovals":  [
+                                {
+                                    "riskClass":  "narrow",
+                                    "afterHash":  "ccc",
+                                    "diffSummary":  [
+                                                        "fs:allow-app-read"
+                                                    ],
+                                    "packId":  "tauri",
+                                    "by":  "captain",
+                                    "at":  "2026-12-08T00:00:00Z",
+                                    "beforeHash":  "aaa"
+                                }
+                            ],
+    "approvedScope":  "fixture only",
+    "acceptanceCriteria":  [
+                               "passes guard"
+                           ],
+    "taskId":  "T17-fixture",
+    "title":  "T17 Guard adapter fixture",
+    "phase":  "implement",
+    "scale":  "module",
+    "capabilityRiskClass":  "narrow",
+    "capabilitySetChanged":  true,
+    "status":  "in_progress"
+}

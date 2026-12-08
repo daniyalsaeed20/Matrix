@@ -124,6 +124,88 @@ function Resolve-CompletionValidators {
     if ($null -ne $attrs) { $names.Add("routing") | Out-Null }
   }
 
+  # T17 stack / pack adapters (GRD-100) — infer from ACTIVE_TASK fields
+  function Add-IfMissing([string]$n) {
+    if (-not [string]::IsNullOrWhiteSpace($n) -and -not $names.Contains($n)) {
+      $names.Add($n) | Out-Null
+    }
+  }
+  function Test-StackOn([string]$packId) {
+    $st = Get-M4trixGuardProp $Task "stacks"
+    if ($null -eq $st) { return $false }
+    $en = Get-M4trixGuardAsStringList (Get-M4trixGuardProp $st "enabled")
+    $want = $packId.ToLowerInvariant()
+    foreach ($s in $en) {
+      if ([string]$s.ToLowerInvariant() -eq $want) { return $true }
+    }
+    return $false
+  }
+  function Test-Truthy($v) {
+    if ($null -eq $v) { return $false }
+    if ($v -is [bool]) { return [bool]$v }
+    $s = [string]$v
+    return ($s -eq "true" -or $s -eq "1")
+  }
+
+  $stacksObj = Get-M4trixGuardProp $Task "stacks"
+  if ($null -ne $stacksObj) {
+    Add-IfMissing "stack-registry"
+    $en = Get-M4trixGuardAsStringList (Get-M4trixGuardProp $stacksObj "enabled")
+    $pending = Get-M4trixGuardAsStringList (Get-M4trixGuardProp $stacksObj "pendingApproval")
+    $artifact = Get-M4trixGuardProp $stacksObj "compositionArtifact"
+    if ($en.Count -gt 0 -or $pending.Count -gt 0 -or -not [string]::IsNullOrWhiteSpace([string]$artifact)) {
+      Add-IfMissing "stack-composition"
+    }
+    if ($pending.Count -gt 0) { Add-IfMissing "technology-approval" }
+  }
+  if ($null -ne (Get-M4trixGuardProp $Task "techApprovals") -or (Test-Truthy (Get-M4trixGuardProp $Task "requiresTechApproval"))) {
+    Add-IfMissing "technology-approval"
+  }
+  if ($null -ne (Get-M4trixGuardProp $Task "licenceFindings")) { Add-IfMissing "dependency-licence" }
+  $archV = Get-M4trixGuardAsStringList (Get-M4trixGuardProp $Task "archBoundaryViolations")
+  if ($archV.Count -gt 0) { Add-IfMissing "arch-boundary" }
+
+  $interopOn = (Test-StackOn "swift-rust-interop") -or (Test-Truthy (Get-M4trixGuardProp $Task "interopSurfaceChanged")) -or ($null -ne (Get-M4trixGuardProp $Task "interopContracts"))
+  if ($interopOn) { Add-IfMissing "ipc-interop-contract" }
+
+  $tauriOn = Test-StackOn "tauri"
+  if ($tauriOn -or (Test-Truthy (Get-M4trixGuardProp $Task "capabilitySetChanged")) -or ($null -ne (Get-M4trixGuardProp $Task "capabilityApprovals"))) {
+    Add-IfMissing "tauri-capability"
+  }
+  if ($tauriOn -or ($null -ne (Get-M4trixGuardProp $Task "cspFinding"))) { Add-IfMissing "csp-policy" }
+
+  if ((Test-Truthy (Get-M4trixGuardProp $Task "unsafeRustAdded"))) { Add-IfMissing "unsafe-rust" }
+  if ((Test-Truthy (Get-M4trixGuardProp $Task "schemaChanged")) -or (Test-Truthy (Get-M4trixGuardProp $Task "migrationRequired"))) {
+    Add-IfMissing "db-migration"
+  }
+  if ((Test-Truthy (Get-M4trixGuardProp $Task "concurrencyRiskFlag"))) { Add-IfMissing "concurrency-risk" }
+
+  $nativeApis = Get-M4trixGuardAsStringList (Get-M4trixGuardProp $Task "sensitiveNativeApis")
+  if ((Test-StackOn "macos-native") -or $nativeApis.Count -gt 0 -or ($null -ne (Get-M4trixGuardProp $Task "nativeApiApprovals"))) {
+    if ($nativeApis.Count -gt 0 -or ($null -ne (Get-M4trixGuardProp $Task "nativeApiApprovals"))) {
+      Add-IfMissing "native-permission"
+    }
+  }
+
+  $perfRisk = Get-M4trixGuardProp $Task "perfRisk"
+  if ($null -ne $perfRisk) {
+    $pr = $false
+    if ($perfRisk -is [bool]) { $pr = [bool]$perfRisk }
+    else {
+      $s = [string]$perfRisk
+      $pr = ($s -eq "true" -or $s -eq "1" -or ($s.Length -gt 0 -and $s.ToLowerInvariant() -ne "false" -and $s.ToLowerInvariant() -ne "none"))
+    }
+    if ($pr) { Add-IfMissing "performance-evidence" }
+  }
+
+  if ($null -ne (Get-M4trixGuardProp $Task "platformVerification") -or (Test-Truthy (Get-M4trixGuardProp $Task "platformFalsePassClaim"))) {
+    Add-IfMissing "platform-verify"
+  }
+
+  $ruleV = Get-M4trixGuardAsStringList (Get-M4trixGuardProp $Task "ruleScopeViolations")
+  $ruleN = Get-M4trixGuardAsStringList (Get-M4trixGuardProp $Task "ruleScopeNotes")
+  if ($ruleV.Count -gt 0 -or $ruleN.Count -gt 0) { Add-IfMissing "rule-scope" }
+
   return @($names.ToArray())
 }
 

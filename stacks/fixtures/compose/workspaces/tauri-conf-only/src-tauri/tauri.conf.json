@@ -1,0 +1,11 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "m4trix-tauri-conf-only",
+  "version": "0.0.0",
+  "identifier": "local.m4trix.tauri.confonly",
+  "app": {
+    "security": {
+      "csp": "default-src 'self'"
+    }
+  }
+}

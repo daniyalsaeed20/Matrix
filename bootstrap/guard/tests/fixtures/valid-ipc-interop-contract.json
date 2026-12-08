@@ -1,0 +1,29 @@
+{
+    "egm":  {
+                "status":  "skipped",
+                "required":  false
+            },
+    "approvedScope":  "fixture only",
+    "acceptanceCriteria":  [
+                               "passes guard"
+                           ],
+    "taskId":  "T17-fixture",
+    "title":  "T17 Guard adapter fixture",
+    "phase":  "implement",
+    "scale":  "module",
+    "interopContracts":  [
+                             {
+                                 "path":  "docs/sdlc/evidence/ffi-contract.md",
+                                 "boundaryTestsEvidence":  "tests/ffi_boundary.rs",
+                                 "id":  "abi-v1"
+                             }
+                         ],
+    "stacks":  {
+                   "enabled":  [
+                                   "swift-rust-interop",
+                                   "swift",
+                                   "rust"
+                               ]
+               },
+    "status":  "in_progress"
+}

@@ -1,0 +1,68 @@
+{
+  "id": "sqlite-fts5",
+  "version": "1.0.0",
+  "kind": "persistence",
+  "displayName": "SQLite FTS5",
+  "requiresCaptainApprovalToEnable": true,
+  "compat": {
+    "requiresAny": [],
+    "requiresAll": ["sqlite"],
+    "recommends": [],
+    "conflicts": [],
+    "composesWith": ["sqlite", "rust", "tauri"]
+  },
+  "detect": {
+    "anyFiles": [],
+    "allFiles": [],
+    "globs": [],
+    "confidence": "high"
+  },
+  "rules": [
+    "rules/stack-sqlite-fts5.mdc"
+  ],
+  "agents": [
+    "../../../agents/m4trix-sqlite.md"
+  ],
+  "references": [
+    "references/architecture.md",
+    "references/coding.md",
+    "references/security.md",
+    "references/performance.md",
+    "references/testing.md",
+    "references/deps.md",
+    "references/antiPatterns.md",
+    "references/privacy.md"
+  ],
+  "dependencyPolicy": "references/deps.md",
+  "verification": [
+    "stack-rules-present",
+    "pkg-fts-standards",
+    "lexical-not-semantic",
+    "fts-privacy"
+  ],
+  "guardAdapters": [],
+  "fixtures": [
+    "fixtures/"
+  ],
+  "templates": [],
+  "officialSources": [
+    "https://sqlite.org/fts5.html",
+    "https://sqlite.org/fts5.html#full_text_query_syntax"
+  ],
+  "environment": {
+    "required": [{
+      "id": "rusqlite-fts5", "kind": "projectDependency", "semverRange": "*", "scope": "project",
+      "os": ["windows", "macos", "linux"], "arch": [],
+      "detect": { "commands": ["cargo tree -i rusqlite"], "versionRegex": "rusqlite\\s+v(\\d+\\.\\d+(?:\\.\\d+)?)", "pathHints": ["Cargo.toml"] },
+      "install": { "trustedSourcesOnly": true, "methods": [{ "id": "cargo-add-rusqlite-bundled", "os": ["windows", "macos", "linux"], "source": "cargo:project-local", "commands": ["cargo add rusqlite --features bundled"], "privilege": "user", "restart": false, "scope": "project" }] },
+      "verify": { "commands": ["cargo tree -i rusqlite"], "smoke": ["cargo check"] },
+      "recovery": ["Enable an SQLite build with FTS5 support and run the project's FTS smoke test."], "limitations": ["FTS5 availability depends on SQLite compile options."]
+    }],
+    "optional": [],
+    "unsupportedOn": []
+  },
+  "licence": {
+    "spdx": "LicenseRef-Public-Domain",
+    "notes": "Guidance pack; FTS5 is part of the SQLite amalgamation (public domain — sqlite.org/copyright.html). See RESEARCH_V3.md. Agent: m4trix-sqlite. Mechanical FTS Guard adapters land in T17."
+  }
+}

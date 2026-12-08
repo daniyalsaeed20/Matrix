@@ -1,0 +1,63 @@
+{
+  "id": "design-web-desktop",
+  "version": "1.0.0",
+  "kind": "design",
+  "displayName": "Web / desktop design system",
+  "requiresCaptainApprovalToEnable": true,
+  "compat": {
+    "requiresAny": [],
+    "requiresAll": [],
+    "recommends": ["svelte", "typescript"],
+    "conflicts": [],
+    "composesWith": ["svelte", "typescript", "tauri", "flutter"]
+  },
+  "detect": {
+    "anyFiles": [],
+    "allFiles": [],
+    "globs": [],
+    "confidence": "none"
+  },
+  "rules": [
+    "rules/stack-design-web-desktop.mdc"
+  ],
+  "agents": [
+    "../../../agents/m4trix-design-system.md"
+  ],
+  "references": [
+    "references/architecture.md",
+    "references/coding.md",
+    "references/semanticTokens.md",
+    "references/licenceCitations.md",
+    "references/security.md",
+    "references/performance.md",
+    "references/testing.md",
+    "references/deps.md",
+    "references/antiPatterns.md"
+  ],
+  "dependencyPolicy": "references/deps.md",
+  "verification": [
+    "stack-rules-present",
+    "pkg-ds-standards",
+    "no-apple-design-assets"
+  ],
+  "guardAdapters": [],
+  "fixtures": [
+    "fixtures/"
+  ],
+  "templates": [],
+  "officialSources": [
+    "https://developer.apple.com/design/human-interface-guidelines/",
+    "https://fluent2.microsoft.design/",
+    "https://www.w3.org/TR/WCAG22/",
+    "https://m3.material.io/"
+  ],
+  "environment": {
+    "required": [],
+    "optional": [],
+    "unsupportedOn": []
+  },
+  "licence": {
+    "spdx": "MIT",
+    "notes": "Guidance pack only. Cite HIG / Fluent 2 / WCAG / Material 3 as principles. Do not embed or redistribute Apple Design Resources (mock-up licence). Preserve Flutter Material 3 path; web/desktop maps shared semantic tokens to CSS/TS. Activated via captain ExplicitEnable/ApprovedPacks when UI is significant on web/desktop — never detect-forced (STK-002)."
+  }
+}

@@ -1,0 +1,5 @@
+# Vendor noise — must NOT trigger rust pack detect (excluded path).
+[package]
+name = "vendor-should-not-detect"
+version = "0.0.0"
+edition = "2021"

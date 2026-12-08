@@ -1,0 +1,9 @@
+---
+description: Example stack pack rule stub (contract only — not applied by default)
+globs: ""
+alwaysApply: false
+---
+
+# Example pack rule (stub)
+
+This file exists so T02 can prove pack `rules[]` path resolution. It is **not** applied by `apply-to-workspace` until composition (T04+) wires packs. Do not treat as production stack guidance.

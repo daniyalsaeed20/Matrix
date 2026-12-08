@@ -1,0 +1,35 @@
+---
+description: Rust language standards (ownership, Result, fmt/clippy/tests, restricted unsafe) — heavy pack needs captain enable
+globs: "**/*.{rs,toml},**/Cargo.toml,**/Cargo.lock"
+alwaysApply: false
+---
+
+# Rust (m4tr!x)
+
+Language pack (**PKG-RS**). Applies when an app `Cargo.toml` is present (prefer `src-tauri/Cargo.toml` when Tauri layout exists) **and** the pack is captain-enabled (`ApprovedPacks` / `ExplicitEnable`).  
+Heavy pack: **detect ≠ enable** (CMP-002). Tokio / Tauri / SQLite concerns belong to their packs when those packs are also enabled.
+
+## Must
+
+- **Ownership & borrowing:** idiomatic ownership; prefer references/`clone` intentionally; no lifetime gymnastics without need
+- **Errors:** use `Result` (and `Option`) at fallible boundaries; propagate or map with context — do not `unwrap`/`expect` on untrusted or recoverable paths in shipped code
+- **Modularity:** small modules/crates; public API minimal; avoid needless workspace/trait abstraction (UNI-002)
+- **Safe concurrency:** prefer safe primitives; document Send/Sync assumptions; no data races by construction
+- **Dependency discipline:** add crates only with justified need; pin/review transitive risk; record licence notes for new deps
+- **Formatting:** `cargo fmt` clean for touched paths before claiming done
+- **Clippy:** `cargo clippy` (or CI equivalent) clean for changed scope; fix new warnings in touched files
+- **Tests:** unit/integration tests for critical logic and fallible boundaries (happy / fail / edge); benches optional
+- **Restricted unsafe:** every `unsafe` block needs a local safety invariant comment **and** REVIEW evidence in `ACTIVE_TASK` (see `references/unsafeReview.md`). Prefer safe APIs first.
+
+## Edge
+
+- Existing crates: tighten in files you touch; do not boil the ocean in a patch
+- Compose with `tauri` / `tokio` / `sqlite` packs when those stacks are enabled — do not invent their standards here
+- Nested `target/` / `vendor/` / `.cargo` Cargo.toml noise is **not** an app marker
+
+## Fail (do not claim done)
+
+- Unnecessary workspace/mega-trait frameworks with no current consumer
+- Shipping new `unsafe` without ACTIVE_TASK REVIEW note + safety comment
+- Claiming Rust work done while skipping fmt/clippy/tests for the changed scope
+- Silent-enable of this pack from weak markers without captain approval fingerprint

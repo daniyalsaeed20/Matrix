@@ -1,0 +1,36 @@
+---
+description: Swift language standards (SPM, concurrency, ARC, Testing/XCTest) — heavy pack needs captain enable; independent of Tauri
+globs: "**/*.{swift,swiftinterface},**/Package.swift,**/Package.resolved,**/*.xcodeproj/**,**/*.xcworkspace/**"
+alwaysApply: false
+---
+
+# Swift (m4tr!x)
+
+Language pack (**PKG-SW**). Applies when native Swift markers are present (`Package.swift`, native Xcode project/workspace, or non-Flutter-host `.swift` sources) **and** the pack is captain-enabled (`ApprovedPacks` / `ExplicitEnable`).  
+Heavy pack: **detect ≠ enable** (CMP-002). Pure Swift / SPM apps stay **independent of Tauri** — do not force a Tauri shell. macOS permission APIs and Swift↔Rust FFI belong to `macos-native` / `swift-rust-interop` when those packs exist and are enabled.
+
+## Must
+
+- **Idiomatic Swift:** clear types and modules; prefer value types where they fit; avoid needless protocol/existential abstraction (UNI-002)
+- **SPM:** prefer Swift Package Manager layouts (`Package.swift`) for library/app packages; keep dependency graphs intentional
+- **Structured concurrency:** use `async`/`await`, `Task`, and structured task groups; avoid unstructured fire-and-forget without ownership
+- **Actors:** isolate shared mutable state with actors (or equivalent safe patterns); document isolation assumptions
+- **ARC:** no retain cycles; use `weak`/`unowned` deliberately at reference boundaries
+- **Optionals & errors:** use `Optional` and `throws`/`Result` honestly at fallible boundaries; do not force-unwrap untrusted or recoverable paths in shipped code
+- **Platform compat:** declare deployment targets; feature-gate Apple-only APIs; note Linux Swift subset limits when targeting non-Apple hosts
+- **Logging:** structured, privacy-aware logging — no secrets in logs
+- **Tests:** Swift Testing **or** XCTest for critical logic and fallible boundaries (happy / fail / edge)
+
+## Edge
+
+- Existing codebases: tighten concurrency/errors in files you touch; do not boil the ocean in a patch
+- Linux Swift: subset of Apple frameworks unavailable — document gaps; do not claim macOS-only APIs work on Linux
+- Compose with `macos-native` / `swift-rust-interop` when those packs are enabled — do not invent their standards here
+- Flutter `ios/` / `macos/` Runner noise under a Flutter host is **not** a Swift pack marker (Compose hygiene)
+
+## Fail (do not claim done)
+
+- Forcing Tauri (or any webview desktop shell) onto a pure Swift / SPM / native Xcode app
+- Claiming Swift work done while skipping tests for the changed critical scope
+- Force-unwrap / unchecked `try!` sprawl on recoverable paths in shipped code
+- Silent-enable of this pack from weak markers without captain approval fingerprint

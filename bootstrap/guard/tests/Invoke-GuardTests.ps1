@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
   Isolated positive/negative fixtures for minimal Guard (Task 2).
@@ -307,6 +307,91 @@ $pGateMiss = Start-Process -FilePath "powershell" -ArgumentList @(
   "-TaskPath", $gateMissPath, "-SkipAutoValidators"
 ) -Wait -PassThru -NoNewWindow
 Assert-True ($pGateMiss.ExitCode -ne 0) "Invoke-CompletionGate missing-approval refuses (non-zero)"
+
+# --- T17 stack / pack adapters (GRD-100…103) ---
+Write-Host "--- T17 adapters ---"
+$t17Validators = @(
+  "stack-registry", "stack-composition", "technology-approval", "dependency-licence", "arch-boundary",
+  "ipc-interop-contract", "tauri-capability", "csp-policy", "unsafe-rust", "db-migration",
+  "concurrency-risk", "native-permission", "performance-evidence", "platform-verify", "rule-scope"
+)
+foreach ($vn in $t17Validators) {
+  Assert-True (Test-Path (Join-Path $GuardRoot "validators\$vn.ps1")) "validator $vn.ps1 exists"
+}
+
+function Assert-T17Pair {
+  param([string]$ValidName, [string]$InvalidName, [string]$Validator)
+  $r = Invoke-GuardFixture (Join-Path $Fixtures $ValidName) -Validators @($Validator)
+  Assert-True ($r.ExitCode -eq 0) "$ValidName exit 0 ($Validator)"
+  Assert-True ($null -ne $r.Result -and $r.Result.ok -eq $true) "$ValidName ok=true ($Validator)"
+  $r2 = Invoke-GuardFixture (Join-Path $Fixtures $InvalidName) -Validators @($Validator)
+  Assert-True ($r2.ExitCode -ne 0) "$InvalidName non-zero exit ($Validator)"
+  Assert-True ($null -ne $r2.Result -and $r2.Result.ok -eq $false) "$InvalidName ok=false ($Validator)"
+}
+
+Assert-T17Pair "valid-stack-registry.json" "invalid-stack-registry.json" "stack-registry"
+Assert-T17Pair "valid-stack-composition.json" "invalid-stack-composition.json" "stack-composition"
+Assert-T17Pair "valid-technology-approval.json" "invalid-technology-approval.json" "technology-approval"
+
+$r = Invoke-GuardFixture (Join-Path $Fixtures "invalid-technology-approval-self.json") -Validators @("technology-approval")
+Assert-True ($r.ExitCode -ne 0) "invalid-technology-approval-self non-zero"
+Assert-True ($null -ne $r.Result -and $r.Result.ok -eq $false) "invalid-technology-approval-self ok=false"
+
+Assert-T17Pair "valid-dependency-licence.json" "invalid-dependency-licence-block.json" "dependency-licence"
+$r = Invoke-GuardFixture (Join-Path $Fixtures "valid-dependency-licence-review-ack.json") -Validators @("dependency-licence")
+Assert-True ($r.ExitCode -eq 0) "valid-dependency-licence-review-ack exit 0"
+Assert-True ($null -ne $r.Result -and $r.Result.ok -eq $true) "dependency-licence REVIEW ack ok=true"
+$r = Invoke-GuardFixture (Join-Path $Fixtures "invalid-dependency-licence-review.json") -Validators @("dependency-licence")
+Assert-True ($r.ExitCode -ne 0) "invalid-dependency-licence-review non-zero"
+
+Assert-T17Pair "valid-arch-boundary.json" "invalid-arch-boundary.json" "arch-boundary"
+Assert-T17Pair "valid-ipc-interop-contract.json" "invalid-ipc-interop-contract.json" "ipc-interop-contract"
+Assert-T17Pair "valid-tauri-capability-high.json" "invalid-tauri-capability-high.json" "tauri-capability"
+
+$r = Invoke-GuardFixture (Join-Path $Fixtures "valid-tauri-capability-narrow.json") -Validators @("tauri-capability")
+Assert-True ($r.ExitCode -eq 0) "valid-tauri-capability-narrow exit 0"
+$r = Invoke-GuardFixture (Join-Path $Fixtures "invalid-tauri-capability-high.json") -Validators @("tauri-capability")
+$sev = $null
+if ($null -ne $r.Result) {
+  foreach ($c in @($r.Result.checks)) {
+    if ($c.name -eq "tauri-capability") { $sev = [string]$c.severity; break }
+  }
+}
+Assert-True ($sev -eq "BLOCK") "high-risk tauri-capability severity=BLOCK (never advisory)"
+
+Assert-T17Pair "valid-csp-policy.json" "invalid-csp-policy.json" "csp-policy"
+Assert-T17Pair "valid-unsafe-rust.json" "invalid-unsafe-rust.json" "unsafe-rust"
+Assert-T17Pair "valid-db-migration.json" "invalid-db-migration.json" "db-migration"
+Assert-T17Pair "valid-concurrency-risk.json" "invalid-concurrency-risk.json" "concurrency-risk"
+Assert-T17Pair "valid-native-permission.json" "invalid-native-permission.json" "native-permission"
+Assert-T17Pair "valid-performance-evidence.json" "invalid-performance-evidence.json" "performance-evidence"
+$r = Invoke-GuardFixture (Join-Path $Fixtures "valid-performance-evidence-ack.json") -Validators @("performance-evidence")
+Assert-True ($r.ExitCode -eq 0) "valid-performance-evidence-ack exit 0"
+Assert-T17Pair "valid-platform-verify.json" "invalid-platform-verify.json" "platform-verify"
+
+$r = Invoke-GuardFixture (Join-Path $Fixtures "valid-rule-scope-advisory.json") -Validators @("rule-scope")
+Assert-True ($r.ExitCode -eq 0) "valid-rule-scope-advisory exit 0"
+Assert-True ($null -ne $r.Result -and $r.Result.ok -eq $true) "rule-scope advisory ok=true"
+$r = Invoke-GuardFixture (Join-Path $Fixtures "invalid-rule-scope.json") -Validators @("rule-scope")
+Assert-True ($r.ExitCode -ne 0) "invalid-rule-scope non-zero"
+Assert-True ($null -ne $r.Result -and $r.Result.ok -eq $false) "invalid-rule-scope ok=false"
+
+# --- ERP env-readiness ---
+Write-Host "--- ERP env-readiness ---"
+Assert-True (Test-Path (Join-Path $GuardRoot "validators\env-readiness.ps1")) "validator env-readiness.ps1 exists"
+Assert-T17Pair "valid-env-readiness.json" "invalid-env-readiness-missing.json" "env-readiness"
+$r = Invoke-GuardFixture (Join-Path $Fixtures "valid-env-readiness-patch-scoped.json") -Validators @("env-readiness")
+Assert-True ($r.ExitCode -eq 0) "valid-env-readiness-patch-scoped exit 0 (Swift MISSING ignored)"
+Assert-True ($null -ne $r.Result -and $r.Result.ok -eq $true) "patch-scoped env-readiness ok=true"
+$r = Invoke-GuardFixture (Join-Path $Fixtures "invalid-env-readiness-unapproved-plan.json") -Validators @("env-readiness")
+Assert-True ($r.ExitCode -ne 0) "invalid-env-readiness-unapproved-plan non-zero"
+Assert-True ($null -ne $r.Result -and $r.Result.ok -eq $false) "unapproved machine plan ok=false"
+$r = Invoke-GuardFixture (Join-Path $Fixtures "invalid-env-readiness-unknown.json") -Validators @("env-readiness")
+Assert-True ($r.ExitCode -ne 0) "invalid-env-readiness-unknown non-zero"
+Assert-True ($null -ne $r.Result -and $r.Result.ok -eq $false) "UNKNOWN claimed verified ok=false"
+$r = Invoke-GuardFixture (Join-Path $Fixtures "valid-env-readiness-approved-plan.json") -Validators @("env-readiness")
+Assert-True ($r.ExitCode -eq 0) "valid-env-readiness-approved-plan exit 0"
+Assert-True ($null -ne $r.Result -and $r.Result.ok -eq $true) "separate approvalRecord ok=true"
 
 Write-Host ""
 if ($failed -gt 0) {

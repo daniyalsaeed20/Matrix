@@ -1,0 +1,83 @@
+{
+  "id": "rust",
+  "version": "1.0.0",
+  "kind": "language",
+  "displayName": "Rust",
+  "requiresCaptainApprovalToEnable": true,
+  "compat": {
+    "requiresAny": [],
+    "requiresAll": [],
+    "recommends": [],
+    "conflicts": [],
+    "composesWith": ["tauri", "tokio", "sqlite", "swift-rust-interop"]
+  },
+  "detect": {
+    "anyFiles": [
+      "Cargo.toml",
+      "src-tauri/Cargo.toml"
+    ],
+    "allFiles": [],
+    "globs": [],
+    "confidence": "high"
+  },
+  "rules": [
+    "rules/stack-rust.mdc"
+  ],
+  "agents": [
+    "../../../agents/m4trix-rust.md"
+  ],
+  "references": [
+    "references/architecture.md",
+    "references/coding.md",
+    "references/security.md",
+    "references/performance.md",
+    "references/testing.md",
+    "references/deps.md",
+    "references/antiPatterns.md",
+    "references/unsafeReview.md"
+  ],
+  "dependencyPolicy": "references/deps.md",
+  "verification": [
+    "stack-rules-present",
+    "pkg-rs-standards"
+  ],
+  "guardAdapters": [],
+  "fixtures": [
+    "fixtures/"
+  ],
+  "templates": [],
+  "officialSources": [
+    "https://doc.rust-lang.org/book/",
+    "https://doc.rust-lang.org/clippy/",
+    "https://doc.rust-lang.org/rustfmt/"
+  ],
+  "environment": {
+    "required": [
+      {
+        "id": "rustc", "kind": "toolchain", "semverRange": ">=1.89", "scope": "machine",
+        "os": ["windows", "macos", "linux"], "arch": [],
+        "detect": { "commands": ["rustc --version"], "versionRegex": "(\\d+\\.\\d+(?:\\.\\d+)?)", "pathHints": ["%USERPROFILE%\\.cargo\\bin\\rustc.exe", "$HOME/.cargo/bin/rustc"] },
+        "install": { "trustedSourcesOnly": true, "methods": [
+          { "id": "winget-rustup", "os": ["windows"], "source": "winget:Rustlang.Rustup", "commands": ["winget install --id Rustlang.Rustup -e --accept-package-agreements --accept-source-agreements"], "privilege": "user", "restart": false, "scope": "machine" },
+          { "id": "rustup-default", "os": ["macos", "linux"], "source": "rustup:stable", "commands": ["rustup toolchain install stable"], "privilege": "user", "restart": false, "scope": "machine" }
+        ] },
+        "verify": { "commands": ["rustc --version", "cargo --version"], "smoke": [] },
+        "recovery": ["Run rustup update stable.", "Ensure the Cargo bin directory is on PATH."], "limitations": []
+      },
+      {
+        "id": "cargo", "kind": "packageManager", "semverRange": ">=1.89", "scope": "machine",
+        "os": ["windows", "macos", "linux"], "arch": [],
+        "detect": { "commands": ["cargo --version"], "versionRegex": "(\\d+\\.\\d+(?:\\.\\d+)?)", "pathHints": ["%USERPROFILE%\\.cargo\\bin\\cargo.exe", "$HOME/.cargo/bin/cargo"] },
+        "install": { "trustedSourcesOnly": true, "methods": [] },
+        "verify": { "commands": ["cargo --version"], "smoke": [] },
+        "recovery": ["Install Rust through rustup; Cargo is included."], "limitations": []
+      }
+    ],
+    "optional": [],
+    "unsupportedOn": []
+  },
+  "licence": {
+    "spdx": "MIT OR Apache-2.0",
+    "notes": "Guidance pack; Rust language/toolchain dual MIT OR Apache-2.0. See RESEARCH_V3.md. Agent: m4trix-rust. Mechanical unsafe-rust Guard adapter lands in T17."
+  }
+}

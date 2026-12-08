@@ -1,0 +1,75 @@
+{
+  "id": "svelte",
+  "version": "1.0.0",
+  "kind": "framework",
+  "displayName": "Svelte",
+  "requiresCaptainApprovalToEnable": false,
+  "compat": {
+    "requiresAny": [],
+    "requiresAll": [],
+    "recommends": ["typescript"],
+    "conflicts": [],
+    "composesWith": ["typescript", "tauri"]
+  },
+  "detect": {
+    "anyFiles": [
+      "svelte.config.js",
+      "svelte.config.ts",
+      "svelte.config.mjs",
+      "svelte.config.cjs"
+    ],
+    "allFiles": [],
+    "globs": ["**/*.svelte"],
+    "confidence": "high"
+  },
+  "rules": [
+    "rules/stack-svelte.mdc"
+  ],
+  "agents": [
+    "../../../agents/m4trix-svelte.md"
+  ],
+  "references": [
+    "references/architecture.md",
+    "references/coding.md",
+    "references/kitJustification.md",
+    "references/security.md",
+    "references/performance.md",
+    "references/testing.md",
+    "references/deps.md",
+    "references/antiPatterns.md"
+  ],
+  "dependencyPolicy": "references/deps.md",
+  "verification": [
+    "stack-rules-present",
+    "pkg-sv-standards"
+  ],
+  "guardAdapters": [],
+  "fixtures": [
+    "fixtures/"
+  ],
+  "templates": [],
+  "officialSources": [
+    "https://svelte.dev/docs/svelte",
+    "https://svelte.dev/docs/kit"
+  ],
+  "environment": {
+    "required": [{
+      "id": "node", "kind": "runtime", "semverRange": ">=20.0", "scope": "machine",
+      "os": ["windows", "macos", "linux"], "arch": [],
+      "detect": { "commands": ["node --version"], "versionRegex": "v?(\\d+\\.\\d+(?:\\.\\d+)?)", "pathHints": [] },
+      "install": { "trustedSourcesOnly": true, "methods": [
+        { "id": "winget-node-lts", "os": ["windows"], "source": "winget:OpenJS.NodeJS.LTS", "commands": ["winget install --id OpenJS.NodeJS.LTS -e --accept-package-agreements --accept-source-agreements"], "privilege": "user", "restart": false, "scope": "machine" },
+        { "id": "brew-node", "os": ["macos"], "source": "brew:node", "commands": ["brew install node"], "privilege": "user", "restart": false, "scope": "machine" },
+        { "id": "apt-node", "os": ["linux"], "source": "apt:nodejs", "commands": ["sudo apt-get install -y nodejs npm"], "privilege": "sudo", "restart": false, "scope": "machine" }
+      ] },
+      "verify": { "commands": ["node --version", "npm --version"], "smoke": [] },
+      "recovery": ["Ensure Node.js is on PATH."], "limitations": []
+    }],
+    "optional": [],
+    "unsupportedOn": []
+  },
+  "licence": {
+    "spdx": "MIT",
+    "notes": "Guidance pack; Svelte is MIT (sveltejs/svelte). Prefer Svelte+Vite; SvelteKit only with justification (see references/kitJustification.md). Agent: m4trix-svelte."
+  }
+}

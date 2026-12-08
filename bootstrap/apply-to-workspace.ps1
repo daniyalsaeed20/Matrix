@@ -44,84 +44,43 @@ $manifestPath = Join-M4trixPath -Base $KitRoot -Parts @("bootstrap", "MANIFEST.j
 $manifest = Get-Content $manifestPath -Raw | ConvertFrom-Json
 $version = (Get-Content (Join-Path $KitRoot "VERSION") -Raw).Trim()
 
-function Test-ExcludedPath([string]$fullPath) {
-  $n = $fullPath.Replace("\", "/").ToLowerInvariant()
-  return (
-    $n -match '/\.dart_tool/' -or
-    $n -match '/build/' -or
-    $n -match '/\.git/' -or
-    $n -match '/_pilot/' -or
-    $n -match '/node_modules/' -or
-    $n -match '/ios/flutter/ephemeral/' -or
-    $n -match '/android/\.gradle/' -or
-    $n -match '/windows/flutter/ephemeral/' -or
-    $n -match '/linux/flutter/ephemeral/' -or
-    $n -match '/macos/flutter/ephemeral/'
-  )
-}
-
-function Test-MarkerFile([string]$fileName) {
-  return [bool](Get-ChildItem -Path $Workspace -Recurse -File -Filter $fileName -ErrorAction SilentlyContinue |
-    Where-Object { -not (Test-ExcludedPath $_.FullName) } |
-    Select-Object -First 1)
-}
-
-function Test-Ext([string]$ext) {
-  return [bool](Get-ChildItem -Path $Workspace -Recurse -File -Filter "*.$ext" -ErrorAction SilentlyContinue |
-    Where-Object { -not (Test-ExcludedPath $_.FullName) } |
-    Select-Object -First 1)
-}
-
-$stacks = @()
-if ((Test-Path (Join-Path $Workspace "pubspec.yaml")) -or (Test-Ext "dart")) { $stacks += "flutter" }
-if ((Test-MarkerFile "firebase.json") -or (Test-MarkerFile ".firebaserc") -or (Test-MarkerFile "firestore.rules") -or (Test-MarkerFile "firebase_options.dart")) {
-  $stacks += "firebase"
-}
-# Python: real project markers only — ignore Flutter ephemeral *.py helpers
-if ((Test-MarkerFile "requirements.txt") -or (Test-MarkerFile "pyproject.toml")) {
-  $stacks += "python"
-} elseif (Test-Ext "py") {
-  $realPy = Get-ChildItem -Path $Workspace -Recurse -File -Filter "*.py" -ErrorAction SilentlyContinue |
-    Where-Object {
-      -not (Test-ExcludedPath $_.FullName) -and
-      ($_.FullName.Replace("\", "/") -notmatch '/ios/') -and
-      ($_.FullName.Replace("\", "/") -notmatch '/android/') -and
-      ($_.FullName.Replace("\", "/") -notmatch '/macos/') -and
-      ($_.FullName.Replace("\", "/") -notmatch '/windows/') -and
-      ($_.FullName.Replace("\", "/") -notmatch '/linux/')
-    } | Select-Object -First 1
-  if ($realPy) { $stacks += "python" }
-}
-# Node is additive (Flutter + Functions/backend is valid). Detect by subtree, not "Flutter wins".
-$nodeMarkers = @(
-  (Join-Path $Workspace "package.json"),
-  (Join-Path $Workspace "functions\package.json"),
-  (Join-Path $Workspace "functions/package.json"),
-  (Join-Path $Workspace "backend\package.json"),
-  (Join-Path $Workspace "backend/package.json"),
-  (Join-Path $Workspace "api\package.json"),
-  (Join-Path $Workspace "api/package.json"),
-  (Join-Path $Workspace "server\package.json"),
-  (Join-Path $Workspace "server/package.json")
-)
-$hasNodePackage = $false
-foreach ($nm in $nodeMarkers) {
-  if (Test-Path $nm -PathType Leaf) { $hasNodePackage = $true; break }
-}
-if (-not $hasNodePackage -and (Test-MarkerFile "package.json")) { $hasNodePackage = $true }
-if ($IncludeNode -or $hasNodePackage) {
-  if (-not ($stacks -contains "nodejs")) { $stacks += "nodejs" }
-}
-
 $isKitRepo = (Normalize-M4trixPath $Workspace) -eq (Normalize-M4trixPath $KitRoot)
-# Kit repo itself: install every stack pack so agents/rules stay complete while developing the kit.
-if ($isKitRepo) {
-  $stacks = @($manifest.stacks.PSObject.Properties.Name)
-}
 
+# T04: Compose-Stacks is the single detect/compose authority (STK-003).
+$composeScript = Join-Path $PSScriptRoot "Compose-Stacks.ps1"
+if (-not (Test-Path -LiteralPath $composeScript)) {
+  throw "Compose-Stacks.ps1 missing: $composeScript"
+}
+$composeOut = Join-Path ([IO.Path]::GetTempPath()) ("m4trix-compose-" + [guid]::NewGuid().ToString("n") + ".json")
+$composeArgs = @{
+  Workspace = $Workspace
+  KitRoot   = $KitRoot
+  OutputPath = $composeOut
+  Quiet     = $true
+}
+if ($IncludeNode) { $composeArgs["IncludeNode"] = $true }
+if ($isKitRepo) { $composeArgs["InstallAllFacadeStacks"] = $true }
+& $composeScript @composeArgs
+if ($LASTEXITCODE -ne 0) {
+  throw "Compose-Stacks failed (exit $LASTEXITCODE)"
+}
+$compose = Get-Content -LiteralPath $composeOut -Raw -Encoding UTF8 | ConvertFrom-Json
+Remove-Item -LiteralPath $composeOut -Force -ErrorAction SilentlyContinue
+
+$stacks = @($compose.autoApplicable)
+# Drop design stubs / non-facade packs that MANIFEST does not know how to copy via legacy shape
+# (engine resolves pack rules/agents below).
 Write-Host "Workspace: $Workspace"
 Write-Host "Kit: $KitRoot v$version"
 Write-Host "Detected stacks: $($stacks -join ', ')"
+if ($compose.pendingCaptainApproval -and @($compose.pendingCaptainApproval).Count -gt 0) {
+  Write-Host "Pending captain approval: $($compose.pendingCaptainApproval -join ', ')"
+}
+foreach ($adv in @($compose.advisory)) {
+  if ($null -ne $adv -and $adv.message) {
+    Write-Host "Advisory: $($adv.message)"
+  }
+}
 
 $actions = New-Object System.Collections.Generic.List[string]
 
@@ -186,12 +145,25 @@ foreach ($t in $manifest.common.templates) {
 }
 
 foreach ($stack in $stacks) {
+  $packInfo = $null
+  if ($null -ne $compose.packs -and $null -ne $compose.packs.PSObject.Properties[$stack]) {
+    $packInfo = $compose.packs.$stack
+  }
+  $ruleList = @()
+  $agentList = @()
+  if ($null -ne $packInfo) {
+    $ruleList = @($packInfo.rules)
+    $agentList = @($packInfo.agents)
+  }
+  # Dual-read shim: fall back to MANIFEST facade if compose omitted paths
   $cfg = $manifest.stacks.$stack
-  if (-not $cfg) { continue }
-  foreach ($r in $cfg.rules) {
+  if ($ruleList.Count -eq 0 -and $null -ne $cfg) { $ruleList = @($cfg.rules) }
+  if ($agentList.Count -eq 0 -and $null -ne $cfg) { $agentList = @($cfg.agents) }
+  if ($ruleList.Count -eq 0 -and $null -eq $cfg) { continue }
+  foreach ($r in $ruleList) {
     Queue-Copy $r (Join-M4trixPath -Base $Workspace -Parts @(".cursor", "rules", (Split-Path $r -Leaf)))
   }
-  foreach ($a in $cfg.agents) {
+  foreach ($a in $agentList) {
     Queue-Copy $a (Join-M4trixPath -Base $Workspace -Parts @(".cursor", "agents", (Split-Path $a -Leaf)))
   }
 }

@@ -25,7 +25,8 @@ if (Test-Path $staging) { Remove-Item -Recurse -Force $staging }
 New-Item -ItemType Directory -Force -Path $staging | Out-Null
 
 $excludeDirNames = @(
-  ".git", ".dart_tool", "build", "ephemeral", "dist", ".idea", ".vscode"
+  ".git", ".dart_tool", "build", "ephemeral", "dist", ".idea", ".vscode",
+  "target", "node_modules"
 )
 $excludeFileNames = @(
   ".m4trix-kit.json", "local.properties", "Generated.xcconfig",

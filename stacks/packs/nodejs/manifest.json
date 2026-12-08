@@ -1,0 +1,65 @@
+{
+  "id": "nodejs",
+  "version": "1.0.0",
+  "kind": "runtime",
+  "displayName": "Node.js",
+  "requiresCaptainApprovalToEnable": false,
+  "compat": {
+    "requiresAny": [],
+    "requiresAll": [],
+    "recommends": ["typescript"],
+    "conflicts": [],
+    "composesWith": ["typescript"]
+  },
+  "detect": {
+    "anyFiles": ["package.json"],
+    "allFiles": [],
+    "globs": [],
+    "confidence": "medium"
+  },
+  "rules": [
+    "rules/stack-nodejs.mdc"
+  ],
+  "agents": [
+    "../../../agents/m4trix-node.md"
+  ],
+  "references": [
+    "references/architecture.md",
+    "references/coding.md",
+    "references/security.md",
+    "references/performance.md",
+    "references/testing.md",
+    "references/deps.md",
+    "references/antiPatterns.md"
+  ],
+  "dependencyPolicy": "references/deps.md",
+  "verification": [
+    "stack-rules-present"
+  ],
+  "guardAdapters": [],
+  "fixtures": [
+    "fixtures/"
+  ],
+  "templates": [],
+  "officialSources": [],
+  "environment": {
+    "required": [{
+      "id": "node", "kind": "runtime", "semverRange": ">=20.0", "scope": "machine",
+      "os": ["windows", "macos", "linux"], "arch": [],
+      "detect": { "commands": ["node --version"], "versionRegex": "v?(\\d+\\.\\d+(?:\\.\\d+)?)", "pathHints": [] },
+      "install": { "trustedSourcesOnly": true, "methods": [
+        { "id": "winget-node-lts", "os": ["windows"], "source": "winget:OpenJS.NodeJS.LTS", "commands": ["winget install --id OpenJS.NodeJS.LTS -e --accept-package-agreements --accept-source-agreements"], "privilege": "user", "restart": false, "scope": "machine" },
+        { "id": "brew-node", "os": ["macos"], "source": "brew:node", "commands": ["brew install node"], "privilege": "user", "restart": false, "scope": "machine" },
+        { "id": "apt-node", "os": ["linux"], "source": "apt:nodejs", "commands": ["sudo apt-get install -y nodejs npm"], "privilege": "sudo", "restart": false, "scope": "machine" }
+      ] },
+      "verify": { "commands": ["node --version", "npm --version"], "smoke": ["node -e \"process.exit(0)\""] },
+      "recovery": ["Ensure node and npm are on PATH."], "limitations": ["Distribution packages may lag the current Node.js LTS."]
+    }],
+    "optional": [],
+    "unsupportedOn": []
+  },
+  "licence": {
+    "spdx": "MIT",
+    "notes": "v2 stack pack migrated under T04 — rules copied from constitution/project-rules."
+  }
+}

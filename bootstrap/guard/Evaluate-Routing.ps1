@@ -16,7 +16,8 @@
   Kit root for agent/skill file presence checks. Default: parent of bootstrap/
 
 .PARAMETER ProgressionPath
-  Optional V2_TASKS.md path to detect accepted introduction tasks (T6/T8).
+  Optional V3_TASKS.md / V2_TASKS.md path to detect accepted introduction tasks.
+  Default: prefers docs/sdlc/V3_TASKS.md when present, else V2_TASKS.md.
 
 .PARAMETER OutputPath
   Optional path to write JSON result.
@@ -168,8 +169,13 @@ if (-not (Test-Path -LiteralPath $PolicyPath)) {
 $policy = Get-Content -LiteralPath $PolicyPath -Raw | ConvertFrom-Json
 
 if ([string]::IsNullOrWhiteSpace($ProgressionPath)) {
-  $candidate = Join-Path $KitRoot "docs\sdlc\V2_TASKS.md"
-  if (Test-Path -LiteralPath $candidate) { $ProgressionPath = $candidate }
+  $v3 = Join-Path $KitRoot "docs\sdlc\V3_TASKS.md"
+  $v2 = Join-Path $KitRoot "docs\sdlc\V2_TASKS.md"
+  if (Test-Path -LiteralPath $v3) {
+    $ProgressionPath = $v3
+  } elseif (Test-Path -LiteralPath $v2) {
+    $ProgressionPath = $v2
+  }
 }
 $acceptedTasks = Get-AcceptedTaskIds $ProgressionPath
 

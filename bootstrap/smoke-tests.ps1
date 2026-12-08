@@ -109,6 +109,14 @@ Assert-True (Test-Path (Join-Path $KitRoot "bootstrap\guard\schema\routing.schem
 Assert-True (Test-Path (Join-Path $KitRoot "bootstrap\guard\validators\research.ps1")) "Guard research validator exists"
 Assert-True (Test-Path (Join-Path $KitRoot "bootstrap\guard\schema\research.schema.json")) "Guard research schema exists"
 Assert-True (Test-Path (Join-Path $KitRoot "bootstrap\guard\validators\visual.ps1")) "Guard visual validator exists"
+foreach ($t17v in @(
+  "stack-registry","stack-composition","technology-approval","dependency-licence","arch-boundary",
+  "ipc-interop-contract","tauri-capability","csp-policy","unsafe-rust","db-migration",
+  "concurrency-risk","native-permission","performance-evidence","platform-verify","rule-scope"
+)) {
+  Assert-True (Test-Path (Join-Path $KitRoot "bootstrap\guard\validators\$t17v.ps1")) "Guard T17 validator $t17v exists"
+}
+Assert-True (Test-Path (Join-Path $KitRoot "docs\sdlc\GUARD_BYPASS_MATRIX.md")) "GUARD_BYPASS_MATRIX.md exists"
 Assert-True (Test-Path (Join-Path $KitRoot "bootstrap\guard\Evaluate-Routing.ps1")) "Evaluate-Routing.ps1 exists"
 Assert-True (Test-Path (Join-Path $KitRoot "templates\sdlc\routing-policy.json")) "routing-policy.json exists"
 Assert-True ($activeTpl -match '"routing"') "ACTIVE_TASK template has routing block"
@@ -146,9 +154,15 @@ Assert-True ((Get-M4trixManagedSkillNames) -contains "egm-review") "managed skil
 Assert-True ((@(Get-ChildItem (Join-Path $KitRoot "constitution\project-rules") -Filter "*.mdc" | Where-Object {
   (Get-Content $_.FullName -Raw) -match "alwaysApply:\s*true"
 }).Count) -le 6) "always-apply rules stay lean (≤6)"
-Assert-True ((@(Get-ChildItem (Join-Path $KitRoot "agents") -Filter "m4trix-*.md")).Count -eq 14) "14 m4trix agents including debugger + ui-designer (no permanent Goldfish agent)"
+Assert-True ((@(Get-ChildItem (Join-Path $KitRoot "agents") -Filter "m4trix-*.md")).Count -eq 20) "20 m4trix agents including debugger + ui-designer + six pack specialists (no permanent Goldfish agent)"
 Assert-True (Test-Path (Join-Path $KitRoot "agents\m4trix-debugger.md")) "m4trix-debugger among agents"
 Assert-True (Test-Path (Join-Path $KitRoot "agents\m4trix-ui-designer.md")) "m4trix-ui-designer among agents"
+Assert-True (Test-Path (Join-Path $KitRoot "agents\m4trix-typescript.md")) "m4trix-typescript among agents"
+Assert-True (Test-Path (Join-Path $KitRoot "agents\m4trix-svelte.md")) "m4trix-svelte among agents"
+Assert-True (Test-Path (Join-Path $KitRoot "agents\m4trix-rust.md")) "m4trix-rust among agents"
+Assert-True (Test-Path (Join-Path $KitRoot "agents\m4trix-tauri.md")) "m4trix-tauri among agents"
+Assert-True (Test-Path (Join-Path $KitRoot "agents\m4trix-sqlite.md")) "m4trix-sqlite among agents"
+Assert-True (Test-Path (Join-Path $KitRoot "agents\m4trix-swift.md")) "m4trix-swift among agents"
 
 # Platform launcher helpers (no hard-coded powershell in smoke execution path)
 $launcher = Get-M4trixShellLauncher
@@ -368,6 +382,10 @@ $dryArgs = @($launcher.PrefixArgs) + @("-File", $apply, "-Workspace", $fixture, 
 $dry = & $launcher.Exe @dryArgs 2>&1 | Out-String
 Assert-True ($dry -match "flutter") "mixed-stack detects flutter"
 Assert-True ($dry -match "nodejs") "mixed-stack detects nodejs additively with flutter"
+# T04: stack rules still resolve after Compose-Stacks + pack migration/shim
+Assert-True ($dry -match "stack-flutter\.mdc") "mixed-stack plan includes stack-flutter.mdc"
+Assert-True ($dry -match "stack-flutter-reusability\.mdc") "mixed-stack plan includes stack-flutter-reusability.mdc"
+Assert-True ($dry -match "stack-nodejs\.mdc") "mixed-stack plan includes stack-nodejs.mdc"
 
 # Dry-run apply against pilot (regression)
 $pilot = Join-Path $KitRoot "_pilot\m4trix_kit_smoke"

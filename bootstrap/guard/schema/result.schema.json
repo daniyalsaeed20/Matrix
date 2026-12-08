@@ -33,9 +33,15 @@
     "check": {
       "type": "object",
       "required": ["name", "ok"],
+      "additionalProperties": true,
       "properties": {
         "name": { "type": "string" },
         "ok": { "type": "boolean" },
+        "severity": {
+          "type": "string",
+          "enum": ["BLOCK", "REVIEW", "ADVISORY"],
+          "description": "GRD-101 class. BLOCK⇒ok=false; REVIEW⇒ok=false unless ack; ADVISORY⇒ok=true+warning. Optional for pre-T17 checks."
+        },
         "errors": {
           "type": "array",
           "items": { "type": "string" }

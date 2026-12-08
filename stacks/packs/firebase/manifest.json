@@ -1,0 +1,72 @@
+{
+  "id": "firebase",
+  "version": "1.0.0",
+  "kind": "framework",
+  "displayName": "Firebase",
+  "requiresCaptainApprovalToEnable": false,
+  "compat": {
+    "requiresAny": [],
+    "requiresAll": [],
+    "recommends": [],
+    "conflicts": [],
+    "composesWith": []
+  },
+  "detect": {
+    "anyFiles": ["firebase.json", ".firebaserc", "firestore.rules", "firebase_options.dart"],
+    "allFiles": [],
+    "globs": [],
+    "confidence": "high"
+  },
+  "rules": [
+    "rules/stack-firebase.mdc"
+  ],
+  "agents": [
+    "../../../agents/m4trix-firebase.md"
+  ],
+  "references": [
+    "references/architecture.md",
+    "references/coding.md",
+    "references/security.md",
+    "references/performance.md",
+    "references/testing.md",
+    "references/deps.md",
+    "references/antiPatterns.md"
+  ],
+  "dependencyPolicy": "references/deps.md",
+  "verification": [
+    "stack-rules-present"
+  ],
+  "guardAdapters": [],
+  "fixtures": [
+    "fixtures/"
+  ],
+  "templates": [],
+  "officialSources": [],
+  "environment": {
+    "required": [{
+      "id": "node", "kind": "runtime", "semverRange": ">=20.0", "scope": "machine",
+      "os": ["windows", "macos", "linux"], "arch": [],
+      "detect": { "commands": ["node --version"], "versionRegex": "v?(\\d+\\.\\d+(?:\\.\\d+)?)", "pathHints": [] },
+      "install": { "trustedSourcesOnly": true, "methods": [
+        { "id": "winget-node-lts", "os": ["windows"], "source": "winget:OpenJS.NodeJS.LTS", "commands": ["winget install --id OpenJS.NodeJS.LTS -e --accept-package-agreements --accept-source-agreements"], "privilege": "user", "restart": false, "scope": "machine" },
+        { "id": "brew-node", "os": ["macos"], "source": "brew:node", "commands": ["brew install node"], "privilege": "user", "restart": false, "scope": "machine" },
+        { "id": "apt-node", "os": ["linux"], "source": "apt:nodejs", "commands": ["sudo apt-get install -y nodejs npm"], "privilege": "sudo", "restart": false, "scope": "machine" }
+      ] },
+      "verify": { "commands": ["node --version", "npm --version"], "smoke": [] },
+      "recovery": ["Ensure Node.js is on PATH."], "limitations": []
+    }],
+    "optional": [{
+      "id": "firebase", "kind": "packageManager", "semverRange": "*", "scope": "project",
+      "os": ["windows", "macos", "linux"], "arch": [],
+      "detect": { "commands": ["firebase --version", "npx firebase --version"], "versionRegex": "(\\d+\\.\\d+(?:\\.\\d+)?)", "pathHints": ["node_modules/.bin/firebase"] },
+      "install": { "trustedSourcesOnly": true, "methods": [{ "id": "npm-firebase-local", "os": ["windows", "macos", "linux"], "source": "npm:project-local", "commands": ["npm install --save-dev firebase-tools"], "privilege": "user", "restart": false, "scope": "project" }] },
+      "verify": { "commands": ["npx firebase --version"], "smoke": [] },
+      "recovery": ["Use npx firebase or install firebase-tools project-locally."], "limitations": ["Global firebase-tools is optional."]
+    }],
+    "unsupportedOn": []
+  },
+  "licence": {
+    "spdx": "MIT",
+    "notes": "v2 stack pack migrated under T04 — rules copied from constitution/project-rules."
+  }
+}

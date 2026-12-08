@@ -1,0 +1,67 @@
+{
+  "id": "sqlite",
+  "version": "1.0.0",
+  "kind": "persistence",
+  "displayName": "SQLite",
+  "requiresCaptainApprovalToEnable": true,
+  "compat": {
+    "requiresAny": [],
+    "requiresAll": [],
+    "recommends": [],
+    "conflicts": [],
+    "composesWith": ["rust", "tauri", "tokio", "sqlite-fts5"]
+  },
+  "detect": {
+    "anyFiles": [],
+    "allFiles": [],
+    "globs": [],
+    "confidence": "high"
+  },
+  "rules": [
+    "rules/stack-sqlite.mdc"
+  ],
+  "agents": [
+    "../../../agents/m4trix-sqlite.md"
+  ],
+  "references": [
+    "references/architecture.md",
+    "references/coding.md",
+    "references/security.md",
+    "references/performance.md",
+    "references/testing.md",
+    "references/deps.md",
+    "references/antiPatterns.md",
+    "references/migrationEvidence.md"
+  ],
+  "dependencyPolicy": "references/deps.md",
+  "verification": [
+    "stack-rules-present",
+    "pkg-sql-standards",
+    "migration-evidence"
+  ],
+  "guardAdapters": [],
+  "fixtures": [
+    "fixtures/"
+  ],
+  "templates": [],
+  "officialSources": [
+    "https://sqlite.org/docs.html",
+    "https://docs.rs/rusqlite"
+  ],
+  "environment": {
+    "required": [{
+      "id": "rusqlite", "kind": "projectDependency", "semverRange": "*", "scope": "project",
+      "os": ["windows", "macos", "linux"], "arch": [],
+      "detect": { "commands": ["cargo tree -i rusqlite"], "versionRegex": "rusqlite\\s+v(\\d+\\.\\d+(?:\\.\\d+)?)", "pathHints": ["Cargo.toml"] },
+      "install": { "trustedSourcesOnly": true, "methods": [{ "id": "cargo-add-rusqlite", "os": ["windows", "macos", "linux"], "source": "cargo:project-local", "commands": ["cargo add rusqlite"], "privilege": "user", "restart": false, "scope": "project" }] },
+      "verify": { "commands": ["cargo tree -i rusqlite"], "smoke": ["cargo check"] },
+      "recovery": ["Resolve rusqlite in Cargo.toml and Cargo.lock."], "limitations": ["Current guidance requires Rust 1.89 or newer."]
+    }],
+    "optional": [],
+    "unsupportedOn": []
+  },
+  "licence": {
+    "spdx": "LicenseRef-Public-Domain",
+    "notes": "Guidance pack; SQLite amalgamation is public domain (sqlite.org/copyright.html). Rust binding rusqlite is MIT; bundled SQLite remains public domain. See RESEARCH_V3.md. Soft composesWith includes sqlite-fts5 (never silent-enable). Agent: m4trix-sqlite. Mechanical db-migration Guard adapter lands in T17."
+  }
+}

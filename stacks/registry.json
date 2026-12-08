@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "1.0.0",
+  "compatibleKit": ">=3.0.0-0",
+  "notes": "Composition engine owns detect/apply for registered packs. MANIFEST.stacks remains thin facade for the four v2 stacks. typescript (T05), svelte (T06), design-web-desktop (T07), rust (T08), tauri (T09), tokio (T10), sqlite (T11), sqlite-fts5 (T12), swift (T13), macos-native (T14), and swift-rust-interop (T15) are registry-only (not MANIFEST facade). Agent files land in T16+.",
+  "packs": [
+    {
+      "id": "flutter",
+      "path": "packs/flutter",
+      "enabled": true,
+      "notes": "v2 stack; requiresCaptainApprovalToEnable=false"
+    },
+    {
+      "id": "firebase",
+      "path": "packs/firebase",
+      "enabled": true,
+      "notes": "v2 stack; requiresCaptainApprovalToEnable=false"
+    },
+    {
+      "id": "nodejs",
+      "path": "packs/nodejs",
+      "enabled": true,
+      "notes": "v2 stack; CMP-004 refined detect in Compose-Stacks.ps1"
+    },
+    {
+      "id": "python",
+      "path": "packs/python",
+      "enabled": true,
+      "notes": "v2 stack; requiresCaptainApprovalToEnable=false"
+    },
+    {
+      "id": "typescript",
+      "path": "packs/typescript",
+      "enabled": true,
+      "notes": "T05 language pack (PKG-TS); CMP-004 independent of nodejs; agent deferred to T16"
+    },
+    {
+      "id": "svelte",
+      "path": "packs/svelte",
+      "enabled": true,
+      "notes": "T06 framework pack (PKG-SV); Kit only with justification; agent deferred to T16"
+    },
+    {
+      "id": "design-web-desktop",
+      "path": "packs/design-web-desktop",
+      "enabled": true,
+      "notes": "T07 design knowledge pack (PKG-DS); never detect-forced; ExplicitEnable when UI significant; M3 preserved; no Apple assets"
+    },
+    {
+      "id": "rust",
+      "path": "packs/rust",
+      "enabled": true,
+      "notes": "T08 language pack (PKG-RS); requiresCaptainApprovalToEnable; fmt/clippy/tests + unsafe REVIEW hook; agent deferred to T16"
+    },
+    {
+      "id": "tauri",
+      "path": "packs/tauri",
+      "enabled": true,
+      "notes": "T09 runtime pack (PKG-TA); requiresCaptainApprovalToEnable; capability/CSP/IPC hooks; requiresAll rust; agent deferred to T16"
+    },
+    {
+      "id": "tokio",
+      "path": "packs/tokio",
+      "enabled": true,
+      "notes": "T10 library pack (PKG-TK); requiresCaptainApprovalToEnable; Cargo.toml tokio dep detect; cancel/shutdown hooks; requiresAll rust; guidance via m4trix-rust (T16)"
+    },
+    {
+      "id": "sqlite",
+      "path": "packs/sqlite",
+      "enabled": true,
+      "notes": "T11 persistence pack (PKG-SQL); requiresCaptainApprovalToEnable; rusqlite or migrations/*.sql detect; migration evidence hook; agent deferred to T16"
+    },
+    {
+      "id": "sqlite-fts5",
+      "path": "packs/sqlite-fts5",
+      "enabled": true,
+      "notes": "T12 search extension pack (PKG-FTS); requiresCaptainApprovalToEnable; requiresAll sqlite; USING fts5 migrations detect; lexical≠semantic + privacy; agent via m4trix-sqlite @ T16"
+    },
+    {
+      "id": "swift",
+      "path": "packs/swift",
+      "enabled": true,
+      "notes": "T13 language pack (PKG-SW); requiresCaptainApprovalToEnable; Package.swift/Xcode/*.swift detect with Flutter-host hygiene; independent of Tauri; agent deferred to T16"
+    },
+    {
+      "id": "macos-native",
+      "path": "packs/macos-native",
+      "enabled": true,
+      "notes": "T14 platform pack (PKG-MAC); requiresCaptainApprovalToEnable; requiresAll swift; SPM .macOS(/entitlements/TCC plist detect with Flutter-host hygiene; permissions + platform verify honesty; agent via m4trix-swift @ T16"
+    },
+    {
+      "id": "swift-rust-interop",
+      "path": "packs/swift-rust-interop",
+      "enabled": true,
+      "notes": "T15 interoperability pack (PKG-FFI); requiresCaptainApprovalToEnable; requiresAll swift+rust; FFI header/bridging/modulemap detect; ABI + contract/boundary-test hooks; agent via m4trix-swift @ T16"
+    },
+    {
+      "id": "example",
+      "path": "packs/example",
+      "enabled": true,
+      "notes": "Contract stub (kind=design). Not a product stack; proves STK-001/002 validate."
+    }
+  ],
+  "loadOrder": [
+    "flutter",
+    "firebase",
+    "nodejs",
+    "python",
+    "typescript",
+    "svelte",
+    "design-web-desktop",
+    "rust",
+    "tauri",
+    "tokio",
+    "sqlite",
+    "sqlite-fts5",
+    "swift",
+    "macos-native",
+    "swift-rust-interop",
+    "example"
+  ]
+}

@@ -1,0 +1,6 @@
+name: flutter_ios_swift_fixture
+description: Flutter host with ios Runner Swift — must NOT detect swift pack
+publish_to: "none"
+version: 0.0.1
+environment:
+  sdk: ">=3.0.0 <4.0.0"

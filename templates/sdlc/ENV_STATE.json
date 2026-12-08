@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "assessedAtUtc": null,
+  "mode": "live",
+  "scale": null,
+  "host": {
+    "os": null,
+    "arch": null
+  },
+  "packIds": [],
+  "summary": {
+    "ready": false,
+    "blocking": 0
+  },
+  "requirements": [],
+  "security": {
+    "secretsCaptured": false
+  }
+}

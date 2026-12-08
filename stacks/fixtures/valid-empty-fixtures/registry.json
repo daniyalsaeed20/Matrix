@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0.0",
+  "compatibleKit": ">=3.0.0-0",
+  "packs": [
+    {
+      "id": "emptyfix",
+      "path": "packs/emptyfix",
+      "enabled": true
+    }
+  ],
+  "loadOrder": ["emptyfix"]
+}

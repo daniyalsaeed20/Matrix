@@ -1,0 +1,84 @@
+{
+  "id": "swift-rust-interop",
+  "version": "1.0.0",
+  "kind": "interoperability",
+  "displayName": "Swift ↔ Rust interoperability",
+  "requiresCaptainApprovalToEnable": true,
+  "compat": {
+    "requiresAny": [],
+    "requiresAll": ["swift", "rust"],
+    "recommends": [],
+    "conflicts": [],
+    "composesWith": ["macos-native"]
+  },
+  "detect": {
+    "anyFiles": [],
+    "allFiles": [],
+    "globs": [],
+    "confidence": "high"
+  },
+  "rules": [
+    "rules/stack-swift-rust-interop.mdc"
+  ],
+  "agents": [
+    "../../../agents/m4trix-swift.md"
+  ],
+  "references": [
+    "references/architecture.md",
+    "references/coding.md",
+    "references/security.md",
+    "references/performance.md",
+    "references/testing.md",
+    "references/deps.md",
+    "references/antiPatterns.md",
+    "references/interopContract.md",
+    "references/boundaryTests.md"
+  ],
+  "dependencyPolicy": "references/deps.md",
+  "verification": [
+    "stack-rules-present",
+    "pkg-ffi-standards",
+    "interop-contract-evidence",
+    "boundary-test-evidence"
+  ],
+  "guardAdapters": [],
+  "fixtures": [
+    "fixtures/"
+  ],
+  "templates": [],
+  "officialSources": [
+    "https://doc.rust-lang.org/nomicon/ffi.html",
+    "https://doc.rust-lang.org/reference/items/external-blocks.html",
+    "https://developer.apple.com/documentation/swift/imported_c_and_objective-c_apis",
+    "https://developer.apple.com/documentation/swift/calling-apis-across-language-boundaries"
+  ],
+  "environment": {
+    "required": [
+      {
+        "id": "swift", "kind": "toolchain", "semverRange": ">=6.0", "scope": "machine",
+        "os": ["macos"], "arch": ["x64", "arm64"],
+        "detect": { "commands": ["swift --version"], "versionRegex": "Swift version (\\d+\\.\\d+(?:\\.\\d+)?)", "pathHints": ["/usr/bin/swift"] },
+        "install": { "trustedSourcesOnly": true, "methods": [] },
+        "verify": { "commands": ["swift --version"], "smoke": [] },
+        "recovery": ["Install Xcode Command Line Tools."], "limitations": ["Requires macOS."]
+      },
+      {
+        "id": "rustc", "kind": "toolchain", "semverRange": ">=1.89", "scope": "machine",
+        "os": ["macos"], "arch": ["x64", "arm64"],
+        "detect": { "commands": ["rustc --version"], "versionRegex": "(\\d+\\.\\d+(?:\\.\\d+)?)", "pathHints": ["$HOME/.cargo/bin/rustc"] },
+        "install": { "trustedSourcesOnly": true, "methods": [{ "id": "rustup-default", "os": ["macos"], "source": "rustup:stable", "commands": ["rustup toolchain install stable"], "privilege": "user", "restart": false, "scope": "machine" }] },
+        "verify": { "commands": ["rustc --version", "cargo --version"], "smoke": [] },
+        "recovery": ["Repair the rustup installation."], "limitations": []
+      }
+    ],
+    "optional": [],
+    "unsupportedOn": [
+      { "os": "windows", "reason": "The supported Swift-Rust interop workflow targets Apple platforms and requires macOS." },
+      { "os": "linux", "reason": "The supported Swift-Rust interop workflow targets Apple platforms and requires macOS." }
+    ]
+  },
+  "licence": {
+    "spdx": "LicenseRef-Docs-Citation",
+    "notes": "Guidance pack; cite Rustonomicon/FFI and Apple Swift C-interop docs only. See RESEARCH_V3.md. Agent: m4trix-swift. Mechanical ipc-interop-contract Guard adapter lands in T17. soft composesWith macos-native."
+  }
+}

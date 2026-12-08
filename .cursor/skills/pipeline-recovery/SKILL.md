@@ -45,8 +45,8 @@ A **meaningful attempt** is an implementation or production-behaviour change und
 1. Reproduce → expected vs actual  
 2. Baseline / checkpoint (preserve dirty user files; no destructive wipe)  
 3. Evidence → facts vs assumptions  
-4. Hypotheses → invoke **m4trix-debugger** for complex diagnosis (readonly prefer)  
-5. Smallest experiment → implementer applies approved fix (debugger does **not** own feature impl); follow Solution Escalation Ladder — prefer localized fix; no unjustified restructure mid-recovery  
+4. Hypotheses → invoke **m4trix-debugger** for complex diagnosis (readonly prefer). **Include environment hypotheses:** missing toolchain, incompatible version, MISCONFIGURED PATH/SDK, invalidated `ENV_STATE` — use `bootstrap/erp/Invoke-EnvAssess.ps1` / discover before repeatedly patching application code to compensate for an env root cause.  
+5. Smallest experiment → implementer applies approved fix (debugger does **not** own feature impl); follow Solution Escalation Ladder — prefer localized fix; no unjustified restructure mid-recovery. Env fixes follow ERP captain approval for machine-scope changes.  
 6. Targeted checks + protected behaviours (Regression Lock when multi-behaviour)  
 7. Record attempt in `ACTIVE_TASK.recovery` (attemptCount, predicted/actual, strategyDelta, rejectedApproaches)  
 8. Accept, strategy-change, or escalate  

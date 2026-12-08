@@ -1,6 +1,6 @@
-# m4tr!x Guard (Task 2+) + completion gate (Task 10) + approval fingerprints (Task 11)
+# m4tr!x Guard (Task 2+) + completion gate (Task 10) + approval fingerprints (Task 11) + stack adapters (T17)
 
-Lightweight, deterministic validation substrate for ACTIVE_TASK and capability plugs, plus a **completion-blocking** process gate with approval fingerprint bind.
+Lightweight, deterministic validation substrate for ACTIVE_TASK and capability plugs, plus a **completion-blocking** process gate with approval fingerprint bind. T17 adds DESIGN §7.2 stack/pack adapters with optional `severity` (`BLOCK` \| `REVIEW` \| `ADVISORY`) — see `validators/README.md` and `docs/sdlc/GUARD_BYPASS_MATRIX.md`.
 
 ## Entrypoint (validators)
 

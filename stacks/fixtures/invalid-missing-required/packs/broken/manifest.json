@@ -1,0 +1,27 @@
+{
+  "id": "broken",
+  "version": "0.0.1",
+  "kind": "language",
+  "compat": {
+    "requiresAny": [],
+    "requiresAll": [],
+    "recommends": [],
+    "conflicts": [],
+    "composesWith": []
+  },
+  "detect": {
+    "anyFiles": [],
+    "allFiles": [],
+    "globs": [],
+    "confidence": "none"
+  },
+  "rules": [],
+  "agents": [],
+  "references": [],
+  "verification": [],
+  "guardAdapters": [],
+  "fixtures": [],
+  "licence": {
+    "spdx": "MIT"
+  }
+}

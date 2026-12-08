@@ -1,0 +1,75 @@
+{
+  "id": "swift",
+  "version": "1.0.0",
+  "kind": "language",
+  "displayName": "Swift",
+  "requiresCaptainApprovalToEnable": true,
+  "compat": {
+    "requiresAny": [],
+    "requiresAll": [],
+    "recommends": [],
+    "conflicts": [],
+    "composesWith": ["macos-native", "swift-rust-interop"]
+  },
+  "detect": {
+    "anyFiles": [
+      "Package.swift"
+    ],
+    "allFiles": [],
+    "globs": [
+      "**/*.swift",
+      "**/*.xcodeproj",
+      "**/*.xcworkspace"
+    ],
+    "confidence": "high"
+  },
+  "rules": [
+    "rules/stack-swift.mdc"
+  ],
+  "agents": [
+    "../../../agents/m4trix-swift.md"
+  ],
+  "references": [
+    "references/architecture.md",
+    "references/coding.md",
+    "references/security.md",
+    "references/performance.md",
+    "references/testing.md",
+    "references/deps.md",
+    "references/antiPatterns.md"
+  ],
+  "dependencyPolicy": "references/deps.md",
+  "verification": [
+    "stack-rules-present",
+    "pkg-sw-standards"
+  ],
+  "guardAdapters": [],
+  "fixtures": [
+    "fixtures/"
+  ],
+  "templates": [],
+  "officialSources": [
+    "https://www.swift.org",
+    "https://www.swift.org/documentation/package-manager/",
+    "https://developer.apple.com/documentation/testing"
+  ],
+  "environment": {
+    "required": [{
+      "id": "swift", "kind": "toolchain", "semverRange": ">=6.0", "scope": "machine",
+      "os": ["macos"], "arch": ["x64", "arm64"],
+      "detect": { "commands": ["swift --version"], "versionRegex": "Swift version (\\d+\\.\\d+(?:\\.\\d+)?)", "pathHints": ["/usr/bin/swift"] },
+      "install": { "trustedSourcesOnly": true, "methods": [] },
+      "verify": { "commands": ["swift --version"], "smoke": ["swift package --version"] },
+      "recovery": ["Install or update Xcode Command Line Tools on macOS."], "limitations": ["Apple-platform development requires macOS and Xcode tooling."]
+    }],
+    "optional": [],
+    "unsupportedOn": [
+      { "os": "windows", "reason": "This pack targets Apple-platform Swift development and requires a macOS host." },
+      { "os": "linux", "reason": "This pack targets Apple-platform Swift development and requires a macOS host." }
+    ]
+  },
+  "licence": {
+    "spdx": "Apache-2.0 WITH Swift-exception",
+    "notes": "Guidance pack; Swift / SPM / Swift Testing: Apache-2.0 with Runtime Library Exception. See RESEARCH_V3.md. Agent: m4trix-swift. Mechanical Guard adapters land in T17."
+  }
+}

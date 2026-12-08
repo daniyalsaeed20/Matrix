@@ -1,0 +1,40 @@
+---
+description: SQLite embedded persistence standards (migrations, parameterised SQL) — heavy pack needs captain enable
+globs: "**/Cargo.toml,**/Cargo.lock,**/*.rs,**/migrations/**/*.sql,**/*.sql"
+alwaysApply: false
+---
+
+# SQLite (m4tr!x)
+
+Persistence pack (**PKG-SQL**). Applies when an app declares an exact **`rusqlite`** crate dependency **or** has `*.sql` under a **`migrations`** directory **and** the pack is captain-enabled (`ApprovedPacks` / `ExplicitEnable`).  
+Heavy pack: **detect ≠ enable** (CMP-002). Prefer embedded SQLite over a server DB when requirements fit. Host language/runtime and Tauri shell concerns belong to those packs when enabled. FTS5 search belongs to `sqlite-fts5` (separate captain enable).
+
+## Must
+
+- **Embedded persistence:** treat the DB file as app-owned state; document path, multi-process assumptions, and backup posture
+- **Parameterised SQL:** bind parameters for all user/external input; never string-concatenate untrusted values into SQL
+- **Migrations:** schema changes ship as ordered, reviewable migration artifacts; do not rely on ad-hoc ALTER in production without a migration trail
+- **Migration evidence:** when a task claims a schema/migration change, record evidence (see `references/migrationEvidence.md` + `references/testing.md`)
+- **Foreign keys:** enable and respect FK constraints unless a written reason documents why they are off
+- **Transactions:** group multi-statement writes; define commit/rollback ownership at the call site
+- **Controlled writers:** bound concurrent writers; document single-writer vs multi-writer policy for the deployment shape
+- **WAL eval:** evaluate WAL vs DELETE journal for the workload; document the chosen mode and why
+- **Integrity:** plan for `integrity_check` / recovery paths; do not ignore corruption signals
+- **Backup/restore:** define backup cadence and restore drill expectations proportionate to data criticality
+- **Retention:** define retention/deletion for rows that hold PII or secrets; do not leave unbounded growth unowned
+- **Perf:** measure hot queries under realistic data volume before claiming done
+
+## Edge
+
+- Soft `composesWith` from `rust` / `tauri` / `tokio` / `sqlite-fts5` never silent-enables this pack
+- Detecting companion crates alone (e.g. `rusqlite` feature crates without the `rusqlite` key) does **not** enable this pack — exact `rusqlite` dep or `migrations/**/*.sql` markers are required
+- Node/Python host bindings are out of scope for T11 detect; captain may ExplicitEnable when those hosts use SQLite without rusqlite/migrations markers
+- Mechanical Guard `db-migration` adapter shipped in **T17**; keep rules + ACTIVE_TASK evidence signals
+
+## Fail (do not claim done)
+
+- String-concat SQL with untrusted input
+- Schema change claimed without migration artifacts + ACTIVE_TASK migration evidence
+- Uncontrolled multi-writer defaults that corrupt or lock under load without documented policy
+- Silent-enable of this pack from soft `composesWith` or weak markers without captain approval fingerprint
+- Marketing FTS/lexical search as this pack — enable `sqlite-fts5` for FTS5 search

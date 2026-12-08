@@ -1,0 +1,65 @@
+{
+  "id": "python",
+  "version": "1.0.0",
+  "kind": "language",
+  "displayName": "Python",
+  "requiresCaptainApprovalToEnable": false,
+  "compat": {
+    "requiresAny": [],
+    "requiresAll": [],
+    "recommends": [],
+    "conflicts": [],
+    "composesWith": []
+  },
+  "detect": {
+    "anyFiles": ["requirements.txt", "pyproject.toml"],
+    "allFiles": [],
+    "globs": ["**/*.py"],
+    "confidence": "high"
+  },
+  "rules": [
+    "rules/stack-python.mdc"
+  ],
+  "agents": [
+    "../../../agents/m4trix-python.md"
+  ],
+  "references": [
+    "references/architecture.md",
+    "references/coding.md",
+    "references/security.md",
+    "references/performance.md",
+    "references/testing.md",
+    "references/deps.md",
+    "references/antiPatterns.md"
+  ],
+  "dependencyPolicy": "references/deps.md",
+  "verification": [
+    "stack-rules-present"
+  ],
+  "guardAdapters": [],
+  "fixtures": [
+    "fixtures/"
+  ],
+  "templates": [],
+  "officialSources": [],
+  "environment": {
+    "required": [{
+      "id": "python", "kind": "runtime", "semverRange": ">=3.10", "scope": "machine",
+      "os": ["windows", "macos", "linux"], "arch": [],
+      "detect": { "commands": ["python --version"], "versionRegex": "Python\\s+(\\d+\\.\\d+(?:\\.\\d+)?)", "pathHints": [] },
+      "install": { "trustedSourcesOnly": true, "methods": [
+        { "id": "winget-python", "os": ["windows"], "source": "winget:Python.Python.3.12", "commands": ["winget install --id Python.Python.3.12 -e --accept-package-agreements --accept-source-agreements"], "privilege": "user", "restart": false, "scope": "machine" },
+        { "id": "brew-python", "os": ["macos"], "source": "brew:python", "commands": ["brew install python"], "privilege": "user", "restart": false, "scope": "machine" },
+        { "id": "apt-python", "os": ["linux"], "source": "apt:python3", "commands": ["sudo apt-get install -y python3 python3-pip"], "privilege": "sudo", "restart": false, "scope": "machine" }
+      ] },
+      "verify": { "commands": ["python --version"], "smoke": ["python -c \"import sys; assert sys.version_info >= (3,10)\""] },
+      "recovery": ["Ensure the selected Python interpreter is on PATH."], "limitations": []
+    }],
+    "optional": [],
+    "unsupportedOn": []
+  },
+  "licence": {
+    "spdx": "MIT",
+    "notes": "v2 stack pack migrated under T04 — rules copied from constitution/project-rules."
+  }
+}

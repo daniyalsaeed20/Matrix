@@ -1,0 +1,25 @@
+{
+  "taskId": "ERP-fixture-invalid-plan",
+  "title": "ERP machine plan executed without captain fingerprint",
+  "phase": "implement",
+  "status": "in_progress",
+  "scale": "module",
+  "approvedScope": "fixture only",
+  "acceptanceCriteria": ["passes guard"],
+  "egm": { "required": false, "status": "skipped" },
+  "stacks": {
+    "enabled": ["rust"],
+    "detected": ["rust"],
+    "pendingApproval": []
+  },
+  "envInstallPlan": {
+    "scope": "machine",
+    "planFingerprint": "abc123fingerprint",
+    "executed": true,
+    "approval": {
+      "by": "captain",
+      "planFingerprint": "abc123fingerprint",
+      "approvedAtUtc": "2026-12-08T16:00:00Z"
+    }
+  }
+}

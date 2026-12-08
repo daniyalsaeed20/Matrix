@@ -1,0 +1,2 @@
+// Minimal fixture marker — not a real Xcode project.
+// Presence of App.xcodeproj directory proves native Xcode detect (PKG-SW).

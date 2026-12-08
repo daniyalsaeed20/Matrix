@@ -1,0 +1,36 @@
+---
+description: Tokio async runtime standards (bounded concurrency, cancel/shutdown) — heavy pack needs captain enable
+globs: "**/Cargo.toml,**/Cargo.lock,**/*.rs"
+alwaysApply: false
+---
+
+# Tokio (m4tr!x)
+
+Library pack (**PKG-TK**). Applies when an app `Cargo.toml` declares the **`tokio`** crate dependency **and** the pack is captain-enabled (`ApprovedPacks` / `ExplicitEnable`).  
+Heavy pack: **detect ≠ enable** (CMP-002). Requires `rust` in composition (`requiresAll`). Rust language/toolchain and Tauri shell concerns belong to `rust` / `tauri` when those packs are enabled.
+
+## Must
+
+- **Bounded concurrency:** limit in-flight work (semaphores, worker pools, bounded channels); no unbounded fan-out as the default
+- **Backpressure:** producers slow or drop deliberately when consumers cannot keep up; document drop/queue policy
+- **Cancel:** cooperative cancellation (`CancellationToken`, abort handles, or equivalent) for long-running / spawn'd work that must stop on request
+- **Timeouts:** external I/O and waits that can hang use explicit timeouts; unbounded wait needs a written reason
+- **Retries:** retry with backoff/jitter and a hard cap; do not retry non-idempotent side effects blindly
+- **Supervised tasks:** track join handles / task groups; do not fire-and-forget critical work without ownership
+- **Graceful shutdown:** drain or cancel in-flight work on stop signals; do not leave orphan tasks holding resources
+- **Bounded blocking:** `spawn_blocking` / blocking pools stay bounded; do not run unbounded blocking work on the async runtime
+- **Cancel/shutdown tests:** when a feature claims cancel or graceful shutdown, tests must cover those paths (see `references/cancelShutdown.md` + `references/testing.md`)
+
+## Edge
+
+- Compose with `rust` (required) and optionally `tauri` when enabled — do not invent language or capability standards here
+- Mixed sync/async edges (blocking in async, async from sync) must be documented at the call site or module boundary
+- `tokio-util` / `tokio-stream` alone do **not** enable this pack — the `tokio` crate itself must be a declared dependency
+- Mechanical Guard `concurrency-risk` adapter shipped in **T17**; keep rules + ACTIVE_TASK evidence signals
+
+## Fail (do not claim done)
+
+- Unbounded spawn storms / unbounded channels as production defaults
+- Claiming cancel or graceful shutdown without cancel/shutdown test evidence
+- Unbounded blocking on the async runtime without justification
+- Silent-enable of this pack from soft `composesWith` or weak markers without captain approval fingerprint

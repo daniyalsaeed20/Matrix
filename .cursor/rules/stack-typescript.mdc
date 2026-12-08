@@ -1,0 +1,32 @@
+---
+description: TypeScript language standards (strict, boundaries, async, errors) — independent of Node service architecture
+globs: "**/*.{ts,tsx},**/tsconfig.json,**/tsconfig.*.json"
+alwaysApply: false
+---
+
+# TypeScript (m4tr!x)
+
+Language pack (**PKG-TS**). Applies when `tsconfig.json` / `*.ts` / `*.tsx` are present.  
+**Not** Node backend architecture — that is the `nodejs` pack (CMP-004). Frontend Vite/Svelte/Tauri TS apps get this pack without Express-style rules.
+
+## Must
+
+- **Strict for greenfield:** enable `strict` (and prefer the strict family) in new `tsconfig`; do not ship `any` as the default escape hatch
+- **Explicit contracts:** public module/API shapes are typed; prefer `unknown` + narrow over `any` at edges
+- **Runtime validation at external boundaries:** validate untrusted input (HTTP, IPC, env, file, third-party) before use — types alone are not a trust boundary
+- **Controlled async:** no fire-and-forget without ownership; propagate cancellation/abort where the host supports it; surface failures instead of empty `catch`
+- **Structured errors:** typed or discriminated error results at boundaries; no silent swallow
+- **Naming:** clear domain names; avoid misleading `I`/`Abstract` ceremony unless the codebase already uses it
+- **Static analysis:** `tsc --noEmit` (or project equivalent) clean for changed paths before claiming done; fix new errors in touched files
+- **Unit tests:** cover critical pure logic and boundary validators proportionately (happy / fail / edge)
+
+## Edge
+
+- **Existing loose TS:** migrate proportionally in touched files; do not boil the ocean in a patch
+- Prefer composing with `nodejs` / `svelte` / `tauri` packs when those stacks are also enabled — do not invent Node service layout from TS files alone
+
+## Fail (do not claim done)
+
+- `any` sprawl or unchecked assertions hiding incomplete design
+- Unvalidated external input treated as trusted because “it type-checks”
+- Claiming TypeScript work done while forcing Node backend architecture on a pure frontend TS app

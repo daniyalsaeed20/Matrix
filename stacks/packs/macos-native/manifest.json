@@ -1,0 +1,74 @@
+{
+  "id": "macos-native",
+  "version": "1.0.0",
+  "kind": "platform",
+  "displayName": "Native macOS",
+  "requiresCaptainApprovalToEnable": true,
+  "compat": {
+    "requiresAny": [],
+    "requiresAll": ["swift"],
+    "recommends": [],
+    "conflicts": [],
+    "composesWith": ["swift-rust-interop"]
+  },
+  "detect": {
+    "anyFiles": [],
+    "allFiles": [],
+    "globs": [],
+    "confidence": "high"
+  },
+  "rules": [
+    "rules/stack-macos-native.mdc"
+  ],
+  "agents": [
+    "../../../agents/m4trix-swift.md"
+  ],
+  "references": [
+    "references/architecture.md",
+    "references/coding.md",
+    "references/security.md",
+    "references/performance.md",
+    "references/testing.md",
+    "references/deps.md",
+    "references/antiPatterns.md",
+    "references/nativeApiApprovals.md",
+    "references/platformVerify.md"
+  ],
+  "dependencyPolicy": "references/deps.md",
+  "verification": [
+    "stack-rules-present",
+    "pkg-mac-standards",
+    "permission-denied-evidence",
+    "platform-verify-honesty"
+  ],
+  "guardAdapters": [],
+  "fixtures": [
+    "fixtures/"
+  ],
+  "templates": [],
+  "officialSources": [
+    "https://developer.apple.com/documentation/",
+    "https://developer.apple.com/design/human-interface-guidelines/",
+    "https://developer.apple.com/documentation/security/",
+    "https://developer.apple.com/documentation/bundleresources/entitlements"
+  ],
+  "environment": {
+    "required": [{
+      "id": "swift", "kind": "toolchain", "semverRange": ">=6.0", "scope": "machine",
+      "os": ["macos"], "arch": ["x64", "arm64"],
+      "detect": { "commands": ["swift --version"], "versionRegex": "Swift version (\\d+\\.\\d+(?:\\.\\d+)?)", "pathHints": ["/usr/bin/swift"] },
+      "install": { "trustedSourcesOnly": true, "methods": [] },
+      "verify": { "commands": ["swift --version", "xcodebuild -version"], "smoke": [] },
+      "recovery": ["Install Xcode and select its developer directory with xcode-select."], "limitations": ["Requires macOS and Xcode."]
+    }],
+    "optional": [],
+    "unsupportedOn": [
+      { "os": "windows", "reason": "Native macOS development requires a macOS host and Xcode." },
+      { "os": "linux", "reason": "Native macOS development requires a macOS host and Xcode." }
+    ]
+  },
+  "licence": {
+    "spdx": "LicenseRef-Apple-Docs-Citation",
+    "notes": "Guidance pack; cite Apple Developer Documentation and HIG only — do not embed Apple Design Resources. See RESEARCH_V3.md. Agent: m4trix-swift. Mechanical native-permission Guard adapters land in T17. soft composesWith swift-rust-interop."
+  }
+}

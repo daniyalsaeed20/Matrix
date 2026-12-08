@@ -25,8 +25,25 @@ Drop-in scripts only. **No plugin framework.**
 | `visual` | `visual.ps1` | significant UI: honest visualStatus; visually_verified needs real artifacts + non-static method; blocked/unverified need limitations | T9 |
 | `completion` | `completion.ps1` | done/accepted: approval.at; egm.blockingOpen; recovery budget; filesChanged ⊆ permittedPaths; evidence | T10 |
 | `approval` | `approval.ps1` | done/accepted: approval.by=captain; specFingerprint + scopeFingerprint match recomputed hashes; baselineRev when regression active | T11 |
+| `stack-registry` | `stack-registry.ps1` | wraps Validate-StackRegistry when `stacks` present; severity BLOCK | T17 |
+| `stack-composition` | `stack-composition.ps1` | composition conflicts / missing requiresAll; BLOCK/REVIEW | T17 |
+| `technology-approval` | `technology-approval.ps1` | pendingApproval ↔ techApprovals captain fingerprints; BLOCK | T17 |
+| `dependency-licence` | `dependency-licence.ps1` | licenceFindings per DESIGN §7.3; BLOCK/REVIEW | T17 |
+| `arch-boundary` | `arch-boundary.ps1` | archBoundaryViolations; REVIEW (+ guardReviewAcks) | T17 |
+| `ipc-interop-contract` | `ipc-interop-contract.ps1` | interopContracts path + boundaryTestsEvidence; BLOCK | T17 |
+| `tauri-capability` | `tauri-capability.ps1` | capabilityApprovals; high-risk BLOCK (never advisory); narrow REVIEW | T17 |
+| `csp-policy` | `csp-policy.ps1` | cspFinding missing/disabled/dangerous; BLOCK/REVIEW | T17 |
+| `unsafe-rust` | `unsafe-rust.ps1` | unsafeRustAdded + note + REVIEW ack | T17 |
+| `db-migration` | `db-migration.ps1` | schemaChanged without migrationEvidence; BLOCK | T17 |
+| `concurrency-risk` | `concurrency-risk.ps1` | concurrencyRiskFlag; REVIEW | T17 |
+| `native-permission` | `native-permission.ps1` | sensitiveNativeApis + nativeApiApprovals; BLOCK | T17 |
+| `performance-evidence` | `performance-evidence.ps1` | perfRisk without measurements; REVIEW | T17 |
+| `platform-verify` | `platform-verify.ps1` | false-pass on unsupported host; BLOCK | T17 |
+| `rule-scope` | `rule-scope.ps1` | pack rule in always-on core; ADVISORY/BLOCK | T17 |
 
-Invoke with: `-Validators task-state,regression,recovery,routing,research,visual,completion,approval` (comma or repeated `-Validators` per name).
+**Severity (GRD-101):** checks may include `severity` ∈ `BLOCK` \| `REVIEW` \| `ADVISORY`. BLOCK → `ok=false`. REVIEW → `ok=false` unless `guardReviewAcks` (or specialized approvals). ADVISORY → `ok=true` + warning. High-risk Tauri capabilities are never advisory-only.
+
+Invoke with: `-Validators task-state,regression,…` (comma or repeated `-Validators` per name). CompletionGate auto-resolves T17 plugs from ACTIVE_TASK fields.
 
 Completion-blocking wrapper: `bootstrap/guard/Invoke-CompletionGate.ps1` (always includes `task-state` + `completion` + `approval`).
 

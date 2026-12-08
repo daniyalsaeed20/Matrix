@@ -1,0 +1,28 @@
+---
+description: Web/desktop design-system pack — semantic tokens, states, M3 preserve; cite HIG/Fluent/WCAG (no Apple assets)
+globs: ""
+alwaysApply: false
+---
+
+# Design web / desktop (m4tr!x)
+
+Design knowledge pack (**PKG-DS**). Kind=`design`. **Never** applied solely because files were detected — enable when UI is significant on web/desktop (Svelte / Tauri / similar) via captain `ExplicitEnable` / `ApprovedPacks`.
+
+Owns **token vocabulary, surface patterns, and visual honesty** for web/desktop. Does **not** own Flutter Material 3 catalog ownership (preserve existing path) or framework component code (→ svelte / flutter implementers).
+
+## Must
+
+- **Preserve Material 3 / Flutter:** do not replace or compete with the existing Flutter theme catalog path; one primary visual system per app surface
+- **Semantic tokens:** colour / type / space / radius / elevation / motion from the shared vocabulary — no one-off hex or ad-hoc type in features
+- **States:** interactive surfaces cover default, hover/focus, pressed, disabled, loading, empty, error where they apply
+- **Web / desktop patterns:** centralise tokens (CSS variables or TS module); prefer simple layout primitives; cards only as interaction containers; window chrome, settings, dialogs, tables, forms, command palette documented when shipped
+- **Accessibility:** keyboard order, focus rings, contrast, semantics — WCAG-minded
+- **Citations only:** use Apple HIG, Fluent 2, and WCAG 2.2 as **principles**; do **not** embed or redistribute Apple Design Resources
+- **Visual verify when significant:** render → critique → honest `visualStatus` (static analysis alone ≠ visual pass)
+
+## Fail (do not claim done)
+
+- Installing multiple competing UI frameworks or unused component libraries
+- Shipping Apple Design Resource files (Sketch/Figma asset packs, etc.) into the kit or product repo
+- Abandoning Flutter M3 for a random CSS kit on a Flutter surface
+- Claiming visual pass without on-disk evidence when the task required significant UI

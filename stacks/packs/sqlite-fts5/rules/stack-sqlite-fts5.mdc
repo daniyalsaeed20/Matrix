@@ -1,0 +1,38 @@
+---
+description: SQLite FTS5 lexical search standards (privacy, BM25, safe queries) — heavy pack needs captain enable
+globs: "**/Cargo.toml,**/Cargo.lock,**/*.rs,**/migrations/**/*.sql,**/*.sql"
+alwaysApply: false
+---
+
+# SQLite FTS5 (m4tr!x)
+
+Search extension pack (**PKG-FTS**) on top of `sqlite`. Applies when migrations under a **`migrations`** directory declare FTS5 (`USING fts5`) **and** this pack is captain-enabled (`ApprovedPacks` / `ExplicitEnable`). Requires the `sqlite` pack as a composition peer (`requiresAll`).  
+Heavy pack: **detect ≠ enable** (CMP-002). **Lexical full-text only** — never present FTS5 as semantic search, embeddings, or RAG.
+
+## Must
+
+- **Indexing:** define which source tables/columns feed the FTS virtual table; ship index DDL in ordered migrations
+- **Tokenisation:** choose and document the tokenizer (unicode61 / porter / custom) for the product language(s)
+- **Safe query construction:** bind or escape user query input; never string-concatenate untrusted FTS query fragments into SQL
+- **BM25 / ranking:** use FTS5 ranking (e.g. `bm25`) intentionally; document default rank order for UX
+- **Source refs:** keep a clear mapping from FTS row → source entity id so results can open the real record
+- **Sync / rebuild:** define how inserts/updates/deletes on source rows keep the FTS index consistent (triggers, app writers, or rebuild jobs)
+- **Update/delete consistency:** deleting or updating a source row must update or remove the corresponding FTS row in the same transaction when feasible
+- **Perf tests:** measure realistic corpus size / query latency before claiming search done
+- **Privacy:** define index scope; **no secrets/credentials** in the FTS corpus; retention/deletion of FTS rows with source rows; PII minimisation (see `references/privacy.md`)
+- **Lexical ≠ semantic:** label search as lexical/keyword; do not market or document FTS5 as vector/semantic/embedding retrieval
+
+## Edge
+
+- Soft `composesWith` from `sqlite` / `rust` / `tauri` never silent-enables this pack
+- Plain `migrations/*.sql` without `USING fts5` detects `sqlite` only — not this pack
+- Empty index / first rebuild after schema change is an expected edge — cover in tests
+- FTS privacy/lexical rules remain instruction-led; shared `db-migration` adapter shipped in **T17**
+
+## Fail (do not claim done)
+
+- Marketing or documenting FTS5 as semantic search, embeddings, or RAG
+- Indexing secrets, tokens, passwords, or credentials into the FTS corpus
+- Untrusted query string concatenation into FTS MATCH / SQL
+- Source delete/update that leaves orphan or stale FTS rows without a documented rebuild path
+- Silent-enable of this pack from soft `composesWith` without captain approval fingerprint

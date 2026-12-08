@@ -1,0 +1,76 @@
+{
+  "id": "typescript",
+  "version": "1.0.0",
+  "kind": "language",
+  "displayName": "TypeScript",
+  "requiresCaptainApprovalToEnable": false,
+  "compat": {
+    "requiresAny": [],
+    "requiresAll": [],
+    "recommends": [],
+    "conflicts": [],
+    "composesWith": ["nodejs", "svelte", "tauri"]
+  },
+  "detect": {
+    "anyFiles": ["tsconfig.json"],
+    "allFiles": [],
+    "globs": ["**/*.ts", "**/*.tsx"],
+    "confidence": "high"
+  },
+  "rules": [
+    "rules/stack-typescript.mdc"
+  ],
+  "agents": [
+    "../../../agents/m4trix-typescript.md"
+  ],
+  "references": [
+    "references/architecture.md",
+    "references/coding.md",
+    "references/security.md",
+    "references/performance.md",
+    "references/testing.md",
+    "references/deps.md",
+    "references/antiPatterns.md"
+  ],
+  "dependencyPolicy": "references/deps.md",
+  "verification": [
+    "stack-rules-present",
+    "pkg-ts-standards"
+  ],
+  "guardAdapters": [],
+  "fixtures": [
+    "fixtures/"
+  ],
+  "templates": [],
+  "officialSources": [
+    "https://www.typescriptlang.org/tsconfig/",
+    "https://www.typescriptlang.org/docs/handbook/intro.html"
+  ],
+  "environment": {
+    "required": [{
+      "id": "node", "kind": "runtime", "semverRange": ">=20.0", "scope": "machine",
+      "os": ["windows", "macos", "linux"], "arch": [],
+      "detect": { "commands": ["node --version"], "versionRegex": "v?(\\d+\\.\\d+(?:\\.\\d+)?)", "pathHints": [] },
+      "install": { "trustedSourcesOnly": true, "methods": [
+        { "id": "winget-node-lts", "os": ["windows"], "source": "winget:OpenJS.NodeJS.LTS", "commands": ["winget install --id OpenJS.NodeJS.LTS -e --accept-package-agreements --accept-source-agreements"], "privilege": "user", "restart": false, "scope": "machine" },
+        { "id": "brew-node", "os": ["macos"], "source": "brew:node", "commands": ["brew install node"], "privilege": "user", "restart": false, "scope": "machine" },
+        { "id": "apt-node", "os": ["linux"], "source": "apt:nodejs", "commands": ["sudo apt-get install -y nodejs npm"], "privilege": "sudo", "restart": false, "scope": "machine" }
+      ] },
+      "verify": { "commands": ["node --version", "npm --version"], "smoke": [] },
+      "recovery": ["Ensure Node.js is on PATH."], "limitations": []
+    }],
+    "optional": [{
+      "id": "typescript", "kind": "projectDependency", "semverRange": "*", "scope": "project",
+      "os": ["windows", "macos", "linux"], "arch": [],
+      "detect": { "commands": ["npx tsc --version"], "versionRegex": "(\\d+\\.\\d+(?:\\.\\d+)?)", "pathHints": ["node_modules/.bin/tsc"] },
+      "install": { "trustedSourcesOnly": true, "methods": [{ "id": "npm-typescript-local", "os": ["windows", "macos", "linux"], "source": "npm:project-local", "commands": ["npm install --save-dev typescript"], "privilege": "user", "restart": false, "scope": "project" }] },
+      "verify": { "commands": ["npx tsc --version"], "smoke": [] },
+      "recovery": ["Install TypeScript in the project."], "limitations": ["Prefer the project-local compiler over a global tsc."]
+    }],
+    "unsupportedOn": []
+  },
+  "licence": {
+    "spdx": "Apache-2.0",
+    "notes": "Guidance pack; TypeScript itself is Apache-2.0 (microsoft/TypeScript). See RESEARCH_V3.md. Agent: m4trix-typescript."
+  }
+}

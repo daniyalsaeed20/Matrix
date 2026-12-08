@@ -1,0 +1,34 @@
+---
+description: Svelte 5 framework standards (runes, components, a11y) — Vite preferred; Kit only with justification
+globs: "**/*.{svelte,js,ts},**/svelte.config.*"
+alwaysApply: false
+---
+
+# Svelte (m4tr!x)
+
+Framework pack (**PKG-SV**). Applies when `svelte.config.*` / `*.svelte` are present.  
+Compose with `typescript` when TS markers exist (CMP-004). Pure Svelte+Vite frontends do **not** get Node backend architecture rules.
+
+## Must
+
+- **Svelte 5 for new work:** use current Svelte 5 idioms; prefer **runes** (`$state`, `$derived`, `$effect`, `$props`) where they fit the component model
+- **TypeScript idioms:** prefer `.svelte` + typed props/events when the workspace has `typescript` enabled; keep contracts explicit at component boundaries
+- **Feature organisation:** group by feature/route/domain, not by sprawling global folders without ownership
+- **Reusable components:** extract shared UI into a small catalog; reuse before inventing a parallel control
+- **Tokens:** consume the app design-system / theme tokens — no one-off colour/typography unless captain-approved
+- **Accessibility:** semantic HTML, labels, keyboard paths, focus management for interactive controls
+- **Responsive:** layouts hold under plausible narrow/wide viewports (proportional to the UI surface)
+- **Cleanup:** tear down subscriptions/effects/timers; no leaked listeners on navigate/unmount
+- **Component tests:** cover critical interactive components proportionately (happy / fail / edge)
+- **Visual verify when significant:** significant UI follows designer + honest `visualStatus` (static analysis alone ≠ visual pass)
+
+## Edge — SvelteKit justification
+
+Default stack for lightweight desktop webviews and simple SPAs: **Svelte + Vite**.  
+**SvelteKit only with written justification** (routing/SSR/adapters/file-based needs the Kit provides). See pack `references/kitJustification.md`. Do not add Kit by habit.
+
+## Fail (do not claim done)
+
+- Forcing **legacy Svelte 4** patterns (`export let`, old stores-as-default) on **new** greenfield work when Svelte 5 is available
+- Shipping significant UI without a11y basics or without visual evidence when the task required it
+- Treating SvelteKit as the silent default without kit-justification evidence in the task notes/DECISIONS

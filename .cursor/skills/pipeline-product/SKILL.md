@@ -51,6 +51,10 @@ If a module hits repeated/uncertain failures: skill **pipeline-recovery** + **m4
 
 **Routing:** at product and each module start, classify full attributes → `Evaluate-Routing.ps1` → invoke mandatory specialists with evidence → Guard `-Validators …,routing` before done claims. No markdown-only route.
 
+**Stack packs (no pipeline forks):** compose-enabled packs route via `routing-policy.json` to pack specialists (typescript/svelte/rust/tauri/sqlite/swift/…). Do **not** clone this product pipeline per stack (AGT-001 / STK-005).
+
+**Environment readiness (ERP):** before implementation that needs toolchains, assess the **complete approved product stack** via `bootstrap/erp/` (discover → assess → plan → captain-approved provision → verify). Technology selection stays requirements-driven — do not pick an inferior stack merely because it is already installed. Guard `env-readiness` is task-aware; ERP is not a fourth pipeline.
+
 **Research:** unfamiliar stack/architecture choices → skill **engineering-research** + `ACTIVE_TASK.research`; Guard `-Validators …,research` when `researchNeeded`. Scale alone ≠ research gate.
 
 ## Hard rules

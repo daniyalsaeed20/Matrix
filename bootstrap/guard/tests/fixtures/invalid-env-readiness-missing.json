@@ -1,0 +1,27 @@
+{
+  "taskId": "ERP-fixture-invalid-missing",
+  "title": "ERP env-readiness missing toolchain claimed verified",
+  "phase": "implement",
+  "status": "in_progress",
+  "scale": "module",
+  "approvedScope": "fixture only",
+  "acceptanceCriteria": ["passes guard"],
+  "egm": { "required": false, "status": "skipped" },
+  "stacks": {
+    "enabled": ["rust"],
+    "detected": ["rust"],
+    "pendingApproval": []
+  },
+  "claimsEnvironmentVerified": true,
+  "envReadiness": {
+    "overall": "MISSING",
+    "items": [
+      {
+        "id": "rustc",
+        "packId": "rust",
+        "classification": "MISSING",
+        "optional": false
+      }
+    ]
+  }
+}

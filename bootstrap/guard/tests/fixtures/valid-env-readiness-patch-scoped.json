@@ -1,0 +1,34 @@
+{
+  "taskId": "ERP-fixture-patch",
+  "title": "ERP patch-scoped readiness ignores unrelated stacks",
+  "phase": "implement",
+  "status": "in_progress",
+  "scale": "patch",
+  "approvedScope": "fixture only",
+  "acceptanceCriteria": ["passes guard"],
+  "egm": { "required": false, "status": "skipped" },
+  "fullEnvironmentAudit": false,
+  "stacks": {
+    "enabled": ["svelte"],
+    "detected": ["svelte"],
+    "pendingApproval": []
+  },
+  "claimsEnvironmentVerified": true,
+  "envReadiness": {
+    "overall": "READY",
+    "items": [
+      {
+        "id": "node",
+        "packId": "svelte",
+        "classification": "READY",
+        "optional": false
+      },
+      {
+        "id": "swiftc",
+        "packId": "swift",
+        "classification": "MISSING",
+        "optional": false
+      }
+    ]
+  }
+}

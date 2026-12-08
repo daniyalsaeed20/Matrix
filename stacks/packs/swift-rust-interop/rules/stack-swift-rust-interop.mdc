@@ -1,0 +1,37 @@
+---
+description: Swift↔Rust FFI interoperability standards (ABI, ownership, boundary tests) — heavy pack needs captain enable; requires swift + rust
+globs: "**/*.{h,rs,swift},**/module.modulemap,**/Package.swift,**/Cargo.toml"
+alwaysApply: false
+---
+
+# Swift ↔ Rust interoperability (m4tr!x)
+
+Interoperability pack (**PKG-FFI**). Applies when FFI header / bridging / modulemap markers are present **and** the pack is captain-enabled (`ApprovedPacks` / `ExplicitEnable`), with both `swift` and `rust` active (`requiresAll`).  
+Heavy pack: **detect ≠ enable** (CMP-002). Prefer the simplest safe binding; prefer a helper process when in-process FFI is riskier.
+
+## Must
+
+- **Explicit ABI:** C ABI / `extern "C"` (or documented equivalent); freeze layouts; no silent Rust↔Swift type guessing
+- **Ownership + alloc/free:** document who allocates and who frees every shared buffer / opaque handle; pair create/destroy APIs
+- **Pointer validation:** null / length / alignment checks at the boundary before dereference
+- **Thread safety:** document which threads may call which exports; no data races across the FFI edge
+- **Controlled errors:** map failures to typed error codes / Result — do not unwind across the language boundary
+- **Lifecycle:** init/shutdown order for shared libraries / helpers is explicit and tested
+- **Boundary tests:** happy / invalid payload / error-path evidence when the pack is enabled or the FFI surface changes
+- **Contract artifact:** keep an `interopContracts` entry (id, path, boundaryTestsEvidence) in ACTIVE_TASK / project evidence (DESIGN §8). Missing contract **or** missing boundary-test evidence → **BLOCK** done/accepted
+- **Semantic memory safety:** remains human **REVIEW** — Guard must not claim UB absence (honesty)
+
+## Edge
+
+- Soft `composesWith` (`macos-native`) never silent-enables this pack; approving swift+rust alone is not FFI authorisation
+- Presence of both languages without FFI headers is **not** an interop candidate
+- Prefer structured IPC to a helper process when privilege isolation or crash isolation is safer than in-process FFI
+- Tauri command-surface changes remain under `tauri` IPC contract rules; this pack owns Swift↔Rust ABI
+
+## Fail (do not claim done)
+
+- Hidden UB / unchecked raw pointers across the boundary
+- Shipping without contract artifact + boundary-test evidence when the pack is enabled or the FFI surface changes
+- Unwinding / panicking across the FFI edge without a controlled catch boundary
+- Silent-enable from soft `composesWith` or “both languages present” without captain approval
+- Claiming mechanical memory-safety proof from instruction-only hooks

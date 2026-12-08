@@ -1,0 +1,35 @@
+---
+description: Native macOS platform standards (permissions, signing, TCC honesty) — heavy pack needs captain enable; requires swift
+globs: "**/*.{swift,entitlements,plist},**/Package.swift,**/*.xcodeproj/**,**/*.xcworkspace/**,**/Info.plist"
+alwaysApply: false
+---
+
+# Native macOS (m4tr!x)
+
+Platform pack (**PKG-MAC**). Applies when macOS-native markers are present (SPM `.macOS(`, entitlements, TCC UsageDescription plists) **and** the pack is captain-enabled (`ApprovedPacks` / `ExplicitEnable`), with `swift` also active (`requiresAll`).  
+Heavy pack: **detect ≠ enable** (CMP-002). Never bypass OS protections. Never false-pass signing/TCC on unsupported hosts (D-03).
+
+## Must
+
+- **Documented Apple APIs only:** use public AppKit/SwiftUI/Foundation/Security APIs; cite Apple docs — do not embed Apple Design Resources
+- **Permission check + denied UX:** before sensitive capabilities, check authorization; ship a real denied-permission path (UI or non-interactive evidence) — happy path alone is incomplete
+- **Signing / hardened runtime:** note code signing, notarization, and hardened-runtime expectations for the shipping surface; never claim pass without host evidence
+- **Helper lifecycle:** XPC/helper/launchd processes have clear start/stop ownership and least privilege
+- **Native IPC:** typed, validated messages; no trust of untrusted process input
+- **Platform verify honesty:** on non-macOS hosts record `platformVerification.macos.status=blocked` with reason — never mark unsupported-host TCC/signing tests as passed
+- **Sensitive API classes** (Accessibility, ScreenCaptureKit, Keychain beyond standard app items, privileged XPC helpers, broad Apple Events, etc.): require captain `nativeApiApprovals` fingerprint + permission-check evidence + denied-path evidence before done (**BLOCK** if missing)
+
+## Edge
+
+- Flutter `macos/` Runner noise under a Flutter host is **not** a macos-native pack marker (Compose hygiene)
+- Soft `composesWith` (`swift-rust-interop`) never silent-enables FFI — that pack lands separately
+- Linux/Windows kit hosts: document blocked verify; implement/review guidance still applies
+- Narrow Notification / pasteboard use still needs denied/unavailable handling when user-facing
+
+## Fail (do not claim done)
+
+- Bypassing TCC, SIP, Gatekeeper, or other OS protections
+- Claiming signing/TCC/notarization pass on a non-macOS host or without evidence
+- Shipping sensitive API usage without `nativeApiApprovals` + permission-check + denied-path evidence
+- Silent-enable of this pack from soft `composesWith` / weak markers without captain approval
+- Forcing Tauri when the work is pure native macOS + Swift

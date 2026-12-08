@@ -1,0 +1,25 @@
+{
+  "taskId": "ERP-fixture-valid-plan",
+  "title": "ERP machine plan with separate approval record",
+  "phase": "implement",
+  "status": "in_progress",
+  "scale": "module",
+  "approvedScope": "fixture only",
+  "acceptanceCriteria": ["passes guard"],
+  "egm": { "required": false, "status": "skipped" },
+  "stacks": {
+    "enabled": ["rust"],
+    "detected": ["rust"],
+    "pendingApproval": []
+  },
+  "envInstallPlan": {
+    "scope": "machine",
+    "planFingerprint": "abc123fingerprint",
+    "executed": true,
+    "approvalRecord": {
+      "by": "captain",
+      "approvedAtUtc": "2026-12-08T16:00:00Z",
+      "planFingerprint": "abc123fingerprint"
+    }
+  }
+}

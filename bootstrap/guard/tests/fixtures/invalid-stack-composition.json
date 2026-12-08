@@ -1,0 +1,27 @@
+{
+    "egm":  {
+                "status":  "skipped",
+                "required":  false
+            },
+    "approvedScope":  "fixture only",
+    "acceptanceCriteria":  [
+                               "passes guard"
+                           ],
+    "taskId":  "T17-fixture",
+    "title":  "T17 Guard adapter fixture",
+    "phase":  "implement",
+    "scale":  "module",
+    "compositionConflicts":  [
+                                 "a conflicts with b"
+                             ],
+    "stacks":  {
+                   "conflicts":  [
+                                     "a conflicts with b"
+                                 ],
+                   "enabled":  [
+                                   "a",
+                                   "b"
+                               ]
+               },
+    "status":  "in_progress"
+}

@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://m4trix.local/stacks/pack-manifest.schema.json",
+  "title": "m4tr!x stack pack manifest",
+  "description": "Normative pack contract (STK-001/STK-002). compat is the only compatibility key — do not use parallel 'compatibility'. Validated by bootstrap/Validate-StackRegistry.ps1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "version",
+    "kind",
+    "compat",
+    "detect",
+    "rules",
+    "agents",
+    "references",
+    "verification",
+    "guardAdapters",
+    "fixtures",
+    "licence"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9-]*$",
+      "description": "Stable pack id; must match registry entry and packs/<id>/ directory name."
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Pack semver (pack contract version, not kit VERSION)."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "language",
+        "framework",
+        "runtime",
+        "persistence",
+        "library",
+        "platform",
+        "interoperability",
+        "design"
+      ],
+      "description": "STK-002. design = knowledge-only; never forced solely by weak detect."
+    },
+    "displayName": { "type": "string" },
+    "requiresCaptainApprovalToEnable": { "type": "boolean" },
+    "compat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requiresAny", "requiresAll", "recommends", "conflicts", "composesWith"],
+      "properties": {
+        "requiresAny": { "type": "array", "items": { "type": "string" } },
+        "requiresAll": { "type": "array", "items": { "type": "string" } },
+        "recommends": { "type": "array", "items": { "type": "string" } },
+        "conflicts": { "type": "array", "items": { "type": "string" } },
+        "composesWith": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "detect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["anyFiles", "allFiles", "globs", "confidence"],
+      "properties": {
+        "anyFiles": { "type": "array", "items": { "type": "string" } },
+        "allFiles": { "type": "array", "items": { "type": "string" } },
+        "globs": { "type": "array", "items": { "type": "string" } },
+        "confidence": {
+          "type": "string",
+          "enum": ["high", "medium", "low", "none"]
+        }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Paths relative to the pack directory."
+    },
+    "agents": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Paths relative to the pack directory (may point outside via ../)."
+    },
+    "references": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" },
+      "description": "Must include or point to architecture, coding, security, performance, testing, deps, antiPatterns (STK-001)."
+    },
+    "dependencyPolicy": { "type": "string" },
+    "verification": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "guardAdapters": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "fixtures": {
+      "description": "Path string, array of paths, or empty array when none yet.",
+      "oneOf": [
+        { "type": "string" },
+        { "type": "array", "items": { "type": "string" } }
+      ]
+    },
+    "templates": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "officialSources": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "optional", "unsupportedOn"],
+      "properties": {
+        "required": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/environmentRequirement" }
+        },
+        "optional": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/environmentRequirement" }
+        },
+        "unsupportedOn": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["os", "reason"],
+            "properties": {
+              "os": { "type": "string", "enum": ["windows", "macos", "linux"] },
+              "reason": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "licence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spdx"],
+      "properties": {
+        "spdx": { "type": "string", "minLength": 1 },
+        "notes": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "environmentRequirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "semverRange", "scope", "os", "arch", "detect", "install", "verify", "recovery", "limitations"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "pattern": "^[a-zA-Z0-9._-]+$" },
+        "kind": {
+          "type": "string",
+          "enum": ["toolchain", "runtime", "sdk", "packageManager", "projectDependency", "capability"]
+        },
+        "semverRange": { "type": "string" },
+        "scope": { "type": "string", "enum": ["machine", "project"] },
+        "os": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["windows", "macos", "linux"] }
+        },
+        "arch": { "type": "array", "items": { "type": "string" } },
+        "detect": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["commands", "versionRegex", "pathHints"],
+          "properties": {
+            "commands": { "type": "array", "items": { "type": "string" } },
+            "versionRegex": { "type": "string" },
+            "pathHints": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "install": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["trustedSourcesOnly", "methods"],
+          "properties": {
+            "trustedSourcesOnly": { "type": "boolean" },
+            "methods": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id", "os", "source", "commands", "privilege", "restart", "scope"],
+                "properties": {
+                  "id": { "type": "string", "minLength": 1 },
+                  "os": { "type": "array", "items": { "type": "string", "enum": ["windows", "macos", "linux"] } },
+                  "source": { "type": "string", "minLength": 1 },
+                  "commands": { "type": "array", "items": { "type": "string" } },
+                  "privilege": { "type": "string", "enum": ["user", "admin", "sudo"] },
+                  "restart": { "type": "boolean" },
+                  "scope": { "type": "string", "enum": ["machine", "project"] }
+                }
+              }
+            }
+          }
+        },
+        "verify": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["commands", "smoke"],
+          "properties": {
+            "commands": { "type": "array", "items": { "type": "string" } },
+            "smoke": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "recovery": { "type": "array", "items": { "type": "string" } },
+        "limitations": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

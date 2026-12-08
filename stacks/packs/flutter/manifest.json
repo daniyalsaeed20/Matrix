@@ -1,0 +1,75 @@
+{
+  "id": "flutter",
+  "version": "1.0.0",
+  "kind": "framework",
+  "displayName": "Flutter",
+  "requiresCaptainApprovalToEnable": false,
+  "compat": {
+    "requiresAny": [],
+    "requiresAll": [],
+    "recommends": [],
+    "conflicts": [],
+    "composesWith": []
+  },
+  "detect": {
+    "anyFiles": ["pubspec.yaml"],
+    "allFiles": [],
+    "globs": ["**/*.dart"],
+    "confidence": "high"
+  },
+  "rules": [
+    "rules/stack-flutter.mdc",
+    "rules/stack-flutter-reusability.mdc"
+  ],
+  "agents": [
+    "../../../agents/m4trix-flutter.md"
+  ],
+  "references": [
+    "references/architecture.md",
+    "references/coding.md",
+    "references/security.md",
+    "references/performance.md",
+    "references/testing.md",
+    "references/deps.md",
+    "references/antiPatterns.md"
+  ],
+  "dependencyPolicy": "references/deps.md",
+  "verification": [
+    "stack-rules-present"
+  ],
+  "guardAdapters": [],
+  "fixtures": [
+    "fixtures/"
+  ],
+  "templates": [],
+  "officialSources": [],
+  "environment": {
+    "required": [
+      {
+        "id": "flutter", "kind": "sdk", "semverRange": ">=3.0", "scope": "machine",
+        "os": ["windows", "macos", "linux"], "arch": [],
+        "detect": { "commands": ["flutter --version"], "versionRegex": "Flutter\\s+(\\d+\\.\\d+(?:\\.\\d+)?)", "pathHints": ["%USERPROFILE%\\development\\flutter\\bin\\flutter.bat", "$HOME/development/flutter/bin/flutter"] },
+        "install": { "trustedSourcesOnly": true, "methods": [
+          { "id": "winget-flutter", "os": ["windows"], "source": "winget:Google.Flutter", "commands": ["winget install --id Google.Flutter -e --accept-package-agreements --accept-source-agreements"], "privilege": "user", "restart": false, "scope": "machine" },
+          { "id": "brew-flutter", "os": ["macos"], "source": "brew:flutter", "commands": ["brew install --cask flutter"], "privilege": "user", "restart": false, "scope": "machine" }
+        ] },
+        "verify": { "commands": ["flutter --version"], "smoke": ["flutter doctor"] },
+        "recovery": ["Run flutter doctor and resolve platform-specific findings.", "Ensure Flutter bin is on PATH."], "limitations": ["Linux installation may require the official Flutter archive when no trusted package method is declared."]
+      },
+      {
+        "id": "dart", "kind": "runtime", "semverRange": ">=3.0", "scope": "machine",
+        "os": ["windows", "macos", "linux"], "arch": [],
+        "detect": { "commands": ["dart --version"], "versionRegex": "(\\d+\\.\\d+(?:\\.\\d+)?)", "pathHints": [] },
+        "install": { "trustedSourcesOnly": true, "methods": [] },
+        "verify": { "commands": ["dart --version"], "smoke": [] },
+        "recovery": ["Dart is bundled with Flutter; repair the Flutter SDK."], "limitations": []
+      }
+    ],
+    "optional": [],
+    "unsupportedOn": []
+  },
+  "licence": {
+    "spdx": "MIT",
+    "notes": "v2 stack pack migrated under T04 — rules copied from constitution/project-rules."
+  }
+}

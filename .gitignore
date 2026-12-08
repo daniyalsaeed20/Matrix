@@ -25,3 +25,8 @@ Thumbs.db
 # Local packaging output
 dist/
 *.m4trix-backup-*
+
+# Language/build caches (never ship in git checkpoint)
+**/target/
+**/node_modules/
+**/.svelte-kit/

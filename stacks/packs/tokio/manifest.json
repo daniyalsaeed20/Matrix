@@ -1,0 +1,67 @@
+{
+  "id": "tokio",
+  "version": "1.0.0",
+  "kind": "library",
+  "displayName": "Tokio",
+  "requiresCaptainApprovalToEnable": true,
+  "compat": {
+    "requiresAny": [],
+    "requiresAll": ["rust"],
+    "recommends": [],
+    "conflicts": [],
+    "composesWith": ["tauri"]
+  },
+  "detect": {
+    "anyFiles": [],
+    "allFiles": [],
+    "globs": [],
+    "confidence": "high"
+  },
+  "rules": [
+    "rules/stack-tokio.mdc"
+  ],
+  "agents": [
+    "../../../agents/m4trix-rust.md"
+  ],
+  "references": [
+    "references/architecture.md",
+    "references/coding.md",
+    "references/security.md",
+    "references/performance.md",
+    "references/testing.md",
+    "references/deps.md",
+    "references/antiPatterns.md",
+    "references/cancelShutdown.md"
+  ],
+  "dependencyPolicy": "references/deps.md",
+  "verification": [
+    "stack-rules-present",
+    "pkg-tk-standards",
+    "cancel-shutdown-tests"
+  ],
+  "guardAdapters": [],
+  "fixtures": [
+    "fixtures/"
+  ],
+  "templates": [],
+  "officialSources": [
+    "https://tokio.rs",
+    "https://docs.rs/tokio"
+  ],
+  "environment": {
+    "required": [{
+      "id": "tokio", "kind": "projectDependency", "semverRange": "*", "scope": "project",
+      "os": ["windows", "macos", "linux"], "arch": [],
+      "detect": { "commands": ["cargo tree -i tokio"], "versionRegex": "tokio\\s+v(\\d+\\.\\d+(?:\\.\\d+)?)", "pathHints": ["Cargo.toml"] },
+      "install": { "trustedSourcesOnly": true, "methods": [{ "id": "cargo-add-tokio", "os": ["windows", "macos", "linux"], "source": "cargo:project-local", "commands": ["cargo add tokio"], "privilege": "user", "restart": false, "scope": "project" }] },
+      "verify": { "commands": ["cargo tree -i tokio"], "smoke": ["cargo check"] },
+      "recovery": ["Resolve the Tokio version in Cargo.toml and Cargo.lock."], "limitations": []
+    }],
+    "optional": [],
+    "unsupportedOn": []
+  },
+  "licence": {
+    "spdx": "MIT",
+    "notes": "Guidance pack; Tokio is MIT (tokio-rs/tokio). See RESEARCH_V3.md. Tokio guidance routes via m4trix-rust. Mechanical concurrency Guard adapters land in T17."
+  }
+}

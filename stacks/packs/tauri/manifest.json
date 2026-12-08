@@ -1,0 +1,104 @@
+{
+  "id": "tauri",
+  "version": "1.0.0",
+  "kind": "runtime",
+  "displayName": "Tauri 2",
+  "requiresCaptainApprovalToEnable": true,
+  "compat": {
+    "requiresAny": [],
+    "requiresAll": ["rust"],
+    "recommends": ["typescript", "svelte"],
+    "conflicts": [],
+    "composesWith": ["tokio", "sqlite", "sqlite-fts5"]
+  },
+  "detect": {
+    "anyFiles": [
+      "src-tauri/tauri.conf.json"
+    ],
+    "allFiles": [],
+    "globs": [],
+    "confidence": "high"
+  },
+  "rules": [
+    "rules/stack-tauri.mdc"
+  ],
+  "agents": [
+    "../../../agents/m4trix-tauri.md"
+  ],
+  "references": [
+    "references/architecture.md",
+    "references/coding.md",
+    "references/security.md",
+    "references/performance.md",
+    "references/testing.md",
+    "references/deps.md",
+    "references/antiPatterns.md",
+    "references/capabilityExpansion.md",
+    "references/ipcContract.md",
+    "references/cspPolicy.md"
+  ],
+  "dependencyPolicy": "references/deps.md",
+  "verification": [
+    "stack-rules-present",
+    "pkg-ta-standards",
+    "capabilities-reviewed",
+    "csp-restricted",
+    "ipc-contract-present"
+  ],
+  "guardAdapters": [],
+  "fixtures": [
+    "fixtures/"
+  ],
+  "templates": [],
+  "officialSources": [
+    "https://v2.tauri.app/",
+    "https://v2.tauri.app/security/capabilities/",
+    "https://v2.tauri.app/security/csp/",
+    "https://v2.tauri.app/reference/ipc/"
+  ],
+  "environment": {
+    "required": [
+      {
+        "id": "rustc", "kind": "toolchain", "semverRange": ">=1.89", "scope": "machine",
+        "os": ["windows", "macos", "linux"], "arch": [],
+        "detect": { "commands": ["rustc --version"], "versionRegex": "(\\d+\\.\\d+(?:\\.\\d+)?)", "pathHints": ["%USERPROFILE%\\.cargo\\bin\\rustc.exe", "$HOME/.cargo/bin/rustc"] },
+        "install": { "trustedSourcesOnly": true, "methods": [
+          { "id": "winget-rustup", "os": ["windows"], "source": "winget:Rustlang.Rustup", "commands": ["winget install --id Rustlang.Rustup -e --accept-package-agreements --accept-source-agreements"], "privilege": "user", "restart": false, "scope": "machine" },
+          { "id": "rustup-default", "os": ["macos", "linux"], "source": "rustup:stable", "commands": ["rustup toolchain install stable"], "privilege": "user", "restart": false, "scope": "machine" }
+        ] },
+        "verify": { "commands": ["rustc --version", "cargo --version"], "smoke": [] },
+        "recovery": ["Repair the rustup installation."], "limitations": []
+      },
+      {
+        "id": "node", "kind": "runtime", "semverRange": ">=20.0", "scope": "machine",
+        "os": ["windows", "macos", "linux"], "arch": [],
+        "detect": { "commands": ["node --version"], "versionRegex": "v?(\\d+\\.\\d+(?:\\.\\d+)?)", "pathHints": [] },
+        "install": { "trustedSourcesOnly": true, "methods": [{ "id": "winget-node-lts", "os": ["windows"], "source": "winget:OpenJS.NodeJS.LTS", "commands": ["winget install --id OpenJS.NodeJS.LTS -e --accept-package-agreements --accept-source-agreements"], "privilege": "user", "restart": false, "scope": "machine" }] },
+        "verify": { "commands": ["node --version", "npm --version"], "smoke": [] },
+        "recovery": ["Install Node.js through the nodejs pack guidance."], "limitations": []
+      },
+      {
+        "id": "vswhere", "kind": "toolchain", "semverRange": "*", "scope": "machine",
+        "os": ["windows"], "arch": ["x64", "arm64"],
+        "detect": { "commands": ["vswhere -latest -products *"], "versionRegex": "(\\d+\\.\\d+(?:\\.\\d+)?)", "pathHints": ["%ProgramFiles(x86)%\\Microsoft Visual Studio\\Installer\\vswhere.exe"] },
+        "install": { "trustedSourcesOnly": true, "methods": [] },
+        "verify": { "commands": ["vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64"], "smoke": [] },
+        "recovery": ["Install Visual Studio Build Tools with Desktop development with C++."], "limitations": ["Required only on Windows."]
+      },
+      {
+        "id": "webview2", "kind": "capability", "semverRange": "*", "scope": "machine",
+        "os": ["windows"], "arch": ["x64", "arm64"],
+        "detect": { "commands": ["reg query \"HKLM\\SOFTWARE\\WOW6432Node\\Microsoft\\EdgeUpdate\\Clients\""], "versionRegex": "(\\d+\\.\\d+(?:\\.\\d+)?)", "pathHints": [] },
+        "install": { "trustedSourcesOnly": true, "methods": [] },
+        "verify": { "commands": ["reg query \"HKLM\\SOFTWARE\\WOW6432Node\\Microsoft\\EdgeUpdate\\Clients\""], "smoke": [] },
+        "recovery": ["Install the Microsoft Edge WebView2 Runtime from Microsoft."], "limitations": ["Required only on Windows."]
+      }
+    ],
+    "optional": [],
+    "unsupportedOn": []
+  },
+  "licence": {
+    "spdx": "MIT OR Apache-2.0",
+    "notes": "Guidance pack; Tauri is dual MIT OR Apache-2.0 (tauri-apps/tauri). See RESEARCH_V3.md. Agent: m4trix-tauri. Mechanical capability/CSP/IPC Guard adapters land in T17."
+  }
+}
