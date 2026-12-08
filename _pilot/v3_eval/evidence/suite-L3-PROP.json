@@ -1,0 +1,8 @@
+﻿{
+    "cap":  "L3-PROP",
+    "label":  "Proportionality",
+    "script":  "_pilot/proportionality_eval/scripts/Invoke-ProportionalityEval.ps1",
+    "exitCode":  0,
+    "pass":  true,
+    "logPath":  "E:\\development\\Matrix\\_pilot\\v3_eval\\evidence\\suite-L3-PROP.log.txt"
+}

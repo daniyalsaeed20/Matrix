@@ -1,0 +1,361 @@
+=== m4tr!x Guard tests ===
+Runner: E:\development\Matrix\bootstrap\guard\Invoke-M4trixGuard.ps1
+PASS  Invoke-M4trixGuard.ps1 exists
+PASS  result.schema.json exists
+PASS  evidence.schema.json exists
+PASS  task-state validator exists
+PASS  regression validator exists
+PASS  regression.schema.json exists
+PASS  recovery validator exists
+PASS  recovery.schema.json exists
+PASS  routing validator exists
+PASS  routing.schema.json exists
+PASS  research.schema.json exists
+PASS  research.ps1 exists
+PASS  Evaluate-Routing.ps1 exists
+PASS  routing-policy.json exists
+PASS  valid-minimal exit 0
+PASS  valid-minimal ok=true
+PASS  valid-complete-with-evidence exit 0
+PASS  valid-complete-with-evidence ok=true
+PASS  invalid-not-json non-zero exit
+PASS  invalid-not-json ok=false
+PASS  invalid-missing-required non-zero exit
+PASS  invalid-missing-required ok=false
+PASS  invalid-empty-evidence non-zero exit
+PASS  invalid-empty-evidence ok=false (no false-pass)
+PASS  invalid-done-without-evidence non-zero exit
+PASS  invalid-done-without-evidence ok=false
+PASS  missing file non-zero exit
+PASS  missing file ok=false
+PASS  missing GitBaseline non-zero exit
+PASS  missing GitBaseline ok=false
+PASS  valid-regression-unit exit 0
+PASS  valid-regression-unit ok=true
+PASS  invalid-regression-protected-fail non-zero exit
+PASS  invalid-regression-protected-fail ok=false
+PASS  invalid-regression-integrity non-zero exit
+PASS  invalid-regression-integrity ok=false
+PASS  invalid-regression-missing-baseline non-zero exit
+PASS  invalid-regression-missing-baseline ok=false
+PASS  valid-recovery-strategy-change exit 0
+PASS  valid-recovery-strategy-change ok=true
+PASS  valid-recovery-escalated exit 0
+PASS  valid-recovery-escalated ok=true
+PASS  invalid-recovery-repeat-rejected non-zero exit
+PASS  invalid-recovery-repeat-rejected ok=false
+PASS  invalid-recovery-over-budget non-zero exit
+PASS  invalid-recovery-over-budget ok=false
+PASS  invalid-recovery-rename-only non-zero exit
+PASS  invalid-recovery-rename-only ok=false
+PASS  invalid-recovery-protected-mid non-zero exit
+PASS  invalid-recovery-protected-mid ok=false
+PASS  valid-routing-security exit 0
+PASS  valid-routing-security ok=true
+PASS  valid-routing-ui-significant exit 0
+PASS  valid-routing-ui-significant ok=true
+PASS  valid-routing-limitation-ack exit 0
+PASS  valid-routing-limitation-ack ok=true
+PASS  invalid-routing-omit-mandatory non-zero exit
+PASS  invalid-routing-omit-mandatory ok=false
+PASS  invalid-routing-parent-impersonation non-zero exit
+PASS  invalid-routing-parent-impersonation ok=false
+PASS  valid-research-required exit 0
+PASS  valid-research-required ok=true
+PASS  valid-research-skip exit 0
+PASS  valid-research-skip ok=true
+PASS  valid-research-web-unavailable exit 0
+PASS  valid-research-web-unavailable ok=true
+PASS  invalid-research-empty non-zero exit
+PASS  invalid-research-empty ok=false
+PASS  invalid-research-fabricated non-zero exit
+PASS  invalid-research-fabricated ok=false
+PASS  invalid-research-no-alternatives non-zero exit
+PASS  invalid-research-no-alternatives ok=false
+PASS  valid-visual-verified exit 0
+PASS  valid-visual-verified ok=true
+PASS  valid-visual-blocked exit 0
+PASS  valid-visual-blocked ok=true
+PASS  invalid-visual-static-verified non-zero exit
+PASS  invalid-visual-static-verified ok=false
+PASS  invalid-visual-missing-artifact non-zero exit
+PASS  invalid-visual-missing-artifact ok=false
+PASS  valid-completion-done exit 0
+PASS  valid-completion-done ok=true
+PASS  invalid-completion-missing-approval non-zero exit
+PASS  invalid-completion-missing-approval ok=false
+PASS  invalid-completion-egm-block non-zero exit
+PASS  invalid-completion-egm-block ok=false
+PASS  invalid-completion-exhausted-retries non-zero exit
+PASS  invalid-completion-exhausted-retries ok=false
+PASS  invalid-completion-out-of-scope non-zero exit
+PASS  invalid-completion-out-of-scope ok=false
+PASS  invalid-completion-missing-evidence non-zero exit
+PASS  invalid-completion-missing-evidence ok=false
+PASS  valid-approval-done exit 0
+PASS  valid-approval-done ok=true
+PASS  invalid-approval-self-approve non-zero exit
+PASS  invalid-approval-self-approve ok=false
+PASS  invalid-approval-missing-fingerprints non-zero exit
+PASS  invalid-approval-missing-fingerprints ok=false
+PASS  invalid-approval-stale-spec non-zero exit
+PASS  invalid-approval-stale-spec ok=false
+PASS  invalid-approval-scope-change non-zero exit
+PASS  invalid-approval-scope-change ok=false
+PASS  Invoke-CompletionGate.ps1 present
+{
+    "ok":  true,
+    "errors":  [
+
+               ],
+    "warnings":  [
+
+                 ],
+    "checks":  [
+                   {
+                       "name":  "parse",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+
+                                    ]
+                   },
+                   {
+                       "name":  "task-state",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+
+                                    ]
+                   },
+                   {
+                       "name":  "completion",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+
+                                    ]
+                   },
+                   {
+                       "name":  "approval",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+
+                                    ]
+                   }
+               ],
+    "taskPath":  "E:\\development\\Matrix\\bootstrap\\guard\\tests\\fixtures\\valid-approval-done.json",
+    "runner":  "Invoke-M4trixGuard.ps1",
+    "schemaVersion":  "1.0.0"
+}
+PASS  Invoke-CompletionGate valid-approval-done exit 0
+{
+    "ok":  false,
+    "errors":  [
+                   "approval: approval.by must be \u0027captain\u0027 (self-approve / agent approve rejected)"
+               ],
+    "warnings":  [
+
+                 ],
+    "checks":  [
+                   {
+                       "name":  "parse",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+
+                                    ]
+                   },
+                   {
+                       "name":  "task-state",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+
+                                    ]
+                   },
+                   {
+                       "name":  "completion",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+
+                                    ]
+                   },
+                   {
+                       "name":  "approval",
+                       "ok":  false,
+                       "errors":  [
+                                      "approval.by must be \u0027captain\u0027 (self-approve / agent approve rejected)"
+                                  ],
+                       "warnings":  [
+
+                                    ]
+                   }
+               ],
+    "taskPath":  "E:\\development\\Matrix\\bootstrap\\guard\\tests\\fixtures\\invalid-approval-self-approve.json",
+    "runner":  "Invoke-M4trixGuard.ps1",
+    "schemaVersion":  "1.0.0"
+}
+m4tr!x completion gate REFUSE done/accepted: Guard ok=false (validators: task-state,completion,approval). Fix errors or do not claim done.
+PASS  Invoke-CompletionGate self-approve refuses (non-zero)
+{
+    "ok":  false,
+    "errors":  [
+                   "completion: completion claim requires non-empty approval.at (captain approval)",
+                   "approval: approval.at required for completion claim",
+                   "approval: approval.specFingerprint and approval.scopeFingerprint required (VER-002 bind)"
+               ],
+    "warnings":  [
+
+                 ],
+    "checks":  [
+                   {
+                       "name":  "parse",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+
+                                    ]
+                   },
+                   {
+                       "name":  "task-state",
+                       "ok":  true,
+                       "errors":  [
+
+                                  ],
+                       "warnings":  [
+
+                                    ]
+                   },
+                   {
+                       "name":  "completion",
+                       "ok":  false,
+                       "errors":  [
+                                      "completion claim requires non-empty approval.at (captain approval)"
+                                  ],
+                       "warnings":  [
+
+                                    ]
+                   },
+                   {
+                       "name":  "approval",
+                       "ok":  false,
+                       "errors":  [
+                                      "approval.at required for completion claim",
+                                      "approval.specFingerprint and approval.scopeFingerprint required (VER-002 bind)"
+                                  ],
+                       "warnings":  [
+
+                                    ]
+                   }
+               ],
+    "taskPath":  "E:\\development\\Matrix\\bootstrap\\guard\\tests\\fixtures\\invalid-completion-missing-approval.json",
+    "runner":  "Invoke-M4trixGuard.ps1",
+    "schemaVersion":  "1.0.0"
+}
+m4tr!x completion gate REFUSE done/accepted: Guard ok=false (validators: task-state,completion,approval). Fix errors or do not claim done.
+PASS  Invoke-CompletionGate missing-approval refuses (non-zero)
+--- T17 adapters ---
+PASS  validator stack-registry.ps1 exists
+PASS  validator stack-composition.ps1 exists
+PASS  validator technology-approval.ps1 exists
+PASS  validator dependency-licence.ps1 exists
+PASS  validator arch-boundary.ps1 exists
+PASS  validator ipc-interop-contract.ps1 exists
+PASS  validator tauri-capability.ps1 exists
+PASS  validator csp-policy.ps1 exists
+PASS  validator unsafe-rust.ps1 exists
+PASS  validator db-migration.ps1 exists
+PASS  validator concurrency-risk.ps1 exists
+PASS  validator native-permission.ps1 exists
+PASS  validator performance-evidence.ps1 exists
+PASS  validator platform-verify.ps1 exists
+PASS  validator rule-scope.ps1 exists
+PASS  valid-stack-registry.json exit 0 (stack-registry)
+PASS  valid-stack-registry.json ok=true (stack-registry)
+PASS  invalid-stack-registry.json non-zero exit (stack-registry)
+PASS  invalid-stack-registry.json ok=false (stack-registry)
+PASS  valid-stack-composition.json exit 0 (stack-composition)
+PASS  valid-stack-composition.json ok=true (stack-composition)
+PASS  invalid-stack-composition.json non-zero exit (stack-composition)
+PASS  invalid-stack-composition.json ok=false (stack-composition)
+PASS  valid-technology-approval.json exit 0 (technology-approval)
+PASS  valid-technology-approval.json ok=true (technology-approval)
+PASS  invalid-technology-approval.json non-zero exit (technology-approval)
+PASS  invalid-technology-approval.json ok=false (technology-approval)
+PASS  invalid-technology-approval-self non-zero
+PASS  invalid-technology-approval-self ok=false
+PASS  valid-dependency-licence.json exit 0 (dependency-licence)
+PASS  valid-dependency-licence.json ok=true (dependency-licence)
+PASS  invalid-dependency-licence-block.json non-zero exit (dependency-licence)
+PASS  invalid-dependency-licence-block.json ok=false (dependency-licence)
+PASS  valid-dependency-licence-review-ack exit 0
+PASS  dependency-licence REVIEW ack ok=true
+PASS  invalid-dependency-licence-review non-zero
+PASS  valid-arch-boundary.json exit 0 (arch-boundary)
+PASS  valid-arch-boundary.json ok=true (arch-boundary)
+PASS  invalid-arch-boundary.json non-zero exit (arch-boundary)
+PASS  invalid-arch-boundary.json ok=false (arch-boundary)
+PASS  valid-ipc-interop-contract.json exit 0 (ipc-interop-contract)
+PASS  valid-ipc-interop-contract.json ok=true (ipc-interop-contract)
+PASS  invalid-ipc-interop-contract.json non-zero exit (ipc-interop-contract)
+PASS  invalid-ipc-interop-contract.json ok=false (ipc-interop-contract)
+PASS  valid-tauri-capability-high.json exit 0 (tauri-capability)
+PASS  valid-tauri-capability-high.json ok=true (tauri-capability)
+PASS  invalid-tauri-capability-high.json non-zero exit (tauri-capability)
+PASS  invalid-tauri-capability-high.json ok=false (tauri-capability)
+PASS  valid-tauri-capability-narrow exit 0
+PASS  high-risk tauri-capability severity=BLOCK (never advisory)
+PASS  valid-csp-policy.json exit 0 (csp-policy)
+PASS  valid-csp-policy.json ok=true (csp-policy)
+PASS  invalid-csp-policy.json non-zero exit (csp-policy)
+PASS  invalid-csp-policy.json ok=false (csp-policy)
+PASS  valid-unsafe-rust.json exit 0 (unsafe-rust)
+PASS  valid-unsafe-rust.json ok=true (unsafe-rust)
+PASS  invalid-unsafe-rust.json non-zero exit (unsafe-rust)
+PASS  invalid-unsafe-rust.json ok=false (unsafe-rust)
+PASS  valid-db-migration.json exit 0 (db-migration)
+PASS  valid-db-migration.json ok=true (db-migration)
+PASS  invalid-db-migration.json non-zero exit (db-migration)
+PASS  invalid-db-migration.json ok=false (db-migration)
+PASS  valid-concurrency-risk.json exit 0 (concurrency-risk)
+PASS  valid-concurrency-risk.json ok=true (concurrency-risk)
+PASS  invalid-concurrency-risk.json non-zero exit (concurrency-risk)
+PASS  invalid-concurrency-risk.json ok=false (concurrency-risk)
+PASS  valid-native-permission.json exit 0 (native-permission)
+PASS  valid-native-permission.json ok=true (native-permission)
+PASS  invalid-native-permission.json non-zero exit (native-permission)
+PASS  invalid-native-permission.json ok=false (native-permission)
+PASS  valid-performance-evidence.json exit 0 (performance-evidence)
+PASS  valid-performance-evidence.json ok=true (performance-evidence)
+PASS  invalid-performance-evidence.json non-zero exit (performance-evidence)
+PASS  invalid-performance-evidence.json ok=false (performance-evidence)
+PASS  valid-performance-evidence-ack exit 0
+PASS  valid-platform-verify.json exit 0 (platform-verify)
+PASS  valid-platform-verify.json ok=true (platform-verify)
+PASS  invalid-platform-verify.json non-zero exit (platform-verify)
+PASS  invalid-platform-verify.json ok=false (platform-verify)
+PASS  valid-rule-scope-advisory exit 0
+PASS  rule-scope advisory ok=true
+PASS  invalid-rule-scope non-zero
+PASS  invalid-rule-scope ok=false
+
+RESULT: all Guard tests passed

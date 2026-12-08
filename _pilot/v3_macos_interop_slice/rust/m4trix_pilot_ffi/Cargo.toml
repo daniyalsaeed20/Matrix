@@ -1,0 +1,11 @@
+[package]
+name = "m4trix_pilot_ffi"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Disposable FFI stub for T18 macOS interop slice"
+
+[lib]
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]

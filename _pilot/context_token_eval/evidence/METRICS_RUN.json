@@ -2,7 +2,7 @@
     "taskId":  "T12",
     "kitSourceVersion":  "WIP",
     "isolation":  "unproven",
-    "measuredAt":  "2026-11-25T10:31:43.0793600Z",
+    "measuredAt":  "2026-12-08T14:54:00.8578341Z",
     "metrics":  {
                     "inputOutputTokens":  "unavailable",
                     "tokenUnavailableReason":  "Cursor session token/cost telemetry not exposed to this eval script",

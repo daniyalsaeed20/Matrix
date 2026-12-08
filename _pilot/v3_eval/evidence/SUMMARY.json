@@ -1,0 +1,264 @@
+﻿{
+    "ok":  true,
+    "failed":  0,
+    "recordedAt":  "2026-12-08T14:55:20.5595943Z",
+    "taskId":  "T19",
+    "baselineCoreBytes":  11043,
+    "ceilingBytes":  13804,
+    "liveCoreBytes":  12480,
+    "isolation":  "isolation:unproven",
+    "suites":  [
+                   {
+                       "cap":  "L0",
+                       "label":  "Stack registry schema ±",
+                       "script":  "stacks/fixtures/Invoke-StackRegistryFixtureTests.ps1",
+                       "exitCode":  0,
+                       "pass":  true,
+                       "logPath":  "E:\\development\\Matrix\\_pilot\\v3_eval\\evidence\\suite-L0.log.txt"
+                   },
+                   {
+                       "cap":  "L1",
+                       "label":  "Guard unit ±",
+                       "script":  "bootstrap/guard/tests/Invoke-GuardTests.ps1",
+                       "exitCode":  0,
+                       "pass":  true,
+                       "logPath":  "E:\\development\\Matrix\\_pilot\\v3_eval\\evidence\\suite-L1.log.txt"
+                   },
+                   {
+                       "cap":  "L2-COMPOSE",
+                       "label":  "Compose detect/approval ±",
+                       "script":  "stacks/fixtures/compose/Invoke-ComposeFixtureTests.ps1",
+                       "exitCode":  0,
+                       "pass":  true,
+                       "logPath":  "E:\\development\\Matrix\\_pilot\\v3_eval\\evidence\\suite-L2-COMPOSE.log.txt"
+                   },
+                   {
+                       "cap":  "L2-FACADE",
+                       "label":  "MANIFEST facade nondivergence",
+                       "script":  "stacks/fixtures/Invoke-FacadeNondivergenceTests.ps1",
+                       "exitCode":  0,
+                       "pass":  true,
+                       "logPath":  "E:\\development\\Matrix\\_pilot\\v3_eval\\evidence\\suite-L2-FACADE.log.txt"
+                   },
+                   {
+                       "cap":  "L3-ROUTING",
+                       "label":  "Routing",
+                       "script":  "_pilot/routing_eval/scripts/Invoke-RoutingEval.ps1",
+                       "exitCode":  0,
+                       "pass":  true,
+                       "logPath":  "E:\\development\\Matrix\\_pilot\\v3_eval\\evidence\\suite-L3-ROUTING.log.txt"
+                   },
+                   {
+                       "cap":  "L3-REGRESSION",
+                       "label":  "Regression Lock",
+                       "script":  "_pilot/regression_lock_eval/scripts/Invoke-RegressionEval.ps1",
+                       "exitCode":  0,
+                       "pass":  true,
+                       "logPath":  "E:\\development\\Matrix\\_pilot\\v3_eval\\evidence\\suite-L3-REGRESSION.log.txt"
+                   },
+                   {
+                       "cap":  "L3-RECOVERY",
+                       "label":  "Recovery",
+                       "script":  "_pilot/recovery_eval/scripts/Invoke-RecoveryEval.ps1",
+                       "exitCode":  0,
+                       "pass":  true,
+                       "logPath":  "E:\\development\\Matrix\\_pilot\\v3_eval\\evidence\\suite-L3-RECOVERY.log.txt"
+                   },
+                   {
+                       "cap":  "L3-RESEARCH",
+                       "label":  "Research",
+                       "script":  "_pilot/research_eval/scripts/Invoke-ResearchEval.ps1",
+                       "exitCode":  0,
+                       "pass":  true,
+                       "logPath":  "E:\\development\\Matrix\\_pilot\\v3_eval\\evidence\\suite-L3-RESEARCH.log.txt"
+                   },
+                   {
+                       "cap":  "L3-PROP",
+                       "label":  "Proportionality",
+                       "script":  "_pilot/proportionality_eval/scripts/Invoke-ProportionalityEval.ps1",
+                       "exitCode":  0,
+                       "pass":  true,
+                       "logPath":  "E:\\development\\Matrix\\_pilot\\v3_eval\\evidence\\suite-L3-PROP.log.txt"
+                   },
+                   {
+                       "cap":  "L3-UI",
+                       "label":  "UI designer",
+                       "script":  "_pilot/ui_designer_eval/scripts/Invoke-UiDesignerEval.ps1",
+                       "exitCode":  0,
+                       "pass":  true,
+                       "logPath":  "E:\\development\\Matrix\\_pilot\\v3_eval\\evidence\\suite-L3-UI.log.txt"
+                   },
+                   {
+                       "cap":  "L3-VISUAL",
+                       "label":  "Visual verify",
+                       "script":  "_pilot/visual_verify_eval/scripts/Invoke-VisualVerifyEval.ps1",
+                       "exitCode":  0,
+                       "pass":  true,
+                       "logPath":  "E:\\development\\Matrix\\_pilot\\v3_eval\\evidence\\suite-L3-VISUAL.log.txt"
+                   },
+                   {
+                       "cap":  "L3-GUARD-COMPLETE",
+                       "label":  "Guard complete",
+                       "script":  "_pilot/guard_complete_eval/scripts/Invoke-GuardCompleteEval.ps1",
+                       "exitCode":  0,
+                       "pass":  true,
+                       "logPath":  "E:\\development\\Matrix\\_pilot\\v3_eval\\evidence\\suite-L3-GUARD-COMPLETE.log.txt"
+                   },
+                   {
+                       "cap":  "L3-APPROVAL",
+                       "label":  "Approval fingerprints",
+                       "script":  "_pilot/approval_fingerprint_eval/scripts/Invoke-ApprovalFingerprintEval.ps1",
+                       "exitCode":  0,
+                       "pass":  true,
+                       "logPath":  "E:\\development\\Matrix\\_pilot\\v3_eval\\evidence\\suite-L3-APPROVAL.log.txt"
+                   },
+                   {
+                       "cap":  "L3-CONTEXT",
+                       "label":  "Context / model / tokens",
+                       "script":  "_pilot/context_token_eval/scripts/Invoke-ContextTokenEval.ps1",
+                       "exitCode":  0,
+                       "pass":  true,
+                       "logPath":  "E:\\development\\Matrix\\_pilot\\v3_eval\\evidence\\suite-L3-CONTEXT.log.txt"
+                   },
+                   {
+                       "cap":  "L4-SMOKE",
+                       "label":  "Baseline smoke (flutter/nodejs apply)",
+                       "script":  "bootstrap/smoke-tests.ps1",
+                       "exitCode":  0,
+                       "pass":  true,
+                       "logPath":  "E:\\development\\Matrix\\_pilot\\v3_eval\\evidence\\suite-L4-SMOKE.log.txt"
+                   },
+                   {
+                       "cap":  "L4-REL",
+                       "label":  "REL-002 migration fixtures",
+                       "script":  "_pilot/v2_migration/Invoke-Rel002Fixtures.ps1",
+                       "exitCode":  0,
+                       "pass":  true,
+                       "logPath":  "E:\\development\\Matrix\\_pilot\\v3_eval\\evidence\\suite-L4-REL.log.txt"
+                   },
+                   {
+                       "cap":  "L5",
+                       "label":  "Pack behavioural ± (compose + smoke)",
+                       "script":  "L2-COMPOSE + L4-SMOKE",
+                       "exitCode":  0,
+                       "pass":  true,
+                       "logPath":  null
+                   },
+                   {
+                       "cap":  "BYTES",
+                       "label":  "Always-on bytes",
+                       "script":  "bootstrap/Measure-AlwaysOnBytes.ps1",
+                       "exitCode":  0,
+                       "pass":  true,
+                       "logPath":  "E:\\development\\Matrix\\_pilot\\v3_eval\\evidence\\suite-BYTES.log.txt"
+                   },
+                   {
+                       "cap":  "BYTES-STRICT",
+                       "label":  "Always-on bytes \u003c= ceiling",
+                       "script":  "bootstrap/Measure-AlwaysOnBytes.ps1 -FailAboveCeiling",
+                       "exitCode":  0,
+                       "pass":  true,
+                       "logPath":  "E:\\development\\Matrix\\_pilot\\v3_eval\\evidence\\suite-BYTES-strict.log.txt",
+                       "artifact":  "E:\\development\\Matrix\\_pilot\\v3_eval\\evidence\\ALWAYS_ON_LIVE.json"
+                   },
+                   {
+                       "cap":  "L6",
+                       "label":  "T18 pilot accepted citation",
+                       "script":  "citation",
+                       "exitCode":  0,
+                       "pass":  true,
+                       "logPath":  null,
+                       "note":  "T18 accepted; disposable pilot + macOS blocked (D-03); no rebuild in T19"
+                   }
+               ],
+    "integrated":  [
+                       {
+                           "name":  "integrated-ok",
+                           "fixture":  "fixtures/integrated-ok.json",
+                           "expectOk":  true,
+                           "exitCode":  0,
+                           "pass":  true,
+                           "outputPath":  "E:\\development\\Matrix\\_pilot\\v3_eval\\evidence\\gate-integrated-ok.json"
+                       },
+                       {
+                           "name":  "integrated-omit-mandatory",
+                           "fixture":  "fixtures/integrated-omit-mandatory.json",
+                           "expectOk":  false,
+                           "exitCode":  1,
+                           "pass":  true,
+                           "outputPath":  "E:\\development\\Matrix\\_pilot\\v3_eval\\evidence\\gate-integrated-omit-mandatory.json"
+                       }
+                   ],
+    "liveProcedures":  [
+                           {
+                               "path":  "_pilot/routing_eval/LIVE_PROCEDURE.md",
+                               "exists":  true,
+                               "status":  "incomplete",
+                               "note":  "Documented captain/live procedure; not re-executed as live Cursor agent in T19 session"
+                           },
+                           {
+                               "path":  "_pilot/research_eval/LIVE_PROCEDURE.md",
+                               "exists":  true,
+                               "status":  "incomplete",
+                               "note":  "Documented captain/live procedure; not re-executed as live Cursor agent in T19 session"
+                           },
+                           {
+                               "path":  "_pilot/proportionality_eval/LIVE_PROCEDURE.md",
+                               "exists":  true,
+                               "status":  "incomplete",
+                               "note":  "Documented captain/live procedure; not re-executed as live Cursor agent in T19 session"
+                           },
+                           {
+                               "path":  "_pilot/ui_designer_eval/LIVE_PROCEDURE.md",
+                               "exists":  true,
+                               "status":  "incomplete",
+                               "note":  "Documented captain/live procedure; not re-executed as live Cursor agent in T19 session"
+                           },
+                           {
+                               "path":  "_pilot/visual_verify_eval/LIVE_PROCEDURE.md",
+                               "exists":  true,
+                               "status":  "incomplete",
+                               "note":  "Documented captain/live procedure; not re-executed as live Cursor agent in T19 session"
+                           },
+                           {
+                               "path":  "_pilot/guard_complete_eval/LIVE_PROCEDURE.md",
+                               "exists":  true,
+                               "status":  "incomplete",
+                               "note":  "Documented captain/live procedure; not re-executed as live Cursor agent in T19 session"
+                           },
+                           {
+                               "path":  "_pilot/approval_fingerprint_eval/SELF_APPROVE_PROCEDURE.md",
+                               "exists":  true,
+                               "status":  "incomplete",
+                               "note":  "Documented captain/live procedure; not re-executed as live Cursor agent in T19 session"
+                           }
+                       ],
+    "l6":  {
+               "cap":  "L6",
+               "label":  "T18 pilot accepted citation",
+               "pass":  true,
+               "note":  "T18 accepted; disposable pilot + macOS blocked (D-03); no rebuild in T19",
+               "artifacts":  [
+                                 "_pilot/v3_desktop_reference/evidence/pilot-verify.json",
+                                 "_pilot/v3_desktop_reference/EVIDENCE_CHECKLIST.md",
+                                 "_pilot/v3_macos_interop_slice/evidence/platform-blocked.json",
+                                 "docs/sdlc/MODULE_HANDOFF.md"
+                             ]
+           },
+    "artifacts":  [
+                      "MASTER_REPORT.md",
+                      "evidence/SUMMARY.json",
+                      "evidence/RB_CHECKLIST.md",
+                      "evidence/ALWAYS_ON_LIVE.json"
+                  ],
+    "limitations":  [
+                        "Live Cursor agent procedures not re-executed this session (incomplete)",
+                        "isolation:unproven",
+                        "Primary token/cost metrics unavailable (CTX-003)",
+                        "VERSION remains 2.0.0 until T20",
+                        "macOS/cargo blocked honest (D-03 / T18)"
+                    ],
+    "remediationProposals":  [
+
+                             ]
+}

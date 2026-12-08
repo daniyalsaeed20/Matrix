@@ -1,0 +1,8 @@
+﻿{
+    "cap":  "L4-REL",
+    "label":  "REL-002 migration fixtures",
+    "script":  "_pilot/v2_migration/Invoke-Rel002Fixtures.ps1",
+    "exitCode":  0,
+    "pass":  true,
+    "logPath":  "E:\\development\\Matrix\\_pilot\\v3_eval\\evidence\\suite-L4-REL.log.txt"
+}

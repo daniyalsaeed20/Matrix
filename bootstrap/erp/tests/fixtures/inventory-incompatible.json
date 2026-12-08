@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0.0",
+  "capturedAtUtc": "2026-01-01T00:00:00Z",
+  "mode": "fixture",
+  "host": { "os": "windows", "arch": "x64" },
+  "tools": [
+    { "id": "node", "found": true, "version": "18.0.0", "commandPath": "C:\\fixture\\node.exe", "probeExitCode": 0 },
+    { "id": "rustc", "found": true, "version": "1.80.0", "commandPath": "C:\\fixture\\rustc.exe", "probeExitCode": 0 },
+    { "id": "cargo", "found": true, "version": "1.80.0", "commandPath": "C:\\fixture\\cargo.exe", "probeExitCode": 0 }
+  ],
+  "security": { "environmentVariableValuesCaptured": false, "secretsCaptured": false }
+}

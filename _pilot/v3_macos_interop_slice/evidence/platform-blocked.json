@@ -1,0 +1,8 @@
+{
+  "platform": "macos",
+  "status": "blocked",
+  "reason": "no macOS runner on Windows host (D-03)",
+  "unsupportedOnHost": true,
+  "slicePath": "_pilot/v3_macos_interop_slice/",
+  "recordedAt": "2026-12-08T14:45:00Z"
+}

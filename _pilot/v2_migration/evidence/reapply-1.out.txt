@@ -1,7 +1,7 @@
 m4tr!x kit install
   version  -> 2.0.0
   kitRoot  -> E:\development\Matrix
-  cursorHome -> C:\Users\Datab\AppData\Local\Temp\m4trix-rel002-reapply-90a670e415db4ca095791032d6965f37\cursor-home
+  cursorHome -> C:\Users\Datab\AppData\Local\Temp\m4trix-rel002-reapply-bdad945f3c474cee945089dc1d6260c8\cursor-home
   fresh    -> False
   autoApplyWorkspaces -> False
   platform -> Windows (powershell)
@@ -15,8 +15,14 @@ m4tr!x kit install
   agent -> m4trix-product.md
   agent -> m4trix-python.md
   agent -> m4trix-requirements.md
+  agent -> m4trix-rust.md
   agent -> m4trix-scrum.md
   agent -> m4trix-security.md
+  agent -> m4trix-sqlite.md
+  agent -> m4trix-svelte.md
+  agent -> m4trix-swift.md
+  agent -> m4trix-tauri.md
+  agent -> m4trix-typescript.md
   agent -> m4trix-ui-designer.md
   agent -> m4trix-verifier.md
   skill -> bootstrap-org
@@ -27,16 +33,16 @@ m4tr!x kit install
   skill -> pipeline-product
   skill -> pipeline-recovery
   hooks -> m4trix-platform, workspace-open, session-start
-  state -> C:\Users\Datab\AppData\Local\Temp\m4trix-rel002-reapply-90a670e415db4ca095791032d6965f37\cursor-home\m4trix\kit.json
-  user rules copy -> C:\Users\Datab\AppData\Local\Temp\m4trix-rel002-reapply-90a670e415db4ca095791032d6965f37\cursor-home\m4trix\USER_RULES.md
+  state -> C:\Users\Datab\AppData\Local\Temp\m4trix-rel002-reapply-bdad945f3c474cee945089dc1d6260c8\cursor-home\m4trix\kit.json
+  user rules copy -> C:\Users\Datab\AppData\Local\Temp\m4trix-rel002-reapply-bdad945f3c474cee945089dc1d6260c8\cursor-home\m4trix\USER_RULES.md
   cli attribution -> skipped (no cli-config.json or update failed)
   kit git hook -> .git/hooks/commit-msg (strip IDE trailers)
-  hooks.json backup -> C:\Users\Datab\AppData\Local\Temp\m4trix-rel002-reapply-90a670e415db4ca095791032d6965f37\cursor-home\hooks.json.m4trix-backup-20261126-093914624-a1d45095
+  hooks.json backup -> C:\Users\Datab\AppData\Local\Temp\m4trix-rel002-reapply-bdad945f3c474cee945089dc1d6260c8\cursor-home\hooks.json.m4trix-backup-20261208-195505046-3e87cb54
   hooks.json -> workspaceOpen + sessionStart (beforeSubmitPrompt not registered)
 
 DONE. Globals installed from E:\development\Matrix
 NEXT:
-  1. Paste User Rules from: C:\Users\Datab\AppData\Local\Temp\m4trix-rel002-reapply-90a670e415db4ca095791032d6965f37\cursor-home\m4trix\USER_RULES.md
+  1. Paste User Rules from: C:\Users\Datab\AppData\Local\Temp\m4trix-rel002-reapply-bdad945f3c474cee945089dc1d6260c8\cursor-home\m4trix\USER_RULES.md
      (Cursor Settings -> Rules / Customize -> Rules)
   2. Turn OFF Cursor Settings -> Git & PRs -> Attribution (commit + PR).
      (Older builds: Settings -> Agent -> Attribution)

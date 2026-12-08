@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|-------|
 | Task | T3 |
-| Measured | 2026-11-25 15:30:01 +05:00 |
+| Measured | 2026-12-08 19:51:46 +05:00 |
 | Fixture | `_pilot/regression_lock_eval` |
 | Failures | 0 |
 

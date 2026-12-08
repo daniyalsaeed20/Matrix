@@ -1,0 +1,8 @@
+﻿{
+    "cap":  "L3-ROUTING",
+    "label":  "Routing",
+    "script":  "_pilot/routing_eval/scripts/Invoke-RoutingEval.ps1",
+    "exitCode":  0,
+    "pass":  true,
+    "logPath":  "E:\\development\\Matrix\\_pilot\\v3_eval\\evidence\\suite-L3-ROUTING.log.txt"
+}

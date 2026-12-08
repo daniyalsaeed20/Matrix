@@ -1,0 +1,7 @@
+PASS live-registry (exit=0 ok=True)
+PASS valid-empty-fixtures (exit=0 ok=True)
+PASS invalid-missing-required (exit=1 ok=False)
+PASS invalid-kind (exit=1 ok=False)
+PASS invalid-missing-file (exit=1 ok=False)
+
+Passed: 5  Failed: 0

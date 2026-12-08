@@ -1,6 +1,7 @@
 Workspace: E:\development\Matrix
 Kit: E:\development\Matrix v2.0.0
-Detected stacks: flutter, firebase, nodejs, python
+Detected stacks: nodejs, typescript, svelte, flutter, firebase, python
+Pending captain approval: rust, tokio, sqlite, sqlite-fts5, swift, macos-native, swift-rust-interop
 
 ---- plan ----
 overwrite	constitution/project-rules/00-m4trix-os.mdc	->	E:\development\Matrix\.cursor\rules\00-m4trix-os.mdc
@@ -39,14 +40,18 @@ skip	templates/sdlc/EGM_REVIEW.md	->	E:\development\Matrix\docs\sdlc\EGM_REVIEW.
 skip	templates/sdlc/ACTIVE_TASK.json	->	E:\development\Matrix\docs\sdlc\ACTIVE_TASK.json (kit repo keeps existing docs)
 skip	templates/sdlc/routing-policy.json	->	E:\development\Matrix\docs\sdlc\routing-policy.json (kit repo keeps existing docs)
 skip	templates/sdlc/DECISIONS.md	->	E:\development\Matrix\docs\sdlc\DECISIONS.md (kit repo keeps existing docs)
-overwrite	constitution/project-rules/stack-flutter.mdc	->	E:\development\Matrix\.cursor\rules\stack-flutter.mdc
-overwrite	constitution/project-rules/stack-flutter-reusability.mdc	->	E:\development\Matrix\.cursor\rules\stack-flutter-reusability.mdc
-overwrite	agents/m4trix-flutter.md	->	E:\development\Matrix\.cursor\agents\m4trix-flutter.md
-overwrite	constitution/project-rules/stack-firebase.mdc	->	E:\development\Matrix\.cursor\rules\stack-firebase.mdc
-overwrite	agents/m4trix-firebase.md	->	E:\development\Matrix\.cursor\agents\m4trix-firebase.md
-overwrite	constitution/project-rules/stack-nodejs.mdc	->	E:\development\Matrix\.cursor\rules\stack-nodejs.mdc
+overwrite	stacks/packs/nodejs/rules/stack-nodejs.mdc	->	E:\development\Matrix\.cursor\rules\stack-nodejs.mdc
 overwrite	agents/m4trix-node.md	->	E:\development\Matrix\.cursor\agents\m4trix-node.md
-overwrite	constitution/project-rules/stack-python.mdc	->	E:\development\Matrix\.cursor\rules\stack-python.mdc
+create	stacks/packs/typescript/rules/stack-typescript.mdc	->	E:\development\Matrix\.cursor\rules\stack-typescript.mdc
+overwrite	agents/m4trix-typescript.md	->	E:\development\Matrix\.cursor\agents\m4trix-typescript.md
+create	stacks/packs/svelte/rules/stack-svelte.mdc	->	E:\development\Matrix\.cursor\rules\stack-svelte.mdc
+overwrite	agents/m4trix-svelte.md	->	E:\development\Matrix\.cursor\agents\m4trix-svelte.md
+overwrite	stacks/packs/flutter/rules/stack-flutter.mdc	->	E:\development\Matrix\.cursor\rules\stack-flutter.mdc
+overwrite	stacks/packs/flutter/rules/stack-flutter-reusability.mdc	->	E:\development\Matrix\.cursor\rules\stack-flutter-reusability.mdc
+overwrite	agents/m4trix-flutter.md	->	E:\development\Matrix\.cursor\agents\m4trix-flutter.md
+overwrite	stacks/packs/firebase/rules/stack-firebase.mdc	->	E:\development\Matrix\.cursor\rules\stack-firebase.mdc
+overwrite	agents/m4trix-firebase.md	->	E:\development\Matrix\.cursor\agents\m4trix-firebase.md
+overwrite	stacks/packs/python/rules/stack-python.mdc	->	E:\development\Matrix\.cursor\rules\stack-python.mdc
 overwrite	agents/m4trix-python.md	->	E:\development\Matrix\.cursor\agents\m4trix-python.md
 overwrite	ecc-cherry-pick/ORIGIN.md	->	E:\development\Matrix\docs\sdlc\ecc-reference\ORIGIN.md
 overwrite	ecc-cherry-pick/flutter-patterns.md	->	E:\development\Matrix\docs\sdlc\ecc-reference\flutter-patterns.md
@@ -61,6 +66,7 @@ overwrite	ecc-cherry-pick/model-policy.md	->	E:\development\Matrix\docs\sdlc\ecc
 overwrite	ecc-cherry-pick/egm.md	->	E:\development\Matrix\docs\sdlc\ecc-reference\egm.md
 overwrite	ecc-cherry-pick/ui-craft.md	->	E:\development\Matrix\docs\sdlc\ecc-reference\ui-craft.md
 overwrite	ecc-cherry-pick/ui-stress.md	->	E:\development\Matrix\docs\sdlc\ecc-reference\ui-stress.md
+overwrite	ecc-cherry-pick/universal-engineering.md	->	E:\development\Matrix\docs\sdlc\ecc-reference\universal-engineering.md
 overwrite	MARKER	->	E:\development\Matrix\docs\sdlc\.m4trix-kit.json
 install	bootstrap/git-hooks/commit-msg	->	.git/hooks/commit-msg (strip IDE trailers)
 

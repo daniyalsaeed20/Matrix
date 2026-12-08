@@ -1,0 +1,46 @@
+=== REL-002 fixtures (T15 / RB-09) ===
+KitRoot: E:\development\Matrix
+VERSION: 2.0.0
+Evidence: E:\development\Matrix\_pilot\v2_migration\evidence
+NOTE: Isolated M4TRIX_CURSOR_HOME only — no captain ~/.cursor mutation.
+PASS  [REL-002-FRESH/happy] Fresh install exit 0
+PASS  [REL-002-FRESH/happy] kit.json version=2.0.0
+PASS  [REL-002-FRESH/happy] architect agent installed
+PASS  [REL-002-FRESH/happy] pipeline-module skill installed
+PASS  [REL-002-FRESH/happy] session-start hook installed
+PASS  [REL-002-FRESH/edge] autoApplyWorkspaces default false (no silent apply)
+PASS  [REL-002-FRESH-FAIL/fail] Fresh fails on malformed hooks.json
+PASS  [REL-002-FRESH-FAIL/fail] malformed hooks.json unmodified
+PASS  [REL-002-FRESH-FAIL/fail] managed agents not wiped before abort
+PASS  [REL-002-FRESH-FAIL/edge] no backup when preflight rejects
+PASS  [REL-002-REAPPLY/happy] first install exit 0
+PASS  [REL-002-REAPPLY/happy] third-party hooks after first install
+PASS  [REL-002-REAPPLY/happy] m4trix sessionStart after first install
+PASS  [REL-002-REAPPLY/happy] reapply install exit 0
+PASS  [REL-002-REAPPLY/happy] third-party hooks after reapply
+PASS  [REL-002-REAPPLY/edge] reapply does not duplicate m4trix sessionStart
+PASS  [REL-002-UPGRADE/happy] 1.6→current upgrade install exit 0
+PASS  [REL-002-UPGRADE/happy] kit.json upgraded to 2.0.0
+PASS  [REL-002-UPGRADE/happy] kitRoot points at current clone
+PASS  [REL-002-UPGRADE/happy] legacy agent content replaced
+PASS  [REL-002-UPGRADE/happy] third-party hooks survive upgrade
+PASS  [REL-002-UPGRADE/edge] upgrade does not enable auto-apply
+PASS  [REL-002-UPGRADE-FRESH/happy] Fresh upgrade exit 0
+PASS  [REL-002-UPGRADE-FRESH/happy] Fresh upgrade version=2.0.0
+PASS  [REL-002-UPGRADE-FRESH/happy] third-party hooks survive Fresh upgrade
+PASS  [REL-002-UPGRADE-FRESH/edge] unrelated skill dir not removed by Fresh
+PASS  [REL-002-SDLC-SKIP/happy] apply exit 0 with customized PRD
+PASS  [REL-002-SDLC-SKIP/happy] plan skips customized PRD.md
+PASS  [REL-002-SDLC-SKIP/happy] custom PRD content preserved
+PASS  [REL-002-SDLC-SKIP/edge] marker still written on reapply
+PASS  [REL-002-KIT-CLONE/happy] kit-clone dry-run exit 0
+PASS  [REL-002-KIT-CLONE/happy] dry-run skips kit SDLC docs
+PASS  [REL-002-KIT-CLONE/edge] dry-run did not mutate kit PRD
+PASS  [REL-002-KIT-CLONE/happy] kit-clone apply exit 0
+PASS  [REL-002-KIT-CLONE/fail] kit PRD unchanged after apply
+PASS  [REL-002-KIT-CLONE/edge] apply plan records kit SDLC skips
+PASS  [REL-002-NO-SILENT/edge] fixtures never targeted real ~/.cursor (M4TRIX_CURSOR_HOME isolation)
+PASS  [REL-002-NO-SILENT/edge] AutoApplyWorkspaces is opt-in switch only
+
+REL-002 summary: pass=38 fail=0 ok=True
+Result: E:\development\Matrix\_pilot\v2_migration\evidence\RESULT.json

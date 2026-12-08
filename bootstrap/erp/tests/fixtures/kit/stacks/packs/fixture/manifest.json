@@ -1,0 +1,35 @@
+{
+  "id": "fixture",
+  "environment": {
+    "required": [
+      {
+        "id": "fixture-local",
+        "kind": "packageManager",
+        "semverRange": "*",
+        "scope": "project",
+        "os": ["windows", "macos", "linux"],
+        "arch": [],
+        "detect": { "commands": ["Write-Output fixture-ready"], "versionRegex": "(\\d+\\.\\d+\\.\\d+)", "pathHints": [] },
+        "install": {
+          "trustedSourcesOnly": true,
+          "methods": [
+            {
+              "id": "fixture-noop",
+              "os": ["windows", "macos", "linux"],
+              "source": "npm:project-local",
+              "commands": ["Write-Output fixture-project-local-provision"],
+              "privilege": "user",
+              "restart": false,
+              "scope": "project"
+            }
+          ]
+        },
+        "verify": { "commands": ["Write-Output fixture-ready"], "smoke": [] },
+        "recovery": [],
+        "limitations": ["Fixture-only no-op adapter."]
+      }
+    ],
+    "optional": [],
+    "unsupportedOn": []
+  }
+}

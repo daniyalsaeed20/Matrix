@@ -1,0 +1,8 @@
+﻿{
+    "cap":  "L2-FACADE",
+    "label":  "MANIFEST facade nondivergence",
+    "script":  "stacks/fixtures/Invoke-FacadeNondivergenceTests.ps1",
+    "exitCode":  0,
+    "pass":  true,
+    "logPath":  "E:\\development\\Matrix\\_pilot\\v3_eval\\evidence\\suite-L2-FACADE.log.txt"
+}

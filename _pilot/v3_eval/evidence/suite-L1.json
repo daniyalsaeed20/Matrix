@@ -1,0 +1,8 @@
+﻿{
+    "cap":  "L1",
+    "label":  "Guard unit ±",
+    "script":  "bootstrap/guard/tests/Invoke-GuardTests.ps1",
+    "exitCode":  0,
+    "pass":  true,
+    "logPath":  "E:\\development\\Matrix\\_pilot\\v3_eval\\evidence\\suite-L1.log.txt"
+}

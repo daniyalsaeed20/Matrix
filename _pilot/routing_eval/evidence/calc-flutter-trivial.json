@@ -11,7 +11,13 @@
                               "m4trix-ui-designer",
                               "m4trix-architect",
                               "m4trix-product",
-                              "m4trix-debugger"
+                              "m4trix-debugger",
+                              "m4trix-typescript",
+                              "m4trix-svelte",
+                              "m4trix-rust",
+                              "m4trix-tauri",
+                              "m4trix-sqlite",
+                              "m4trix-swift"
                           ],
     "requiredSkills":  [
                            "pipeline-patch"

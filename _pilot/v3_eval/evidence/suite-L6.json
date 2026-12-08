@@ -1,0 +1,12 @@
+﻿{
+    "cap":  "L6",
+    "label":  "T18 pilot accepted citation",
+    "pass":  true,
+    "note":  "T18 accepted; disposable pilot + macOS blocked (D-03); no rebuild in T19",
+    "artifacts":  [
+                      "_pilot/v3_desktop_reference/evidence/pilot-verify.json",
+                      "_pilot/v3_desktop_reference/EVIDENCE_CHECKLIST.md",
+                      "_pilot/v3_macos_interop_slice/evidence/platform-blocked.json",
+                      "docs/sdlc/MODULE_HANDOFF.md"
+                  ]
+}

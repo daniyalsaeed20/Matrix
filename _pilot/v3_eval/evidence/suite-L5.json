@@ -1,0 +1,8 @@
+﻿{
+    "cap":  "L5",
+    "label":  "Pack behavioural ± (compose + smoke)",
+    "script":  "L2-COMPOSE + L4-SMOKE",
+    "exitCode":  0,
+    "pass":  true,
+    "logPath":  null
+}
