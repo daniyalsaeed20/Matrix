@@ -28,7 +28,8 @@ Specs must stand alone without the chat. Set `ACTIVE_TASK.egm.required=true`, `e
 
 ### 5. EGM Goldfish (required)
 
-- Run **egm-review**: fresh Task Goldfish (`m4trix-architect`; optional `m4trix-security` if material risk).
+- Run **egm-review**: fresh Task Goldfish (`m4trix-architect`; optional `m4trix-security` if material risk). **Always** pass Task `model: grok-4.7-medium` (or captain-authorized economy); never omit / never `inherit`. Do not fake Goldfish in-parent.
+- **Cost Guard:** max 2 concurrent Matrix subagents; max 1 auto-retry; no nested subagents without captain auth; never skip quality gates for cost (`ecc-cherry-pick/cost-guard.md`).
 - Record findings in `EGM_REVIEW.md`; Elephant resolves; Blocking open → `egm.blockingOpen=true`, no implement. Missing requirements / security defects must be fixed in docs; only eligible implementation tradeoffs may be captain risk-accepted in writing (see egm-review).
 - Present summary to captain (what / decisions / findings / risks / ready?).
 
@@ -45,11 +46,15 @@ Only after captain approval of the reviewed spec:
 
 ### 7. Per-module loop (captain-driven)
 
-Implementers → optional security → verifier → docs. Track `ACTIVE_TASK`. Deploy doc late when asked.
+Implementers → optional security → verifier → docs. Track `ACTIVE_TASK`. Deploy doc late when asked. Matrix Task spawns use explicit authorized models (`model-policy.json`); queue beyond Cost Guard concurrency.
 
 If a module hits repeated/uncertain failures: skill **pipeline-recovery** + **m4trix-debugger** (product-critical budget 3 then escalate). Not a fourth scale.
 
 **Routing:** at product and each module start, classify full attributes → `Evaluate-Routing.ps1` → invoke mandatory specialists with evidence → Guard `-Validators …,routing` before done claims. No markdown-only route.
+
+**Stack packs (no pipeline forks):** compose-enabled packs route via `routing-policy.json` to pack specialists (typescript/svelte/rust/tauri/sqlite/swift/…). Do **not** clone this product pipeline per stack (AGT-001 / STK-005).
+
+**Environment readiness (ERP):** before implementation that needs toolchains, assess the **complete approved product stack** via `bootstrap/erp/` (discover → assess → plan → captain-approved provision → verify). Technology selection stays requirements-driven — do not pick an inferior stack merely because it is already installed. Guard `env-readiness` is task-aware; ERP is not a fourth pipeline.
 
 **Research:** unfamiliar stack/architecture choices → skill **engineering-research** + `ACTIVE_TASK.research`; Guard `-Validators …,research` when `researchNeeded`. Scale alone ≠ research gate.
 

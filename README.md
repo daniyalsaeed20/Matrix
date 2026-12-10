@@ -8,19 +8,19 @@
 
 | | |
 |--|--|
-| **Version** | `3.0.0-rc.1` (`VERSION`) — release candidate, **not** stable 3.0.0 |
+| **Version** | `3.0.0` (`VERSION`) — **stable** |
 | **Kit root** | This clone (self-locating). Override: `M4TRIX_KIT_ROOT` |
-| **Platforms** | Windows verified for this RC; macOS install path exists (`pwsh`) — native macOS evidence still outstanding |
+| **Platforms** | Windows verified; macOS install path exists (`pwsh`) — native macOS/Swift evidence still outstanding |
 | **Defaults** | Flutter (BLoC + GoRouter + M3), Firebase-first; composed stack packs (incl. Tauri / Svelte / Rust / SQLite / Swift / TypeScript) |
 | **Planning review** | Elephant→Goldfish (`egm-review`) for product / design-heavy modules; **patches skip** |
 | **UI craft** | On-demand `ui-craft` / `ui-stress` (no new agents); patches stay light |
-| **Rollback** | Retain `dist/matrix-kit-2.0.0-src.zip` — see [`dist/ROLLBACK_3.0.0-rc.1.md`](dist/ROLLBACK_3.0.0-rc.1.md) |
+| **Rollback** | Retain `dist/matrix-kit-2.0.0-src.zip` — see [`docs/releases/ROLLBACK_3.0.0.md`](docs/releases/ROLLBACK_3.0.0.md) |
 
 This repo **is** the kit. Nothing wires itself until you install and apply.
 
 ---
 
-## What's new in 3.0.0-rc.1
+## What's new in 3.0.0
 
 | Area | Change |
 |------|--------|
@@ -28,13 +28,13 @@ This repo **is** the kit. Nothing wires itself until you install and apply.
 | **Specialists** | +6 agents: `m4trix-rust`, `sqlite`, `svelte`, `swift`, `tauri`, `typescript` (**20** total) |
 | **ERP** | Environment readiness pack + Guard `env-readiness`; captain-approved install gate with approval record |
 | **Guard** | Stack/arch adapters (CSP, concurrency, DB migration, licence, env-readiness, …) |
+| **Model governance** | Matrix Tasks explicit `grok-4.7-medium` (never `inherit`); Cost Guard; SSOT `model-policy.json` |
 | **Desktop pilot** | Disposable Tauri/SQLite reference + Windows native verify evidence |
 | **DEP-01** | rusqlite / libsqlite3-sys bump in pilot; `cargo audit` 0 vulns (chrono unmaintained warning remains) |
-| **Activation** | Captain Fresh → machine globals `3.0.0-rc.1`; production workspace apply **not** part of this RC |
+| **Activation** | Captain-tested Fresh globals + applied workspaces on `3.0.0` |
 
-RC limits (macOS outstanding, ERP field soak incomplete): [`dist/RC_LIMITATIONS_3.0.0-rc.1.md`](dist/RC_LIMITATIONS_3.0.0-rc.1.md).  
-Prior (2.0.0): Guard core, recovery, routing, research, UI designer. Notes: [`docs/releases/RELEASE_NOTES_2.0.0.md`](docs/releases/RELEASE_NOTES_2.0.0.md).
-
+Release notes: [`docs/releases/RELEASE_NOTES_3.0.0.md`](docs/releases/RELEASE_NOTES_3.0.0.md).  
+Prior (2.0.0): [`docs/releases/RELEASE_NOTES_2.0.0.md`](docs/releases/RELEASE_NOTES_2.0.0.md).
 ---
 
 ## How it works
@@ -66,7 +66,7 @@ Cursor is a strong coding IDE. It does **not** by itself enforce ownership, cere
 | Patches | Often pull full PRD / swarm | Lightweight brief; **EGM skipped** |
 | Context | Full-history reread common | Progressive load + `ACTIVE_TASK.json` + `HANDOFF.md` |
 | Done | “Looks good” | Production bar + skeptical verifier |
-| Cost | Easy to pin expensive models | Prefer **Auto**; subagents `model: inherit` |
+| Cost | Parent model inheritance burns Other Models allowance | Prefer **Auto**; Matrix Tasks explicit `grok-4.7-medium` + Cost Guard |
 
 ### Pilot evidence (honest)
 
@@ -364,8 +364,8 @@ If you used a fixed path (e.g. `D:\cursor-org-kit`):
 | Doc | Contents |
 |-----|----------|
 | [`INSTALL.md`](INSTALL.md) | Condensed install / uninstall |
-| [`dist/RC_LIMITATIONS_3.0.0-rc.1.md`](dist/RC_LIMITATIONS_3.0.0-rc.1.md) | 3.0.0-rc.1 known limits |
-| [`dist/ROLLBACK_3.0.0-rc.1.md`](dist/ROLLBACK_3.0.0-rc.1.md) | Rollback to 2.0.0 package |
+| [`docs/releases/RELEASE_NOTES_3.0.0.md`](docs/releases/RELEASE_NOTES_3.0.0.md) | 3.0.0 release notes + honest limitations |
+| [`docs/releases/ROLLBACK_3.0.0.md`](docs/releases/ROLLBACK_3.0.0.md) | Rollback to 2.0.0 package |
 | [`_pilot/v3_activation/RELEASE_STATUS.md`](_pilot/v3_activation/RELEASE_STATUS.md) | Activation status (this machine) |
 | [`docs/releases/RELEASE_NOTES_2.0.0.md`](docs/releases/RELEASE_NOTES_2.0.0.md) | v2.0.0 release notes |
 | [`assets/m4trix-logo.png`](assets/m4trix-logo.png) | Brand mark + wordmark |

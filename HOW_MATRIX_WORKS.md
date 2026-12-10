@@ -58,7 +58,7 @@ Cursor alone is a strong coding agent. It does not, by itself, keep ownership, c
 
 ### Why instructions are enough for most of this
 
-Rules (`00`–`05`) are **always applied** in an applied workspace. User Rules are pasted once at account level and ride every chat. Skills are read when the request matches their description. Subagents are separate prompts with a narrow job and `model: inherit` (they use the same model as the parent, so you are not silently pinned to a more expensive model). Full model/reasoning policy lives in `docs/sdlc/DECISIONS.md` (Model policy) and on-demand `docs/sdlc/ecc-reference/model-policy.md`. Always-on byte budget is measured with `bootstrap/Measure-AlwaysOnBytes.ps1` against the T1 baseline in `_pilot/v2_baseline/` (CTX-001).
+Rules (`00`–`05`) are **always applied** in an applied workspace. User Rules are pasted once at account level and ride every chat. Skills are read when the request matches their description. Subagents are separate prompts with a narrow job; Matrix-controlled Tasks must pass an **explicit** authorized model (`grok-4.7-medium` by default — never omit / never `inherit`, so Auto/Composer/frontier parents cannot leak into specialists). Full model/Cost Guard policy lives in `docs/sdlc/DECISIONS.md` (Model policy) and on-demand `docs/sdlc/ecc-reference/model-policy.md` + `cost-guard.md`. Always-on byte budget is measured with `bootstrap/Measure-AlwaysOnBytes.ps1` against the T1 baseline in `_pilot/v2_baseline/` (CTX-001).
 
 That is why the org can stay consistent without a custom runtime: the next agent sees the same constitution, the same SDLC files, and the same “stop and ask” lines.
 
@@ -317,7 +317,7 @@ Patches skip this entirely so a bugfix does not spawn a planning review.
 
 ## 7. The twelve specialists
 
-Captain directs. Typical order: plan → design → implement → security / verify → docs. Every agent uses `model: inherit`.
+Captain directs. Typical order: plan → design → implement → security / verify → docs. Every Matrix-controlled Task passes explicit `model: grok-4.7-medium` (or captain-authorized economy/escalation).
 
 ### Plan
 
@@ -492,7 +492,7 @@ Read these if you want the source of a rule rather than this summary.
 |-------|------|
 | Captain constitution (paste into User Rules) | `constitution/USER_RULES.md` |
 | Always-on org, bar, modes, tokens, craft, voice | `constitution/project-rules/00`–`05` |
-| Model policy (default Auto / inherit) | `docs/sdlc/DECISIONS.md` + `ecc-reference/model-policy.md` |
+| Model policy + Cost Guard (explicit `grok-4.7-medium`) | `docs/sdlc/DECISIONS.md` + `ecc-reference/model-policy.md` / `model-policy.json` / `cost-guard.md` |
 | Always-on byte measure | `bootstrap/Measure-AlwaysOnBytes.ps1` |
 | Exact apply file list and stack detection | `bootstrap/MANIFEST.json` |
 | Apply / install / smoke | `bootstrap/apply-to-workspace.ps1`, `install-globals.ps1`, `smoke-tests.ps1` |

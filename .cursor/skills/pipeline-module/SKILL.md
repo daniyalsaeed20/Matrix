@@ -28,10 +28,10 @@ If the module needs meaningful upfront design: `egm.required=true`. If it is a t
 
 ### 4. EGM Goldfish (when required)
 
-- Skill **egm-review**: **one** fresh Task (`m4trix-architect` as Goldfish)  
-- More reviewers only if material unresolved risks remain  
+- Skill **egm-review**: **one** fresh Task (`m4trix-architect` as Goldfish) with Task `model: grok-4.7-medium` (explicit; never omit/inherit)  
+- More reviewers only if material unresolved risks remain (Cost Guard: ≤2 concurrent; queue the rest)  
 - Resolve into `EGM_REVIEW.md`; Blocking → no implement until fixed in docs or (eligible tradeoff only) captain risk-accepted in writing  
- 
+- Do **not** replace Goldfish with parent self-review  
 
 `**MODE SWITCH:** Plan — captain approve module — Reply approve module <NAME> after EGM`
 
@@ -40,6 +40,7 @@ If the module needs meaningful upfront design: `egm.required=true`. If it is a t
 - **m4trix-scrum** if multi-task; else one task  
 - Captain names what to build  
 - Progressive context; reuse shared components; HANDOFF only if multi-agent  
+- **Model / Cost Guard:** Matrix Task spawns pass `model: grok-4.7-medium` (economy/escalation only per captain); max 2 concurrent; 1 auto-retry; no nested without auth; never skip gates for cost (`ecc-cherry-pick/model-policy.md`)  
 - **Regression Lock** when multi-behaviour: fill `ACTIVE_TASK.regression` (inventory → baselineRev → protectedChecks); after each unit re-verify protected behaviours; invoke Guard `-Validators task-state,regression` before claiming done  
 - **Recovery:** on repeated/uncertain failures activate skill **pipeline-recovery** (not a fourth scale); record `ACTIVE_TASK.recovery`; invoke **m4trix-debugger** for complex diagnosis; Guard `-Validators …,recovery` before done. Routine understood bugs skip.  
 - **Routing:** classify full attributes → `Evaluate-Routing.ps1` → record `ACTIVE_TASK.routing` (invoked + evidence type task|subagent|artifact|limitation) → Guard `-Validators …,routing` before done. Parent prose ≠ invocation. Forward-declared agents may be `deferred` until their introduction task.  

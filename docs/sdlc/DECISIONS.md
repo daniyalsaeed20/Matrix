@@ -146,15 +146,24 @@ Short log of **accepted** choices only. Date · choice · reason. Do not duplica
 
 ## Model policy
 
-Optional captain override. Defaults apply unless the captain pins a model in writing.
+Captain DECISION 2026-12-10 — permanent model governance and Cost Guard.
 
 | Role | Default | Override |
 |------|---------|----------|
-| Parent / captain chat | Prefer **Auto** (Cost when available) | Captain explicit pin |
-| Subagents / fresh Task | `model: inherit` | Captain explicit order only |
-| Forbidden | Silent frontier / expensive pins on subagents | — |
+| Parent / captain chat | Prefer **Auto** (Cost when available) | Captain explicit pin (parent only) |
+| Matrix-controlled Task / agent | `grok-4.7-medium` (explicit; never `inherit`) | Captain **use economy** → `grok-4.7-low` for that spawn; separate written approval → `gpt-6.2-sol-medium` for that spawn |
+| Forbidden | Omitting Task `model`; `model: inherit`; silent substitute; any Matrix slug outside `allowList` unless captain **extends allowList in writing** | — |
 
-Detail (on-demand): `docs/sdlc/ecc-reference/model-policy.md`. Always-on keeps only the one-liners in `03-token-discipline` / USER_RULES.
+Matrix overrides are **closed-set**: only allow-listed slugs. A written captain pin does **not** authorize an arbitrary third model until `model-policy.json` `allowList` is updated (or the captain explicitly extends it in `DECISIONS.md`).
+
+| 2026-12-10 | Captain DECISION — Matrix Model Governance and Cost Protection: authorize Task models `grok-4.7-medium` (default), `grok-4.7-low` (economy), `gpt-6.2-sol-medium` (escalation only with separate written approval); remove unsafe inherit; Cost Guard (max 2 concurrent, 1 auto-retry, no nested without auth); preserve EGM isolation | Cost control without weakening SDLC/EGM |
+| 2026-12-10 | EGM Goldfish (model governance): Majors resolved — closed-set captain pins; omit-model wording cites platform Task docs as premise + Matrix forbids omit regardless of frontmatter | EGM_REVIEW.md model-governance |
+| 2026-12-10 | Captain `Accept model governance` + authorize Fresh globals / controlled rollout; pre-Fresh backup; no live model tests; no frontier escalation; stop at acceptance gate | MODEL_GOVERNANCE_ROLLOUT.md |
+| 2026-12-10 | Captain `accept model governance rollout` — rollout accepted; authorize activate latest Matrix across all applied workspaces | MODEL_GOVERNANCE_ROLLOUT.md / ACTIVATION_ALL_WORKSPACES.md |
+
+Detail (on-demand): `docs/sdlc/ecc-reference/model-policy.md` + `model-policy.json` + `cost-guard.md`. Always-on keeps only the one-liners in `03-token-discipline` / USER_RULES.
+
+## Other decisions (continued)
 
 | 2026-12-08 | Captain verification directive executed: audit + authorised toolchain install (rustup, VS Build Tools VCTools, cargo-audit) + pilot native verify; ERP plan drafted not implemented; T20 packaging/Fresh still require separate approval; prefer 3.0.0-rc.1 if VERSION parser allows | Consolidated captain directive 2026-12-08; preserve v2.0.0 rollback |
 

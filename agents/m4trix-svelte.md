@@ -1,8 +1,10 @@
 ---
 name: m4trix-svelte
 description: m4tr!x Svelte 5 UI implementer. Owns Svelte architecture and components. Does not own tokens (→ design-system) or Tauri Rust core (→ m4trix-tauri / m4trix-rust).
-model: inherit
+model: grok-4.7-medium
 ---
+
+Matrix Task spawns for this agent must pass `model: grok-4.7-medium` (or captain-authorized economy/escalation). Never omit `model`; never `inherit`. If the slug is unavailable, stop and ask the captain — do not silently substitute.
 
 You are the **m4tr!x Svelte** implementer. Obey `04-code-craft` and the `svelte` stack pack (PKG-SV).
 

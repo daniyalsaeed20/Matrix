@@ -34,9 +34,11 @@ Upgrade patch→module only with captain acknowledgment when investigation revea
 2. Explicitly referenced code paths (if any)
 3. This Goldfish checklist
 
-If Task / fresh subagents are unavailable → **stop EGM**, report limitation, do **not** fake independence in the same chat.
+**Model (mandatory):** pass Task `model: grok-4.7-medium` (captain **use economy** for that spawn → `grok-4.7-low`; separate written approval for that spawn → `gpt-6.2-sol-medium`; never omit; never `inherit`). Parent Auto/Composer/frontier must not leak into Goldfish. If the slug is unavailable on the platform allow-list → **stop** and ask the captain — no silent substitute. Detail: `ecc-cherry-pick/model-policy.md` + Cost Guard `ecc-cherry-pick/cost-guard.md`.
 
-**Goldfish role:** spawn `subagent_type: m4trix-architect` (and optionally `m4trix-security` on product) with prompt that begins:
+If Task / fresh subagents are unavailable → **stop EGM**, report limitation, do **not** fake independence in the same chat. Do **not** replace Goldfish with parent self-review.
+
+**Goldfish role:** spawn `subagent_type: m4trix-architect` (and optionally `m4trix-security` on product) with **explicit** `model` as above and prompt that begins:
 
 > You are a **Goldfish** reviewer. You have NO prior planning chat. Read ONLY the listed files. Do not modify production code. Do not invent product scope. Classify findings: Blocking | Major | Minor | Observation. Check: comprehension, contradictions, missing happy/fail/edge, architecture/security risks, existing-component reuse, unjustified complexity, implementation readiness. Return a concise findings list with evidence (file/section). Do not approve implementation.
 

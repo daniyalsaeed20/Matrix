@@ -85,6 +85,18 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\_pilot\v2_migration\Invoke
 
 Upgrade path from 1.6.0: re-run `install-globals.ps1` from the 2.0.0 clone (optional `-Fresh`). Retain `dist/matrix-kit-1.6.0-src.zip` for rollback. **Captain activation of globals on this machine is a separate gate (Task 16)** — packaging an RC does not activate it.
 
+## Model governance / Cost Guard upgrade (existing projects)
+
+After pulling a kit that includes Captain DECISION 2026-12-10 model governance:
+
+1. **Project workspaces:** re-run `apply-to-workspace.ps1 -Workspace "<root>"` (dry-run first if customized). This overwrites `m4trix-*` agents/rules/skills and refreshes `docs/sdlc/ecc-reference/model-policy.*` + `cost-guard.md` when ecc-reference copy is enabled.
+2. **Machine globals:** only when the captain authorizes — `install-globals.ps1` (optional `-Fresh`) so global `m4trix-*` agents pick up `model: grok-4.7-medium`.
+3. **Verify:** `bootstrap/Test-ModelPolicy.ps1` then `bootstrap/smoke-tests.ps1`.
+4. **Paste:** refresh account User Rules from `constitution/USER_RULES.md` (Tokens / models section) when globals are updated.
+5. **Rollback:** restore prior agents/`model: inherit` policy docs from git and re-apply / re-install as captain directs.
+
+`m4trix-subagent-start.ps1` allow-list logic remains a **deny-candidate** (not registered in default `hooks.json`) until live-verified.
+
 ## Uninstall m4tr!x globals only
 
 Re-run with a wipe helper:

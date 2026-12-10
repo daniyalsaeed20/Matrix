@@ -15,7 +15,10 @@ param(
   [Parameter(Mandatory = $true)][string]$Workspace,
   [string]$KitRoot = "",
   [switch]$DryRun,
-  [switch]$IncludeNode
+  [switch]$IncludeNode,
+  # Re-apply / upgrade: keep approval-gated packs already recorded on the workspace marker.
+  [string[]]$ApprovedPacks = @(),
+  [string[]]$ExplicitEnable = @()
 )
 
 $ErrorActionPreference = "Stop"
@@ -46,6 +49,28 @@ $version = (Get-Content (Join-Path $KitRoot "VERSION") -Raw).Trim()
 
 $isKitRepo = (Normalize-M4trixPath $Workspace) -eq (Normalize-M4trixPath $KitRoot)
 
+# Preserve captain-approved packs + marker notes on re-apply / version upgrade.
+$markerPath = Join-M4trixPath -Base $Workspace -Parts @("docs", "sdlc", ".m4trix-kit.json")
+$priorMarker = $null
+$preservedDeferred = @()
+$preservedEnableNote = $null
+if (Test-Path -LiteralPath $markerPath) {
+  try {
+    $priorMarker = Get-Content -LiteralPath $markerPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($priorMarker.pendingStacksDeferred) { $preservedDeferred = @($priorMarker.pendingStacksDeferred) }
+    if ($priorMarker.stackEnableNote) { $preservedEnableNote = [string]$priorMarker.stackEnableNote }
+    if ((@($ApprovedPacks).Count -eq 0) -and $priorMarker.stacks) {
+      $ApprovedPacks = @($priorMarker.stacks | Where-Object { $_ -and ($preservedDeferred -notcontains $_) })
+    }
+    if ((@($ExplicitEnable).Count -eq 0) -and $priorMarker.stacks) {
+      # Design / force-enabled packs need ExplicitEnable; reuse prior stacks for upgrade continuity.
+      $ExplicitEnable = @($ApprovedPacks)
+    }
+  } catch {
+    Write-Host "Advisory: could not parse existing marker; continuing without pack preservation"
+  }
+}
+
 # T04: Compose-Stacks is the single detect/compose authority (STK-003).
 $composeScript = Join-Path $PSScriptRoot "Compose-Stacks.ps1"
 if (-not (Test-Path -LiteralPath $composeScript)) {
@@ -60,6 +85,13 @@ $composeArgs = @{
 }
 if ($IncludeNode) { $composeArgs["IncludeNode"] = $true }
 if ($isKitRepo) { $composeArgs["InstallAllFacadeStacks"] = $true }
+if (@($ApprovedPacks).Count -gt 0) {
+  $composeArgs["ApprovedPacks"] = @($ApprovedPacks)
+  Write-Host "Preserving / applying ApprovedPacks: $($ApprovedPacks -join ', ')"
+}
+if (@($ExplicitEnable).Count -gt 0) {
+  $composeArgs["ExplicitEnable"] = @($ExplicitEnable)
+}
 & $composeScript @composeArgs
 if ($LASTEXITCODE -ne 0) {
   throw "Compose-Stacks failed (exit $LASTEXITCODE)"
@@ -174,14 +206,21 @@ foreach ($e in $manifest.eccReference.optionalCopy) {
   Queue-Copy $e (Join-Path $eccDestRoot (Split-Path $e -Leaf))
 }
 
-$marker = Join-M4trixPath -Base $Workspace -Parts @("docs", "sdlc", ".m4trix-kit.json")
-$markerJson = @{
+$marker = $markerPath
+$markerObj = [ordered]@{
   kit         = "m4trix"
   version     = $version
   installedAt = (Get-Date).ToString("o")
   kitRoot     = $KitRoot
-  stacks      = $stacks
-} | ConvertTo-Json
+  stacks      = @($stacks)
+}
+if ($preservedDeferred.Count -gt 0) {
+  $markerObj["pendingStacksDeferred"] = @($preservedDeferred)
+}
+if ($preservedEnableNote) {
+  $markerObj["stackEnableNote"] = $preservedEnableNote
+}
+$markerJson = $markerObj | ConvertTo-Json -Depth 6
 $actions.Add("$(if (Test-Path $marker) {'overwrite'} else {'create'})`tMARKER`t->`t$marker") | Out-Null
 
 $gitDirPresent = Test-Path (Join-Path $Workspace ".git")

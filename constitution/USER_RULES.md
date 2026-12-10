@@ -81,5 +81,6 @@ In product codebases: do **not** mention Cursor (or IDE/AI-editor branding) in R
 ## Tokens / models
 
 - Prefer **Auto** (Cost when available).
-- Subagents: `model: inherit`. Do **not** pin expensive models on subagents unless the captain orders it.
+- Matrix-controlled Task/agents: always pass explicit `model: grok-4.7-medium` (never omit / never `inherit`). Economy `grok-4.7-low` only when captain writes **use economy** for that spawn; escalation `gpt-6.2-sol-medium` only with separate written approval for that spawn (closed allow-list). Unavailable → stop; no silent substitute.
+- Cost Guard: max 2 concurrent Matrix subagents; 1 auto-retry; no nested without auth; never skip quality gates for cost. Detail: `docs/sdlc/ecc-reference/model-policy.md` + `cost-guard.md`.
 - Keep always-on context slim; load skills when named.

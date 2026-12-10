@@ -700,15 +700,19 @@ if ($InstallAllFacadeStacks) {
   }
 }
 
-# Design knowledge packs (kind=design) are never detect-forced (STK-002 / PKG-DS).
-# Captain ExplicitEnable / ApprovedPacks may activate them when UI is significant on web/desktop.
+# Design packs are never detect-forced (STK-002 / PKG-DS). Captain ExplicitEnable /
+# ApprovedPacks may activate design packs and preserve previously applied
+# approval-gated packs on workspace re-apply when detect markers are weak/missing.
 foreach ($enId in @($approvedSet)) {
   if ([string]::IsNullOrWhiteSpace($enId)) { continue }
   if (-not $packsById.ContainsKey($enId)) { continue }
+  if ($candidates -contains $enId) { continue }
   $enKind = [string](Get-Prop $packsById[$enId].manifest "kind")
-  if ($enKind -eq "design" -and ($candidates -notcontains $enId)) {
-    $candidates += $enId
+  $candidates += $enId
+  if ($enKind -eq "design") {
     $detectNotes += "explicit-enable:$enId"
+  } else {
+    $detectNotes += "marker-preserve:$enId"
   }
 }
 

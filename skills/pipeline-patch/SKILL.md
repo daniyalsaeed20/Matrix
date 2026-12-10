@@ -28,7 +28,8 @@ Write a brief in chat or append a short note under `docs/sdlc/` (optional file `
 
 ### 3. Implement
 
-- Prefer single agent; no multi-agent swarm
+- Prefer single agent; no multi-agent swarm (Cost Guard: avoid unnecessary spawns; ≤2 concurrent if specialists required)
+- If a Matrix Task spawn is required: pass `model: grok-4.7-medium` explicitly (never omit/inherit); 1 auto-retry max
 - Surgical: only files the patch needs; no drive-by cleanup
 - Inspect impacted files; smallest clear change; reuse theme/components
 - No new services, PRDs, or abstraction ceremony for a label/copy fix

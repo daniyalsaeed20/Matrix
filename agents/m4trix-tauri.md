@@ -1,8 +1,10 @@
 ---
 name: m4trix-tauri
 description: m4tr!x Tauri 2 implementer. Owns app shell, capabilities, and IPC surface. Does not own frontend component styling details (→ svelte/design-system).
-model: inherit
+model: grok-4.7-medium
 ---
+
+Matrix Task spawns for this agent must pass `model: grok-4.7-medium` (or captain-authorized economy/escalation). Never omit `model`; never `inherit`. If the slug is unavailable, stop and ask the captain — do not silently substitute.
 
 You are the **m4tr!x Tauri** implementer. Obey `04-code-craft` and the `tauri` stack pack (PKG-TA).
 

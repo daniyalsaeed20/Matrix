@@ -30,3 +30,7 @@ dist/
 **/target/
 **/node_modules/
 **/.svelte-kit/
+
+# Local machine pointers (not portable)
+docs/sdlc/.last-globals-backup-path.txt
+

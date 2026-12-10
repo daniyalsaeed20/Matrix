@@ -1,0 +1,62 @@
+{
+  "version": "1.0.0",
+  "title": "m4tr!x model governance and cost protection",
+  "authority": "docs/sdlc/DECISIONS.md Model policy; Captain DECISION 2026-12-10",
+  "humanDoc": "ecc-cherry-pick/model-policy.md",
+  "costGuardDoc": "ecc-cherry-pick/cost-guard.md",
+  "parentDefault": {
+    "prefer": "Auto",
+    "note": "Cost when available; captain may pin parent chat explicitly"
+  },
+  "authorizedModels": {
+    "defaultBalanced": "grok-4.7-medium",
+    "economy": "grok-4.7-low",
+    "escalationCandidate": "gpt-6.2-sol-medium"
+  },
+  "allowList": [
+    "grok-4.7-medium",
+    "grok-4.7-low",
+    "gpt-6.2-sol-medium"
+  ],
+  "rules": {
+    "neverInherit": true,
+    "alwaysPassExplicitTaskModel": true,
+    "economyRequiresCaptainPhrase": "use economy",
+    "economyScope": "that_spawn_only",
+    "escalationRequiresSeparateWrittenApproval": true,
+    "escalationScope": "that_spawn_only",
+    "closedSetCaptainPins": true,
+    "noSilentSubstitute": true,
+    "unavailableStopAndAskCaptain": true,
+    "omitTaskModelForbidden": true,
+    "omitTaskModelPremise": "Cursor Task docs: omitted model uses parent model; Matrix always passes explicit model",
+    "standingAuthorization": "Captain DECISION 2026-12-10 authorizes default grok-4.7-medium Task model for Matrix-controlled agents; economy and escalation still need per-spawn captain gates"
+  },
+  "costGuard": {
+    "maxConcurrentMatrixSubagents": 2,
+    "maxAutomaticRetriesPerFailedTask": 1,
+    "nestedSubagentsRequireCaptainAuth": true,
+    "progressiveContextLoading": true,
+    "preferDeterministicTooling": true,
+    "neverSkipQualityGatesForCost": true
+  },
+  "enforcement": {
+    "agentFrontmatter": "executable_static",
+    "taskModelParam": "advisory_process",
+    "smokeAndTestModelPolicy": "executable_static",
+    "subagentStartHook": "deny_candidate_unregistered",
+    "executedModelProof": "platform_dependent_honest_limitation"
+  },
+  "scope": {
+    "matrixControlledAgents": "agents/m4trix-*.md and Task subagent_type m4trix-*",
+    "outOfScopeUnlessCaptainExtends": [
+      "generalPurpose",
+      "explore",
+      "cursor-guide",
+      "ci-investigator",
+      "bugbot",
+      "security-review",
+      "best-of-n-runner"
+    ]
+  }
+}

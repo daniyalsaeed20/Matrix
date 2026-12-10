@@ -36,6 +36,6 @@ Inspired by [jasontang-ai/Context-Engineering](https://github.com/jasontang-ai/C
 
 ## Models / chat hygiene
 
-- Prefer **Auto**; subagents `model: inherit`; no frontier pins unless captain orders.
+- Prefer **Auto**; Matrix Task/agents pass explicit `grok-4.7-medium` (never omit/`inherit`); Cost Guard ≤2 concurrent / 1 auto-retry. Detail: `ecc-reference/model-policy.md`.
 - Prefer new chat per phase/module; do not drag full product PRD into a one-line patch.
 - Optimize tokens **per correctly verified task**, not shorter answers that skip verification.

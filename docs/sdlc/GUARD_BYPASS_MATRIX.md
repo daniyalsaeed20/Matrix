@@ -71,7 +71,7 @@ Scripts present but **not** registered until live-verified:
 
 - `m4trix-before-shell.ps1`
 - `m4trix-pre-tool-use.ps1`
-- `m4trix-subagent-start.ps1`
+- `m4trix-subagent-start.ps1` (allow-list deny-candidate for Matrix models per `model-policy.json`; fail-open if unregistered/unparsed — do not claim preventive Cost Guard)
 
 ## Gate command
 

@@ -75,6 +75,10 @@ Rules:
 - Prefer a small isolated PoC when an API/behaviour claim is uncertain (RSH-004)
 - If web/docs unavailable: add an explicit limitation (e.g. `web unavailable`) and use local project/deps evidence, or **stop** and ask the captain — do not fabricate remote citations
 
+## Model / Cost Guard
+
+If research uses a Matrix Task spawn: pass `model: grok-4.7-medium` (never omit/inherit). Do not re-run full research loops without new evidence. Prefer deterministic project/deps checks before spawning. Detail: `ecc-cherry-pick/cost-guard.md`.
+
 ## Integrity
 
 Guard `research` validator fails when research is required and:

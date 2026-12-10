@@ -10,12 +10,12 @@ On-demand. Activation lives in `skills/egm-review` + product/module pipelines.
 | EGM | m4tr!x |
 |-----|--------|
 | Elephant | product + requirements + architect (+ design-system) drafting existing `docs/sdlc` |
-| Goldfish | Fresh Cursor **Task** subagent (`m4trix-architect`, optional `m4trix-security`) with listed files only |
+| Goldfish | Fresh Cursor **Task** subagent (`m4trix-architect`, optional `m4trix-security`) with listed files only and explicit Task `model: grok-4.7-medium` (never omit/inherit) |
 | Human | Captain — sole scope/implementation approval |
 
 ## Isolation note
 
-Cursor Task without `resume` starts without parent chat history. If that capability is missing, stop and report — do not simulate Goldfish in-thread.
+Cursor Task without `resume` starts without parent chat history. If that capability is missing, stop and report — do not simulate Goldfish in-thread. Always pass authorized Task `model` per `model-policy.md` so parent Auto/Composer/frontier does not leak into Goldfish.
 
 ## Blocking vs risk acceptance
 

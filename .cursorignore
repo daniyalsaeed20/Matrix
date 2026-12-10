@@ -1,0 +1,6 @@
+# Nested smoke/eval trees ship their own .cursor/rules copies.
+# Exclude so Cursor Settings / agent context only see the kit workspace rules.
+_pilot/
+
+# Packaged kit snapshots (also gitignored; keep Cursor from scanning them)
+dist/
